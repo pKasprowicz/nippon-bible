@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.23.1] - 2026-12-10
 
 ### Changed
 - **Contributor docs reorganised.** `CONTRIBUTING.md` now covers only the workflow; how to write pages and how the site works moved to `docs/` (content, exercises, offline app, audio, pop-ups and search), with an `AGENTS.md` for coding agents. Out-of-date details were corrected.
