@@ -1,0 +1,47 @@
+# Exercises and progress
+
+How the interactive course widgets work, the blocks that embed them, and how progress is saved
+and transferred. The rules for what a unit may contain are in [content.md](content.md#kana-and-kanji-courses).
+
+## Engine
+
+- Character data (readings, memory aids, look-alikes, which unit teaches what, the grid layout)
+  lives in `assets/hiragana-data.js`, `assets/katakana-data.js` and `assets/kanji-data.js`.
+- The exercise engine, `assets/kana-engine.js`, runs one instance per script, so each course keeps
+  its own progress. The site picks the engine from the page's group in `LESSONS` in `assets/app.js`.
+- Kanji entries also carry a `meaning`, other accepted readings (`alt`) and a kana reading for audio
+  (`say`); that enables the `meaning` and `find` question modes.
+- The kana test (`assets/kana-test.js`) reuses the hiragana and katakana data; see
+  [content.md](content.md#kana-test).
+- The home page tiles are built in `showHome()` in `assets/app.js`.
+- After a correct answer the exercises wait for the answer's sound to finish (at most 4 s more,
+  1.5 s in speed rounds) before showing the next question, so it isn't cut off. They preload the
+  current and next question's sound (`ctx.preload`); see [offline.md](offline.md#audio-playback).
+
+## Blocks
+
+Pages embed exercises as fenced code blocks, which the website turns into interactive widgets (on
+GitHub they show as plain text). The content check verifies their syntax.
+
+| Block | Content | Purpose |
+|-------|---------|---------|
+| ` ```cards ` | `kana: かきくけこ` | Character cards with memory aid and audio |
+| ` ```practice ` | `kana:` targets, `mix:` earlier characters, `modes: see,pick,listen,type` (kanji also `meaning`, `find`), `count:`, optional `timer: 60` (speed round), `checkpoint: yes` (90% marks the unit complete), `title:` | Kana drill; adds the targets to the daily review |
+| ` ```words ` | rows `kana \| romaji \| meaning \| optional context`, optional `mode: listen` or `mode: meaning` (pick the meaning; needs 4+ words), `title:` | Read (type), listen-and-choose, or guess-the-meaning for real words |
+| ` ```station ` | rows `kana \| romaji \| kanji \| prev \| next`, optional `color:` | Read a station sign |
+| ` ```contrast ` | rows `き さ \| cue` | Look-alike discrimination |
+| ` ```quiz ` | `? question`, `- option` (mark the right one with `*`), `> explanation` | Multiple-choice questions |
+| ` ```game ` | `unit: N` (every character from units 1–N, with unit N's new ones boosted) or `pool: learned` (the review deck), `modes:`, `title:` | Endless adaptive game with live per-character proficiency |
+| ` ```review `, ` ```map `, ` ```reset ` | empty | Daily spaced review, progress map, progress reset |
+| ` ```kanatest ` | see [content.md](content.md#kana-test) | A kana test |
+| ` ```picture `, ` ```gallery ` | see [content.md](content.md#picture-dictionary) | Picture dictionary scene, signs gallery |
+
+## Progress and sync
+
+- All progress is in `localStorage`: `nb-done` (completed pages), `nb-hira`, `nb-kata` and `nb-kanji`
+  (review deck, game stats, best scores, streak days; format `v: 2`), plus per-device preferences
+  `nb-theme` and `nb-deck`.
+- `assets/progress.js` packs the first four into a compact, deflate-compressed, base64url code for
+  transfer links (`#/import/<code>`) and files, and merges imports.
+- If you add a field to saved progress, add it to the compact form and the merge rules there too,
+  and bump the format version if old codes can't express it.
