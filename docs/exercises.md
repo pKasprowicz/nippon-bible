@@ -36,6 +36,17 @@ GitHub they show as plain text). The content check verifies their syntax.
 | ` ```kanatest ` | see [content.md](content.md#kana-test) | A kana test |
 | ` ```picture `, ` ```gallery ` | see [content.md](content.md#picture-dictionary) | Picture dictionary scene, signs gallery |
 
+## Review schedule
+
+- The daily review is a Leitner system: `INTERVAL_DAYS` in `assets/kana-engine.js` gives the days
+  until the next review for each box; a miss sends an item back to box 1, due again today.
+- Scheduling is by **local calendar day**, not by 24-hour periods (`dayStart`, `dueIn`, `isDue`):
+  `due` is the timestamp of local midnight at the start of the due day, and an item counts as due
+  until the end of today. This lets a learner do each day's review at any time of day.
+- `isDue` also accepts saved stamps with a time of day (from earlier versions), treating them as due
+  on that calendar day, so the saved format and progress transfer did not change.
+- The streak (`streak`) counts consecutive calendar days with any review, practice or extra practice.
+
 ## Progress and sync
 
 - All progress is in `localStorage`: `nb-done` (completed pages), `nb-hira`, `nb-kata` and `nb-kanji`

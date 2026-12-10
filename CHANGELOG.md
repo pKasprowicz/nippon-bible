@@ -9,6 +9,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Changed
 - **Contributor docs reorganised.** `CONTRIBUTING.md` now covers only the workflow; how to write pages and how the site works moved to `docs/` (content, exercises, offline app, audio, pop-ups and search), with an `AGENTS.md` for coding agents. Out-of-date details were corrected.
 
+### Fixed
+- **Daily review follows the calendar.** In the hiragana, katakana and kanji courses, a review scheduled for tomorrow is now ready from midnight, not 24 hours after you last studied, so you can do each day's review at any time of day. Decks saved by earlier versions are read the same way, with nothing to migrate. The review shows what is "due today" and gives the next review as "tomorrow" or a date instead of a clock time.
+
 ## [1.23.0] - 2026-11-24
 
 ### Added

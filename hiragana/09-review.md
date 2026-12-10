@@ -12,6 +12,8 @@ Five minutes a day. Every character and word you've practised is scheduled here 
 
 Each item sits in one of six boxes. A correct answer moves it up one box, and a miss sends
 it back to box 1.
+Days are calendar days: an item due tomorrow is ready from midnight, whatever time you
+studied today, so you can do each day's review whenever suits you.
 
 | Box | Next review after | What you're asked |
 |-----|-------------------|-------------------|

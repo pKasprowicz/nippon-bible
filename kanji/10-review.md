@@ -13,6 +13,8 @@ This deck is separate from your kana decks.
 
 A correct answer moves an item up one box; a miss sends it back to box 1. Kanji are asked
 both ways, meaning and reading, and the questions get harder as an item gets stronger.
+Days are calendar days: an item due tomorrow is ready from midnight, whatever time you
+studied today, so you can do each day's review whenever suits you.
 
 | Box | Next review after | What you're asked |
 |-----|-------------------|-------------------|
