@@ -1,3 +1,4 @@
 precache.json
 search-index.json
 assets/terms.json
+__pycache__/

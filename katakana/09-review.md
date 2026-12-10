@@ -12,6 +12,8 @@ again. This deck is separate from your hiragana deck.
 ## How the schedule works
 
 A correct answer moves an item up one box; a miss sends it back to box 1.
+Days are calendar days: an item due tomorrow is ready from midnight, whatever time you
+studied today, so you can do each day's review whenever suits you.
 
 | Box | Next review after | What you're asked |
 |-----|-------------------|-------------------|

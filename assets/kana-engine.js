@@ -32,6 +32,17 @@
         n++; d.setDate(d.getDate() - 1);
       }
     }
+    // Reviews are scheduled by local calendar day, not by 24-hour periods: an item due "tomorrow"
+    // is due from midnight, whatever time it was learned. `due` stays a timestamp (start of the
+    // due day), so saved progress and older decks with time-of-day due stamps keep working.
+    function dayStart(t, addDays) {
+      var d = new Date(t); d.setHours(0, 0, 0, 0);
+      if (addDays) d.setDate(d.getDate() + addDays);
+      return d.getTime();
+    }
+    function dueIn(days) { return dayStart(Date.now(), days); }
+    function isDue(item) { return item.due < dayStart(Date.now(), 1); }
+    function daysUntil(item) { return Math.round((dayStart(item.due) - dayStart(Date.now())) / DAY); }
 
     /* ---------- small helpers ---------- */
     function el(tag, attrs, children) {
@@ -119,7 +130,7 @@
       items.forEach(function (it) {
         if (s.srs[it.id]) return;
         // last: when this item last changed. Progress transfer uses it to keep the newer copy.
-        s.srs[it.id] = { t: it.t, k: it.k, r: it.r, m: it.m || '', box: 1, due: Date.now() + DAY, n: 0, lapses: 0, last: Date.now() };
+        s.srs[it.id] = { t: it.t, k: it.k, r: it.r, m: it.m || '', box: 1, due: dueIn(1), n: 0, lapses: 0, last: Date.now() };
         added++;
       });
       markPractised(s);
@@ -131,9 +142,9 @@
       if (!it) return;
       it.n++;
       it.last = Date.now();
-      if (!ok) { it.box = 1; it.lapses++; it.due = Date.now(); }
-      else if (lapsedThisSession) { it.due = Date.now() + DAY; }
-      else { it.box = Math.min(INTERVAL_DAYS.length - 1, it.box + 1); it.due = Date.now() + INTERVAL_DAYS[it.box] * DAY; }
+      if (!ok) { it.box = 1; it.lapses++; it.due = dueIn(0); }
+      else if (lapsedThisSession) { it.due = dueIn(1); }
+      else { it.box = Math.min(INTERVAL_DAYS.length - 1, it.box + 1); it.due = dueIn(INTERVAL_DAYS[it.box]); }
       saveState(s);
     }
     function kanaItem(k) { var e = info(k); return { id: 'k:' + k, t: 'k', k: k, r: e.r }; }
@@ -943,7 +954,7 @@
         var item = s.srs['k:' + k], e = info(k);
         return el('button', { 'class': 'hw-cell ' + strengthClass(item), type: 'button', lang: 'ja', title: e.r, onclick: function () {
           ctx.speak(sayOf(e));
-          var when = item ? (item.due <= Date.now() ? 'review due now' : 'next review in ' + Math.max(1, Math.round((item.due - Date.now()) / DAY)) + ' day(s)') : 'not learned yet';
+          var when = item ? (isDue(item) ? 'review due today' : daysUntil(item) === 1 ? 'next review tomorrow' : 'next review in ' + daysUntil(item) + ' days') : 'not learned yet';
           detail.replaceChildren(el('span', { 'class': 'hw-mini-kana', lang: 'ja', text: k }), ' ', el('strong', { text: e.r }), (e.meaning ? ' "' + e.meaning + '"' : '') + ' · ' + e.m + ' (' + when + ')');
         } }, [k]);
       }
@@ -978,7 +989,7 @@
     // Daily review (spaced repetition)
     WIDGETS.review = function () {
       var sh = shell('Daily review', '');
-      function due(s) { return Object.keys(s.srs).filter(function (id) { return s.srs[id].due <= Date.now(); }); }
+      function due(s) { return Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]); }); }
       function question(id, item) {
         if (item.t === 'w') {
           var q = wordQuestion({ k: item.k, r: item.r, m: item.m }, 'read', []);
@@ -1015,9 +1026,10 @@
       function overview() {
         var s = loadState(), ids = Object.keys(s.srs), d = due(s);
         var mastered = ids.filter(function (id) { return s.srs[id].box >= MASTERED_BOX; }).length;
-        var nextDue = ids.map(function (id) { return s.srs[id].due; }).filter(function (t) { return t > Date.now(); }).sort()[0];
+        var next = ids.map(function (id) { return s.srs[id]; }).filter(function (it) { return !isDue(it); })
+          .sort(function (a, b) { return a.due - b.due; })[0];
         var stats = el('div', { 'class': 'hw-stats' }, [
-          stat(d.length, 'due now'), stat(ids.length, 'in your deck'), stat(mastered, 'mastered'), stat(streak(s), 'day streak')
+          stat(d.length, 'due today'), stat(ids.length, 'in your deck'), stat(mastered, 'mastered'), stat(streak(s), 'day streak')
         ]);
         var actions = [];
         if (!ids.length) {
@@ -1027,7 +1039,7 @@
             run(d.sort(function (a, b) { return s.srs[a].due - s.srs[b].due; }).slice(0, 40), 'due');
           } }));
         } else {
-          actions.push(el('p', { 'class': 'hw-note', text: 'Nothing due. ' + (nextDue ? 'Next review: ' + new Date(nextDue).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + '.' : '') + ' Rest is part of learning.' }));
+          actions.push(el('p', { 'class': 'hw-note', text: 'Nothing due today. ' + (next ? 'Next review: ' + (daysUntil(next) === 1 ? 'tomorrow' : new Date(dayStart(next.due)).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' })) + '.' : '') + ' Rest is part of learning.' }));
         }
         if (ids.length) actions.push(el('button', { 'class': 'btn', type: 'button', text: 'Extra practice: weakest 15', onclick: function () {
           run(ids.slice().sort(function (a, b) { return (s.srs[a].box - s.srs[b].box) || (s.srs[b].lapses - s.srs[a].lapses); }).slice(0, 15), 'extra');
@@ -1058,11 +1070,11 @@
         return {
           learned: ids.length,
           mastered: ids.filter(function (id) { return s.srs[id].box >= MASTERED_BOX; }).length,
-          due: Object.keys(s.srs).filter(function (id) { return s.srs[id].due <= Date.now(); }).length,
+          due: Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]); }).length,
           total: D.list.length
         };
       },
-      _test: { norm: norm, splitKana: splitKana, literalRomaji: literalRomaji, parts: parts }
+      _test: { dayStart: dayStart, dueIn: dueIn, isDue: isDue, daysUntil: daysUntil, norm: norm, splitKana: splitKana, literalRomaji: literalRomaji, parts: parts }
     };
   }
 
