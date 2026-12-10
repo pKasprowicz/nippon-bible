@@ -20,7 +20,7 @@ const ids = entries.map((e) => e.id);
 for (const id of ids) if (ids.indexOf(id) !== ids.lastIndexOf(id)) fail(`duplicate page id '${id}' in assets/app.js`);
 
 // 2. Relative Markdown links resolve.
-const mdFiles = ['README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', ...pageFiles];
+const mdFiles = ['README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'AGENTS.md', ...readdirSync('docs').filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`), ...pageFiles];
 for (const file of mdFiles) {
   const text = readFileSync(file, 'utf8');
   for (const [, href] of text.matchAll(/\]\(([^)\s]+)\)/g)) {

@@ -1,6 +1,6 @@
 # Nippon Bible
 
-Japanese for European travellers, in eight parts:
+Japanese for European travellers, in twelve parts:
 
 | Part | What it is | Start |
 |------|-----------|-------|
