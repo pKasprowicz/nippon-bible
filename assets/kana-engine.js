@@ -43,6 +43,8 @@
     function dueIn(days) { return dayStart(Date.now(), days); }
     function isDue(item) { return item.due < dayStart(Date.now(), 1); }
     function daysUntil(item) { return Math.round((dayStart(item.due) - dayStart(Date.now())) / DAY); }
+    // Only items the review can ask count as due: one with no question would stay due for ever.
+    function askable(item) { return item.t === 'w' || !!info(item.k); }
 
     /* ---------- small helpers ---------- */
     function el(tag, attrs, children) {
@@ -989,7 +991,21 @@
     // Daily review (spaced repetition)
     WIDGETS.review = function () {
       var sh = shell('Daily review', '');
-      function due(s) { return Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]); }); }
+      var ROUND = 40; // questions per review round; a big backlog is done in several rounds
+      function due(s) { return Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]) && askable(s.srs[id]); }); }
+      function startRound(s, d) {
+        run(d.sort(function (a, b) { return s.srs[a].due - s.srs[b].due; }).slice(0, ROUND), 'due');
+      }
+      // "Next review: tomorrow, 12 items." The day of the earliest scheduled item, and how many fall on it.
+      function nextReviewText(s) {
+        var later = Object.keys(s.srs).map(function (id) { return s.srs[id]; }).filter(function (it) { return !isDue(it) && askable(it); });
+        if (!later.length) return '';
+        var first = Math.min.apply(null, later.map(function (it) { return daysUntil(it); }));
+        var n = later.filter(function (it) { return daysUntil(it) === first; }).length;
+        var when = first === 1 ? 'tomorrow'
+          : new Date(dayStart(Date.now(), first)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }) + ' (in ' + first + ' days)';
+        return 'Next review: ' + when + ', ' + n + (n === 1 ? ' item.' : ' items.');
+      }
       function question(id, item) {
         if (item.t === 'w') {
           var q = wordQuestion({ k: item.k, r: item.r, m: item.m }, 'read', []);
@@ -1014,11 +1030,19 @@
           onDone: function (res) {
             var st = loadState(); markPractised(st); saveState(st);
             document.dispatchEvent(new CustomEvent('nb-hira-changed'));
+            var left = label === 'due' ? due(st) : [];
+            var head = label !== 'due' ? '✓ Extra practice done.'
+              : left.length ? '✓ Round done. ' + left.length + ' more due today.' : '✓ Review done for today.';
+            var note = label !== 'due' ? 'Your schedule is unchanged.'
+              : 'Missed items come back tomorrow; the rest move to a longer interval.' + (left.length ? '' : ' ' + nextReviewText(st));
+            var buttons = [];
+            if (left.length) buttons.push(el('button', { 'class': 'btn primary', type: 'button', text: 'Continue review (' + Math.min(left.length, ROUND) + ')', onclick: function () { startRound(st, left); } }));
+            buttons.push(el('button', { 'class': 'btn', type: 'button', text: 'Back to overview', onclick: overview }));
             sh.body.replaceChildren(el('div', { 'class': 'hw-result' }, [
-              el('p', { 'class': 'hw-win', text: label === 'due' ? '✓ Review done for today.' : '✓ Extra practice done.' }),
+              el('p', { 'class': 'hw-win', text: head }),
               scoreLine(res), missedList(res),
-              el('p', { 'class': 'hw-note', text: (label === 'due' ? 'Missed items come back tomorrow; the rest move to a longer interval. ' : 'Your schedule is unchanged. ') + 'Streak: ' + streak(st) + ' day(s).' }),
-              el('div', { 'class': 'hw-actions' }, [el('button', { 'class': 'btn', type: 'button', text: 'Back to overview', onclick: overview })])
+              el('p', { 'class': 'hw-note', text: note + ' Streak: ' + streak(st) + (streak(st) === 1 ? ' day.' : ' days.') }),
+              el('div', { 'class': 'hw-actions' }, buttons)
             ]));
           }
         });
@@ -1026,8 +1050,6 @@
       function overview() {
         var s = loadState(), ids = Object.keys(s.srs), d = due(s);
         var mastered = ids.filter(function (id) { return s.srs[id].box >= MASTERED_BOX; }).length;
-        var next = ids.map(function (id) { return s.srs[id]; }).filter(function (it) { return !isDue(it); })
-          .sort(function (a, b) { return a.due - b.due; })[0];
         var stats = el('div', { 'class': 'hw-stats' }, [
           stat(d.length, 'due today'), stat(ids.length, 'in your deck'), stat(mastered, 'mastered'), stat(streak(s), 'day streak')
         ]);
@@ -1035,11 +1057,10 @@
         if (!ids.length) {
           actions.push(el('p', { 'class': 'hw-note', text: 'Your deck is empty. Finish a practice in Unit 1 and its characters will appear here.' }));
         } else if (d.length) {
-          actions.push(el('button', { 'class': 'btn primary', type: 'button', text: 'Start review (' + Math.min(d.length, 40) + ')', onclick: function () {
-            run(d.sort(function (a, b) { return s.srs[a].due - s.srs[b].due; }).slice(0, 40), 'due');
-          } }));
+          actions.push(el('button', { 'class': 'btn primary', type: 'button', text: 'Start review (' + Math.min(d.length, ROUND) + ')', onclick: function () { startRound(s, d); } }));
+          if (d.length > ROUND) actions.push(el('p', { 'class': 'hw-note', text: d.length + ' items are due today, in rounds of ' + ROUND + '.' }));
         } else {
-          actions.push(el('p', { 'class': 'hw-note', text: 'Nothing due today. ' + (next ? 'Next review: ' + (daysUntil(next) === 1 ? 'tomorrow' : new Date(dayStart(next.due)).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' })) + '.' : '') + ' Rest is part of learning.' }));
+          actions.push(el('p', { 'class': 'hw-note', text: '✓ Nothing left to review today. ' + nextReviewText(s) + ' Rest is part of learning.' }));
         }
         if (ids.length) actions.push(el('button', { 'class': 'btn', type: 'button', text: 'Extra practice: weakest 15', onclick: function () {
           run(ids.slice().sort(function (a, b) { return (s.srs[a].box - s.srs[b].box) || (s.srs[b].lapses - s.srs[a].lapses); }).slice(0, 15), 'extra');
@@ -1070,7 +1091,7 @@
         return {
           learned: ids.length,
           mastered: ids.filter(function (id) { return s.srs[id].box >= MASTERED_BOX; }).length,
-          due: Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]); }).length,
+          due: Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]) && askable(s.srs[id]); }).length,
           total: D.list.length
         };
       },

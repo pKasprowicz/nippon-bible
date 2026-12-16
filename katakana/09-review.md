@@ -23,7 +23,8 @@ studied today, so you can do each day's review whenever suits you.
 
 **Tips**
 - Review **before** you start a new unit.
-- Back from a break with a lot due? Do 40 today and the rest tomorrow.
+- Back from a break with a lot due? The review comes in rounds of 40; stop after any round and the
+  rest waits for you.
 - "Extra practice" drills your 15 weakest items without changing the schedule.
 
 ## Free play
