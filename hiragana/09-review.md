@@ -29,7 +29,8 @@ recall is what makes memories last (the spacing effect and the testing effect).
 
 **Tips**
 - Review **before** you start a new unit, not after.
-- Got many due after a break? Do 40 today and the rest tomorrow; the schedule copes.
+- Got many due after a break? The review comes in rounds of 40. Stop after a round if you're short
+  of time: the rest stays due and waits for you.
 - "Extra practice" drills your 15 weakest items without changing your schedule. Use it when you have spare minutes, like waiting for a train.
 
 ## Free play
