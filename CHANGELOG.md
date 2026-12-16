@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- **Daily review: nothing left over, and a clear next date.** A review with more than 40 items due used to stop after 40 and still say "Review done for today", leaving the rest "due today". The review now comes in rounds of 40, with *Continue review* until nothing is due. When everything is done, the review says when the next one is and how many items it has, for example *Next review: tomorrow, 12 items.* Items that can't be asked no longer count as due.
+
 ## [1.23.1] - 2026-12-10
 
 ### Changed

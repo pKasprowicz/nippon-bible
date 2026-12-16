@@ -45,6 +45,10 @@ GitHub they show as plain text). The content check verifies their syntax.
   until the end of today. This lets a learner do each day's review at any time of day.
 - `isDue` also accepts saved stamps with a time of day (from earlier versions), treating them as due
   on that calendar day, so the saved format and progress transfer did not change.
+- The review asks at most 40 due items per round (`ROUND`); the result screen offers the next round
+  until nothing is due, then names the next review day and its item count (`nextReviewText`).
+- Only items the review can ask count as due (`askable`): a character item needs an entry in the
+  course data, or it would stay due for ever. The home tile (`summary()`) uses the same test.
 - The streak (`streak`) counts consecutive calendar days with any review, practice or extra practice.
 
 ## Progress and sync
