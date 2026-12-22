@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.23.3] - 2026-12-22
 
 ### Fixed
 - **Every kana reaches the daily review.** 19 hiragana and 23 katakana (ぢ, づ and most of the rarer combinations such as にゃ or ひゅ) were taught but never practised, so they never appeared in the review. Units 6 and 7 now drill them, with a *Rarer combinations* practice in unit 7, and passing a checkpoint adds the whole unit to the review. If you have already completed a unit, its missing characters are added and due today the next time you open the site.
