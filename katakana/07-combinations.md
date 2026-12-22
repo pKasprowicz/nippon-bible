@@ -41,9 +41,19 @@ the *i*, add *ya / yu / yo*.
 ```practice
 title: Combinations
 kana: キャキュキョシャシュショチャチュチョジャジュジョ
-mix: ニュリョビュピョギャヒャ
+mix: シャキュチョジュ
 modes: see,listen,type
 count: 18
+```
+
+The rest follow the same rule. They are rarer, so meet them all once here.
+
+```practice
+title: Rarer combinations
+kana: ニャニュニョヒャヒュヒョミャミュミョリャリュリョギャギュギョビャビュビョピャピュピョ
+mix: キャシュチョ
+modes: see,listen,type
+count: 23
 ```
 
 ## 4. Extra sounds for foreign words

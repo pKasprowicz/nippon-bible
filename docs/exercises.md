@@ -47,6 +47,10 @@ GitHub they show as plain text). The content check verifies their syntax.
   on that calendar day, so the saved format and progress transfer did not change.
 - The review asks at most 40 due items per round (`ROUND`); the result screen offers the next round
   until nothing is due, then names the next review day and its item count (`nextReviewText`).
+- Characters join the deck when a `practice` block that targets them is finished; a passed
+  checkpoint adds every character of its unit. `catchUp()` adds characters missing from a completed
+  unit (page marked done and at least one of its characters in the deck), due today, with `last: 0`
+  so imported progress wins. The content check requires every character to be a practice target.
 - Only items the review can ask count as due (`askable`): a character item needs an entry in the
   course data, or it would stay due for ever. The home tile (`summary()`) uses the same test.
 - The streak (`streak`) counts consecutive calendar days with any review, practice or extra practice.

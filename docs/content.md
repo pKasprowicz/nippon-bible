@@ -76,8 +76,9 @@ deploy's sanity test in `.github/workflows/pages.yml`.
 [exercises.md](exercises.md). In every unit before the review (units 1–8 of the kana courses, 1–9
 of the kanji course; the check takes the last teaching unit from the course data and adds the
 real-world unit), `cards`, `practice`, `words` and `station` blocks may only use characters taught in that unit or
-earlier. In the kanji course this applies to kanji only: sign words may contain any kana. The content
-check enforces it.
+earlier. In the kanji course this applies to kanji only: sign words may contain any kana. Every
+character in the course data must also be a target (`kana:`) of at least one `practice` block, or it
+would never reach the daily review. The content check enforces both.
 
 ## Kana test
 
