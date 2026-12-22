@@ -76,7 +76,7 @@ count: 16
 
 ```practice
 title: だ, ば and ぱ rows
-kana: だでどばびぶべぼぱぴぷぺぽ
+kana: だぢづでどばびぶべぼぱぴぷぺぽ
 mix: たてとはひふへほ
 modes: see,listen,type
 count: 18
@@ -140,7 +140,7 @@ color: #80c241
 ## 7. Speed round
 
 ```practice
-kana: がぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽ
+kana: がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ
 modes: see
 timer: 60
 ```
@@ -148,7 +148,7 @@ timer: 60
 ## 8. Checkpoint
 
 ```practice
-kana: がぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽ
+kana: がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ
 mix: かきくけこさしすせそたちつてとはひふへほ
 modes: see,type,listen,type
 count: 24

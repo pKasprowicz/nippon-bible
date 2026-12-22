@@ -46,6 +46,25 @@
     // Only items the review can ask count as due: one with no question would stay due for ever.
     function askable(item) { return item.t === 'w' || !!info(item.k); }
 
+    // Every character of a completed unit belongs in the review deck, including any that no
+    // practice targeted. Catches up units finished earlier: a unit counts once its page is marked
+    // done and at least one of its characters is in the deck (so a reset deck stays empty).
+    var COURSE = STORE === 'nb-kata' ? 'katakana' : STORE === 'nb-kanji' ? 'kanji' : 'hiragana';
+    function catchUp() {
+      var done;
+      try { done = JSON.parse(localStorage.getItem('nb-done') || '{}') || {}; } catch (e) { return; }
+      var s = loadState(), started = {}, added = 0;
+      D.list.forEach(function (e) { if (s.srs['k:' + e.k]) started[e.unit] = true; });
+      D.list.forEach(function (e) {
+        var id = 'k:' + e.k;
+        if (s.srs[id] || !started[e.unit] || !done[COURSE + '-' + e.unit]) return;
+        // last: 0, so that progress imported from another device always wins over this blank entry.
+        s.srs[id] = { t: 'k', k: e.k, r: e.r, m: '', box: 1, due: dueIn(0), n: 0, lapses: 0, last: 0 };
+        added++;
+      });
+      if (added) saveState(s);
+    }
+
     /* ---------- small helpers ---------- */
     function el(tag, attrs, children) {
       var node = document.createElement(tag);
@@ -582,6 +601,9 @@
             if (isBest) s.best[bestKey] = value;
             markPractised(s); saveState(s);
             var added = enroll(targets.map(kanaItem));
+            // A passed checkpoint puts the whole unit into review, not only this block's targets.
+            var unit = Number(String(env.pageKey).split('-')[1]);
+            if (c.checkpoint && res.score >= 0.9) added += enroll(D.list.filter(function (o) { return o.unit === unit; }).map(function (o) { return kanaItem(o.k); }));
             var out = [];
             if (timer) {
               out.push(el('p', { 'class': 'hw-score' }, [el('strong', { text: res.right + ' correct' }), ' in ' + timer + ' seconds' + (isBest ? ' (new best!)' : ' · best: ' + best)]));
@@ -961,6 +983,7 @@
         } }, [k]);
       }
       function render() {
+        catchUp();
         var s = loadState();
         var all = D.list.map(function (e) { return e.k; });
         var extraSets = (D.sets || []).map(function (st) {
@@ -1048,6 +1071,7 @@
         });
       }
       function overview() {
+        catchUp();
         var s = loadState(), ids = Object.keys(s.srs), d = due(s);
         var mastered = ids.filter(function (id) { return s.srs[id].box >= MASTERED_BOX; }).length;
         var stats = el('div', { 'class': 'hw-stats' }, [
@@ -1087,6 +1111,7 @@
       // Adds items ({ id, t, k, r, m }) to this script's review deck; returns how many were new.
       enroll: enroll,
       summary: function () {
+        catchUp();
         var s = loadState(), ids = Object.keys(s.srs).filter(function (id) { return id.slice(0, 2) === 'k:'; });
         return {
           learned: ids.length,

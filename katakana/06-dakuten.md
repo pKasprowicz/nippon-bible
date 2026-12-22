@@ -55,7 +55,7 @@ title: Work it out
 
 ```practice
 title: ガ, ザ and ダ rows
-kana: ガギグゲゴザジズゼゾダデド
+kana: ガギグゲゴザジズゼゾダヂヅデド
 mix: カキクケコサシスセソタテト
 modes: see,listen,type
 count: 18
@@ -151,7 +151,7 @@ mode: listen
 ## 10. Speed round
 
 ```practice
-kana: ガギグゲゴザジズゼゾダデドバビブベボパピプペポ
+kana: ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ
 modes: see
 timer: 60
 ```
@@ -159,7 +159,7 @@ timer: 60
 ## 11. Checkpoint
 
 ```practice
-kana: ガギグゲゴザジズゼゾダデドバビブベボパピプペポ
+kana: ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ
 mix: カキクケコサシスセソタテトハヒフヘホ
 modes: see,type,listen,type
 count: 24
