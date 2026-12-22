@@ -43,6 +43,8 @@ const STRICT = new Set(['cards', 'practice', 'words', 'station']);
 const SMALL = 'ゃゅょャュョァィゥェォ';
 const isKana = (c) => /[ぁ-ゟァ-ヺー]/.test(c); // hiragana, katakana and ー (not the ・ dot)
 const isKanji = (c) => /[\u3400-\u9fff\u3005]/.test(c);
+// Splits a "kana:" value into characters, keeping combinations such as きゃ together.
+const splitKana = (str) => str.replace(/\s/g, '').match(new RegExp(`.[${SMALL}]?`, 'gu')) || [];
 const units = (str) => [...str.replace(/\s/g, '')].filter((c) => !SMALL.includes(c)).length;
 let blocks = 0;
 for (const [course, [dataFile, global]] of Object.entries(COURSES)) {
@@ -51,6 +53,7 @@ for (const [course, [dataFile, global]] of Object.entries(COURSES)) {
   const DATA = sandbox.window[global];
   const unitOf = {};
   for (const [unit, chars] of Object.entries(DATA.unitChars)) for (const c of chars) unitOf[c] = Number(unit);
+  const drilled = new Set();
   for (const file of pageFiles.filter((f) => f.startsWith(course + '/'))) {
     const unit = Number((file.match(/\/0(\d)-/) || [])[1]);
     const lastUnit = Math.max(...Object.keys(DATA.unitChars).map(Number)) + 1; // the real-world unit adds no new characters
@@ -63,6 +66,7 @@ for (const [course, [dataFile, global]] of Object.entries(COURSES)) {
       const cfg = Object.fromEntries(lines.filter((l) => /^[a-z]+:/.test(l) && !l.includes('|')).map((l) => [l.split(':')[0], l.slice(l.indexOf(':') + 1).trim()]));
       const rows = lines.filter((l) => l.includes('|')).map((l) => l.split('|').map((s) => s.trim()));
       if ((type === 'practice' || type === 'cards') && !cfg.kana) fail(`${where}: missing "kana:"`);
+      if (type === 'practice') for (const k of splitKana(cfg.kana || '')) drilled.add(k);
       if (type === 'words' && (rows.length < 2 || rows.some((r) => r.length < 3 || !r[1]))) fail(`${where}: rows need "kana | romaji | meaning"`);
       if (type === 'words' && cfg.mode && !['read', 'listen', 'meaning'].includes(cfg.mode)) fail(`${where}: unknown mode "${cfg.mode}"`);
       if (type === 'words' && cfg.mode === 'meaning' && rows.length < 4) fail(`${where}: meaning mode needs at least 4 words`);
@@ -90,6 +94,9 @@ for (const [course, [dataFile, global]] of Object.entries(COURSES)) {
       }
     }
   }
+  // A character that no practice targets would never reach the daily review.
+  const missed = DATA.list.filter((e) => !drilled.has(e.k)).map((e) => e.k);
+  if (missed.length) fail(`${course}: no practice block targets ${missed.join(' ')}`);
 }
 
 // 4. Handbooks (cuisine, folklore, pop culture): cited chapters, well-formed quizzes, every image present and credited.

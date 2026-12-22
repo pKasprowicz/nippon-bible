@@ -66,9 +66,19 @@ title: Use the rule
 ```practice
 title: Combinations
 kana: きゃきゅきょしゃしゅしょちゃちゅちょじゃじゅじょ
-mix: りょびょにゅぎゅひゃみょ
+mix: りょびょにゅぎゅ
 modes: see,listen,type
 count: 18
+```
+
+The rest follow the same rule. They are rarer, so meet them all once here.
+
+```practice
+title: Rarer combinations
+kana: にゃにょひゃひゅひょみゃみゅみょりゃりゅぎゃぎょびゃびゅぴゃぴゅぴょ
+mix: りょにゅぎゅびょ
+modes: see,listen,type
+count: 21
 ```
 
 ## 3. Small っ: the pause
