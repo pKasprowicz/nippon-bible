@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.24.1] - 2026-12-24
 
 ### Fixed
 - **A crafted progress link can no longer block later progress.** A link carrying times far in the
