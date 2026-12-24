@@ -23,6 +23,22 @@ link and file transfer ([exercises.md](exercises.md#progress-and-sync)) stays an
 - A device whose record has been deleted (by *Delete synced copy* or the 12-month cleanup) turns
   sync off rather than uploading it again.
 
+## Invitations
+
+Turning sync on needs an invitation code; pairing further devices does not. The browser still makes
+the sync code itself, so the invitation gives no way to read anyone's progress. Each invitation has
+one record. Using it again asks before replacing that record (after a lost device or a leaked link);
+whoever knows an invitation can therefore delete its copy, but not read it. In the SQL editor:
+
+```sql
+select create_invite('nickname');          -- shown once; only its hash is stored
+select i.label, i.created_at, s.used_at    -- who has one, and when it last synced
+  from invites i left join sync s on s.invite_id = i.id;
+delete from invites where label = 'nickname';  -- revokes it and deletes its synced copy
+```
+
+Labels are personal data if they name people: prefer nicknames.
+
 ## Server
 
 A Supabase project holds one table and three functions: [scripts/sync/schema.sql](../scripts/sync/schema.sql).
@@ -30,6 +46,6 @@ The project URL and publishable key are in `assets/sync.js`; both are public by 
 the secret key or database password in the repository.
 
 - Set up or update: run the whole SQL file in the project's SQL editor.
-- Limits: 100,000 characters per record, 100 new records an hour, 4,000 records in all.
+- Limits: 100,000 characters per record, one record per invitation.
 - The free plan pauses a project after a quiet week. Sync then shows an error until the project is
   resumed in the dashboard; nothing on the devices is lost.

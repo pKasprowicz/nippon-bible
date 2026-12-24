@@ -1805,8 +1805,20 @@
       } else {
         var paste = el('textarea', { 'class': 'sync-code', rows: '2', placeholder: 'Paste a pairing link here', 'aria-label': 'Paste a pairing link' });
         linkBox.hidden = true; qrBox.hidden = true;
+        var invite = el('input', { 'class': 'sync-invite', type: 'text', placeholder: 'XXXX-XXXX-XXXX-XXXX', 'aria-label': 'Invitation code', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false' });
+        var turnOn = function (replace, code) {
+          status.textContent = 'Turning on…';
+          S.start(code, replace).then(function () { status.textContent = ''; draw(); onMerged(); }, function (e) {
+            if (e.used && window.confirm('That invitation already has a synced copy. To add this device to it, choose Cancel and paste its pairing link below. Choose OK only to delete that copy and start a new one: its devices stop syncing.')) return turnOn(true, code);
+            status.textContent = e.friendly ? e.message : 'Sync failed: ' + e.message;
+          });
+        };
         nodes.push(el('p', { text: 'Keep your devices up to date without an account. Progress is encrypted on your device before it is sent to Supabase, the hosting service, which cannot read it but does see your IP address. A copy unused for 12 months is deleted.' }),
-          el('div', { 'class': 'hw-actions' }, [button('Turn on sync', true, function () { act('Turning on…', S.start()); })]),
+          el('p', { text: 'Turning it on needs an invitation code from the site\'s owner:' }), invite,
+          el('div', { 'class': 'hw-actions' }, [button('Turn on sync', true, function () {
+            if (invite.value.trim()) turnOn(false, invite.value.trim());
+            else status.textContent = 'Enter your invitation code first.';
+          })]),
           el('p', { text: 'Already on for another device? Paste its pairing link:' }), paste,
           el('div', { 'class': 'hw-actions' }, [button('Use this link', false, function () {
             pending = S.extractCode(paste.value);
