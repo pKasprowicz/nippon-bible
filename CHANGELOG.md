@@ -7,7 +7,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
-- **Automatic sync between devices, without an account.** Turn it on under *Sync progress* and open the pairing link on your other device. Progress is encrypted on your device before it is uploaded. Turn it off, or delete the copy on the server, at any time.
+- **Automatic sync between devices, without an account.** Turn it on under *Sync progress* and open the pairing link, or scan its QR code, on your other device. Progress is encrypted on your device before it is uploaded. Turn it off, or delete the copy on the server, at any time.
 
 ### Changed
 - **Merging progress keeps your latest choices.** Unmarking a page or resetting a course is no longer undone when you merge progress from another device: the newer choice wins, and a reset also removes the earlier progress there. Transfer links and files from this version can't be opened by older versions; older ones still open here.
