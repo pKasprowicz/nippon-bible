@@ -64,6 +64,8 @@ GitHub they show as plain text). The content check verifies their syntax.
   mark or unmark wins. A course reset leaves an empty store with its time (`reset`); merging then
   drops items and game stats not practised since, and, from a copy that hadn't seen the reset, its
   best scores and the streak days up to the reset day.
+- Incoming data is untrusted: merging ignores times that are negative or more than two days ahead,
+  so a new time field has to pass the same check in `assets/progress.js`.
 - Change `nb-done` through `setDone` in `assets/app.js`, so the time is recorded.
 - `assets/progress.js` packs the first five into a compact, deflate-compressed, base64url code for
   transfer links (`#/import/<code>`) and files, and merges imports. Automatic sync uses the same

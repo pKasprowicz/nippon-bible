@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- **A crafted progress link can no longer block later progress.** A link carrying times far in the
+  future could erase the review deck, make other devices' progress be discarded and keep pages from
+  staying marked. Impossible times are now ignored, and a device that already took one recovers at
+  its next merge.
+
 ## [1.24.0] - 2026-12-24
 
 ### Added
