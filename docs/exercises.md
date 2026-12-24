@@ -66,6 +66,7 @@ GitHub they show as plain text). The content check verifies their syntax.
   best scores and the streak days up to the reset day.
 - Change `nb-done` through `setDone` in `assets/app.js`, so the time is recorded.
 - `assets/progress.js` packs the first five into a compact, deflate-compressed, base64url code for
-  transfer links (`#/import/<code>`) and files, and merges imports.
+  transfer links (`#/import/<code>`) and files, and merges imports. Automatic sync uses the same
+  format and merge; see [sync.md](sync.md).
 - If you add a field to saved progress, add it to the compact form and the merge rules there too,
   and bump the format version if old codes can't express it.

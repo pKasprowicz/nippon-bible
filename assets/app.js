@@ -1740,6 +1740,78 @@
     else if (e.key === '2' && drill.revealed) grade(true);
     else if ((e.key === 'l' || e.key === 'L') && drill.card) speak(drill.card.front.split(/\s*[\/·]\s*/)[0]);
   });
+  /* ---------- automatic sync (assets/sync.js) ---------- */
+  var redrawSync = null; // set while the Sync progress page is open
+  if (window.NBSync) window.NBSync.onChange(function (what) {
+    if (what === 'progress') reloadDone();
+    if (redrawSync) redrawSync();
+  });
+  function syncBox(joinCode, onMerged) {
+    var S = window.NBSync;
+    var box = el('section', { 'class': 'sync-box' });
+    if (!S || !S.supported) return box.appendChild(el('p', { text: 'Automatic sync isn\'t available in this browser.' })), box;
+    var status = el('p', { 'class': 'sync-status', 'aria-live': 'polite' });
+    var linkBox = el('textarea', { 'class': 'sync-code', readonly: true, rows: '2', 'aria-label': 'Pairing link', hidden: true });
+    var pending = joinCode;
+    function button(text, primary, onclick) {
+      return el('button', { 'class': primary ? 'btn primary' : 'btn', type: 'button', text: text, onclick: onclick });
+    }
+    function act(message, promise) {
+      status.textContent = message;
+      promise.then(function () { status.textContent = ''; pending = ''; draw(); onMerged(); }, function (e) {
+        draw();
+        status.textContent = e.friendly ? e.message : 'Sync failed: ' + e.message;
+      });
+    }
+    function link() { return location.href.split('#')[0] + '#/sync/' + S.state().code; }
+    function draw() {
+      var s = S.state(), nodes = [el('h2', { text: 'Automatic sync' })];
+      if (pending) {
+        nodes.push(el('p', { text: (s ? 'This pairing link replaces the sync this device uses now. ' : '') + 'Join only with a link you made on your own device: the progress on both is combined, and both see it from then on.' }),
+          el('div', { 'class': 'hw-actions' }, [
+            button('Join sync', true, function () { act('Joining…', S.join(pending)); }),
+            button('Cancel', false, function () { pending = ''; draw(); })
+          ]));
+      } else if (s) {
+        nodes.push(el('p', { text: 'Sync is on' + (s.at ? '. Last synced ' + new Date(s.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '') + '.' }));
+        if (s.error) nodes.push(el('p', { 'class': 'sync-error', text: s.error }));
+        nodes.push(el('div', { 'class': 'hw-actions' }, [
+          button('Sync now', true, function () { act('Syncing…', S.sync()); }),
+          button('Add a device', false, function () {
+            linkBox.value = link(); linkBox.hidden = false; linkBox.select();
+            var told = 'Open this link on your other device, or paste it there. Keep it private: anyone who has it can read and change your progress.';
+            status.textContent = told;
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(linkBox.value).then(function () { status.textContent = 'Link copied. ' + told; }, function () {});
+          }),
+          button('Turn off here', false, function () {
+            if (window.confirm('Stop syncing this device? Your progress stays here, and other devices carry on.')) { S.stop(); draw(); status.textContent = ''; }
+          }),
+          button('Delete synced copy', false, function () {
+            if (window.confirm('Delete the copy on the sync server? Sync stops on every device; the progress on each device is kept.')) act('Deleting…', S.remove());
+          })
+        ]), linkBox);
+      } else {
+        var paste = el('textarea', { 'class': 'sync-code', rows: '2', placeholder: 'Paste a pairing link here', 'aria-label': 'Paste a pairing link' });
+        linkBox.hidden = true;
+        nodes.push(el('p', { text: 'Keep your devices up to date without an account. Progress is encrypted on your device before it is sent to Supabase, the hosting service, which cannot read it but does see your IP address. A copy unused for 12 months is deleted.' }),
+          el('div', { 'class': 'hw-actions' }, [button('Turn on sync', true, function () { act('Turning on…', S.start()); })]),
+          el('p', { text: 'Already on for another device? Paste its pairing link:' }), paste,
+          el('div', { 'class': 'hw-actions' }, [button('Use this link', false, function () {
+            pending = S.extractCode(paste.value);
+            draw();
+            status.textContent = pending ? '' : 'That isn\'t a pairing link. Copy the whole link from "Add a device".';
+          })]));
+      }
+      if (pending === false) status.textContent = 'That pairing link is incomplete. Copy the whole link from "Add a device".';
+      nodes.push(status);
+      box.replaceChildren.apply(box, nodes);
+    }
+    // Redraw after a background sync, but not under the reader's hands.
+    redrawSync = function () { if (box.isConnected && !box.contains(document.activeElement) && linkBox.hidden) draw(); };
+    draw();
+    return box;
+  }
+
   /* ---------- progress transfer between devices ---------- */
   function syncSummaryList(desc) {
     var completed = desc.done.filter(function (id) { return LESSONS.some(function (l) { return l.id === id; }); }).length;
@@ -1754,7 +1826,7 @@
       el('li', { text: kana('Kanji', desc.kanji).replace(' characters', ' kanji').replace(' character', ' kanji') })
     ]);
   }
-  function showProgress(importCode) {
+  function showProgress(importCode, joinCode) {
     var P = window.NBProgress;
     var article = el('article', { 'class': 'sync' });
     content.replaceChildren(el('div', { 'class': 'page' }, [article]));
@@ -1840,10 +1912,12 @@
 
     article.append(
       el('h1', { text: 'Sync progress' }),
-      el('p', { 'class': 'home-lead', text: 'Your progress is saved in this browser only. To continue on another device, move it with a transfer link or a file. Nothing is uploaded: the progress travels inside the link itself.' }),
+      el('p', { 'class': 'home-lead', text: 'Your progress is saved in this browser. To continue on another device, turn on automatic sync, or move it yourself with a transfer link or a file.' }),
       el('section', { 'class': 'sync-box' }, [el('h2', { text: 'On this device' }), summaryBox]),
+      syncBox(joinCode, function () { summaryBox.replaceChildren(syncSummaryList(P.describe(P.current()))); }),
       el('section', { 'class': 'sync-box' }, [
         el('h2', { text: 'Send to another device' }),
+        el('p', { text: 'A one-time copy: nothing is uploaded, the progress travels inside the link or file.' }),
         el('div', { 'class': 'hw-actions' }, [copyBtn, shareBtn, fileBtn]),
         sendStatus, linkBox,
         el('p', { 'class': 'hw-note', text: 'Send the link to yourself by email, a notes app or a messenger. It holds no personal data, just your learning progress, but anyone who opens it can see that progress.' })
@@ -1869,6 +1943,11 @@
         ])
       ])
     );
+    if (joinCode) {
+      // The pairing code stays out of the address bar and history.
+      try { history.replaceState(null, '', '#/progress'); } catch (e) { /* ignore */ }
+      setCurrent('progress');
+    }
     if (importCode) {
       // Keep the code out of the address bar and history once it's been read.
       try { history.replaceState(null, '', '#/progress'); } catch (e) { /* ignore */ }
@@ -2264,7 +2343,7 @@
     var r = parts[0], section = '';
     try { section = decodeURIComponent(parts.slice(1).join('/')); } catch (e) { section = ''; }
     if (ALIASES[r]) { location.replace('#/' + ALIASES[r] + (section ? '/' + section : '')); return; }
-    var special = r === 'drill' || r === 'progress' || r === 'import' || r === 'offline' || r === 'search';
+    var special = r === 'drill' || r === 'progress' || r === 'import' || r === 'sync' || r === 'offline' || r === 'search';
     if (r && !special && !LESSONS.some(function (l) { return l.id === r; })) { r = ''; section = ''; }
     var key = special ? r : (r || 'home');
     if (!special && key !== 'home' && key === rendered) { scrollToSection(section, true); return; }
@@ -2273,7 +2352,7 @@
     if (spyHandler) { window.removeEventListener('scroll', spyHandler); spyHandler = null; }
     rendered = null;
     var p = r === 'search' ? showSearch(section) : r === 'drill' ? showDrill() : r === 'progress' ? showProgress() : r === 'offline' ? showOffline()
-      : r === 'import' ? showProgress(parts.slice(1).join('/')) : r ? showPage(r) : showHome();
+      : r === 'import' ? showProgress(parts.slice(1).join('/')) : r === 'sync' ? showProgress('', (window.NBSync && window.NBSync.extractCode(parts[1])) || false) : r ? showPage(r) : showHome();
     p.then(function () {
       if (r === 'search') return;   // showSearch handles focus and scrolling
       if (section) jumpWhenSettled(section);
