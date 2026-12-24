@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- **The content check runs on Windows.** It reported false errors and crashed when `/tmp` did not exist. A `.gitattributes` file now keeps LF line endings in every checkout.
+
 ## [1.23.3] - 2026-12-22
 
 ### Fixed
