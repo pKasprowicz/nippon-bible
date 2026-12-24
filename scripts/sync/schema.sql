@@ -26,6 +26,8 @@ create table if not exists public.invites (
 );
 alter table public.invites enable row level security;
 revoke all on public.invites from anon, authenticated;
+-- A label always means one invitation. (This fails if two already share one: rename one first.)
+create unique index if not exists invites_label on public.invites (lower(label));
 
 alter table public.sync add column if not exists invite_id bigint references public.invites(id) on delete cascade;
 create unique index if not exists sync_one_per_invite on public.sync (invite_id);
@@ -44,8 +46,44 @@ begin
   insert into public.invites (hash, label) values (public.invite_hash(secret), p_label);
   return upper(substr(secret, 1, 4) || '-' || substr(secret, 5, 4) || '-' || substr(secret, 9, 4) || '-' || substr(secret, 13, 4));
 end $$;
+
+-- Helpers for the SQL editor. Each returns false if there was nothing to act on.
+create or replace function public.list_invites()
+returns table (label text, created_at timestamptz, has_copy boolean, last_used timestamptz, size_chars int)
+language sql set search_path = '' as $$
+  select i.label, i.created_at, s.id is not null, s.used_at, length(s.data)
+  from public.invites i left join public.sync s on s.invite_id = i.id
+  order by i.created_at;
+$$;
+
+-- Removes the invitation and its synced copy.
+create or replace function public.revoke_invite(p_label text)
+returns boolean language plpgsql set search_path = '' as $$
+begin
+  delete from public.invites i where lower(i.label) = lower(p_label);
+  return found;
+end $$;
+
+-- Removes the synced copy and keeps the invitation.
+create or replace function public.clear_invite_copy(p_label text)
+returns boolean language plpgsql set search_path = '' as $$
+begin
+  delete from public.sync s using public.invites i
+    where s.invite_id = i.id and lower(i.label) = lower(p_label);
+  return found;
+end $$;
+
+create or replace function public.rename_invite(p_label text, p_new text)
+returns boolean language plpgsql set search_path = '' as $$
+begin
+  update public.invites i set label = p_new where lower(i.label) = lower(p_label);
+  return found;
+end $$;
+
 -- Supabase lets the public key call new functions unless that is taken away.
-revoke all on function public.create_invite(text), public.invite_hash(text) from public, anon, authenticated;
+revoke all on function public.create_invite(text), public.invite_hash(text), public.list_invites(),
+  public.revoke_invite(text), public.clear_invite_copy(text), public.rename_invite(text, text)
+  from public, anon, authenticated;
 
 -- null if there is no record; "data" is null when the caller already has this version.
 create or replace function public.sync_get(p_id text, p_known bigint default 0)

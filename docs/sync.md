@@ -32,10 +32,13 @@ whoever knows an invitation can therefore delete its copy, but not read it. In t
 
 ```sql
 select create_invite('nickname');          -- shown once; only its hash is stored
-select i.label, i.created_at, s.used_at    -- who has one, and when it last synced
-  from invites i left join sync s on s.invite_id = i.id;
-delete from invites where label = 'nickname';  -- revokes it and deletes its synced copy
+select * from list_invites();              -- who has one, and when it last synced
+select revoke_invite('nickname');          -- removes it and its synced copy
+select clear_invite_copy('nickname');      -- removes the copy, keeps the invitation
+select rename_invite('nickname', 'other'); -- changes the label
 ```
+
+Labels are unique, ignoring capitals.
 
 Labels are personal data if they name people: prefer nicknames.
 
