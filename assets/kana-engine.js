@@ -20,7 +20,7 @@
       s.srs = s.srs || {}; s.best = s.best || {}; s.days = s.days || [];
       return s;
     }
-    function saveState(s) { s.v = 2; try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) { /* ignore */ } }
+    function saveState(s) { s.v = 3; try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) { /* ignore */ } }
     function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
     function markPractised(s) { if (s.days.indexOf(today()) < 0) { s.days.push(today()); s.days = s.days.slice(-400); } }
     function streak(s) {
@@ -58,8 +58,9 @@
       D.list.forEach(function (e) {
         var id = 'k:' + e.k;
         if (s.srs[id] || !started[e.unit] || !done[COURSE + '-' + e.unit]) return;
-        // last: 0, so that progress imported from another device always wins over this blank entry.
-        s.srs[id] = { t: 'k', k: e.k, r: e.r, m: '', box: 1, due: dueIn(0), n: 0, lapses: 0, last: 0 };
+        // last: as old as possible, so that progress imported from another device always wins over
+        // this blank entry, but after any reset, so that merging doesn't drop it.
+        s.srs[id] = { t: 'k', k: e.k, r: e.r, m: '', box: 1, due: dueIn(0), n: 0, lapses: 0, last: s.reset ? s.reset + 1 : 0 };
         added++;
       });
       if (added) saveState(s);
@@ -1099,8 +1100,9 @@
     // Reset button: ```reset
     WIDGETS.reset = function () {
       return el('div', { 'class': 'hw-reset' }, [el('button', { 'class': 'btn', type: 'button', text: 'Reset ' + D.name + ' progress', onclick: function () {
-        if (!window.confirm('Delete your ' + D.name + ' review deck, game stats, best scores and streak on this device?')) return;
-        try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ }
+        if (!window.confirm('Delete your ' + D.name + ' review deck, game stats, best scores and streak? Devices you later merge with this one lose them too.')) return;
+        // An empty store with the reset time, so that merging doesn't bring the old progress back.
+        saveState({ srs: {}, best: {}, days: [], reset: Date.now() });
         document.dispatchEvent(new CustomEvent('nb-hira-changed'));
         ctx.toast(D.Name + ' progress reset.');
       } })]);

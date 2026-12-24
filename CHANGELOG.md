@@ -6,7 +6,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **Automatic sync between devices, without an account.** Turn it on under *Sync progress* and open the pairing link on your other device. Progress is encrypted on your device before it is uploaded. Turn it off, or delete the copy on the server, at any time.
+
+### Changed
+- **Merging progress keeps your latest choices.** Unmarking a page or resetting a course is no longer undone when you merge progress from another device: the newer choice wins, and a reset also removes the earlier progress there. Transfer links and files from this version can't be opened by older versions; older ones still open here.
+
 ### Fixed
+- A transfer that only added kanji progress no longer says "Nothing new".
+- A page left open in another tab no longer overwrites pages completed since.
 - **The content check runs on Windows.** It reported false errors and crashed when `/tmp` did not exist. A `.gitattributes` file now keeps LF line endings in every checkout.
 
 ## [1.23.3] - 2026-12-22
