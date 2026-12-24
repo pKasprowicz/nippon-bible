@@ -15,6 +15,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 - A transfer that only added kanji progress no longer says "Nothing new".
 - A page left open in another tab no longer overwrites pages completed since.
+- **The content check runs on Windows.** It reported false errors and crashed when `/tmp` did not exist. A `.gitattributes` file now keeps LF line endings in every checkout.
 
 ## [1.23.3] - 2026-12-22
 
