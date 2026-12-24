@@ -203,6 +203,27 @@
   Object.keys(ALIASES).forEach(function (old) {
     if (done[old]) { done[ALIASES[old]] = true; delete done[old]; save('nb-done', done); }
   });
+  // Marks or unmarks a page and records when, so that merging keeps the latest choice.
+  function setDone(id, value) {
+    done = load('nb-done', {});
+    var at = load('nb-done-at', {});
+    done[id] = value; at[id] = Date.now();
+    save('nb-done', done); save('nb-done-at', at);
+  }
+  // Saved progress was changed elsewhere (a merge, or another tab): read it again and redraw.
+  function reloadDone() {
+    done = load('nb-done', {});
+    buildNav(); setCurrent(navRoute);
+    var b = document.querySelector('.lesson-foot .btn[data-page]');
+    if (b) labelDoneButton(b);
+  }
+  function labelDoneButton(btn) {
+    var id = btn.getAttribute('data-page');
+    var reading = /^(cuisine|folklore|popculture|bathing|railways|festivals)/.test(id);
+    btn.textContent = done[id] ? (reading ? '✓ Read' : '✓ Completed') : (reading ? 'Mark chapter as read' : 'Mark lesson as completed');
+    btn.className = 'btn' + (done[id] ? ' done' : '');
+  }
+  window.addEventListener('storage', function (e) { if (e.key === null || e.key === 'nb-done') reloadDone(); });
 
   /* ---------- helpers ---------- */
   function el(tag, attrs, children) {
@@ -665,9 +686,7 @@
       toast: toast,
       markDone: function (id) {
         if (done[id]) return;
-        done[id] = true; save('nb-done', done); buildNav(); setCurrent(id);
-        var b = document.querySelector('.lesson-foot .btn:not(.primary)');
-        if (b) { b.textContent = '✓ Completed'; b.className = 'btn done'; }
+        setDone(id, true); reloadDone();
       }
     });
   }
@@ -1198,15 +1217,10 @@
   function lessonFooter(id) {
     var i = LESSONS.findIndex(function (l) { return l.id === id; });
     var next = LESSONS[i + 1] && LESSONS[i + 1].group === LESSONS[i].group ? LESSONS[i + 1] : null;
-    var btn = el('button', { 'class': 'btn' + (done[id] ? ' done' : ''), type: 'button' });
-    var reading = id.indexOf('cuisine') === 0 || id.indexOf('folklore') === 0 || id.indexOf('popculture') === 0 || id.indexOf('bathing') === 0 || id.indexOf('railways') === 0 || id.indexOf('festivals') === 0;
-    function label() {
-      btn.textContent = done[id] ? (reading ? '✓ Read' : '✓ Completed') : (reading ? 'Mark chapter as read' : 'Mark lesson as completed');
-      btn.className = 'btn' + (done[id] ? ' done' : '');
-    }
-    label();
+    var btn = el('button', { type: 'button', 'data-page': id });
+    labelDoneButton(btn);
     btn.addEventListener('click', function () {
-      done[id] = !done[id]; save('nb-done', done); label(); buildNav(); setCurrent(id);
+      setDone(id, !done[id]); labelDoneButton(btn); buildNav(); setCurrent(id);
     });
     // A gallery has nothing to complete: it only gets the pager.
     return el('div', {}, [LESSONS[i].kind === 'Gallery' ? null : el('div', { 'class': 'lesson-foot' }, [btn]), pager(id)]);
@@ -1789,16 +1803,18 @@
         var mergeBtn = el('button', { 'class': 'btn primary', type: 'button', text: 'Merge into this device', onclick: function () {
           try {
             var r = P.apply(data);
-            done = load('nb-done', {}); buildNav(); setCurrent('progress');
-            var changes = r.lessons + r.hira.added + r.hira.updated + r.kata.added + r.kata.updated;
+            reloadDone();
+            var scripts = [['Hiragana', r.hira], ['Katakana', r.kata], ['Kanji', r.kanji]];
+            var changes = r.lessons + r.unmarked + scripts.reduce(function (sum, x) { return sum + x[1].added + x[1].updated + x[1].removed; }, 0);
             preview.replaceChildren(el('div', { 'class': 'sync-result' }, [
               el('p', { 'class': 'hw-win', text: changes ? '✓ Progress merged.' : '✓ Nothing new: this device was already up to date.' }),
               el('ul', { 'class': 'sync-list' }, [
                 el('li', { text: r.lessons + ' page' + (r.lessons === 1 ? '' : 's') + ' newly marked complete' }),
-                el('li', { text: 'Hiragana: ' + r.hira.added + ' added, ' + r.hira.updated + ' updated, ' + r.hira.kept + ' kept (newer here)' }),
-                el('li', { text: 'Katakana: ' + r.kata.added + ' added, ' + r.kata.updated + ' updated, ' + r.kata.kept + ' kept (newer here)' }),
-                el('li', { text: 'Kanji: ' + r.kanji.added + ' added, ' + r.kanji.updated + ' updated, ' + r.kanji.kept + ' kept (newer here)' })
-              ]),
+                r.unmarked ? el('li', { text: r.unmarked + ' page' + (r.unmarked === 1 ? '' : 's') + ' no longer marked complete' }) : null
+              ].concat(scripts.map(function (x) {
+                var c = x[1];
+                return el('li', { text: x[0] + ': ' + c.added + ' added, ' + c.updated + ' updated, ' + c.kept + ' kept (newer here)' + (c.removed ? ', ' + c.removed + ' removed by a reset' : '') });
+              }))),
               el('a', { 'class': 'btn', href: '#/', text: 'Go to the home page →' })
             ]));
             summaryBox.replaceChildren(syncSummaryList(P.describe(P.current())));
@@ -1807,7 +1823,7 @@
         preview.replaceChildren(el('div', { 'class': 'sync-incoming' }, [
           el('p', {}, [el('strong', { text: 'Progress from ' + (d.at ? new Date(d.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'another device') + ':' })]),
           syncSummaryList(d),
-          el('p', { 'class': 'hw-note', text: 'Merging keeps the best of both devices. Nothing on this device is lost.' }),
+          el('p', { 'class': 'hw-note', text: 'Merging keeps the latest of both devices. A newer reset or unmarked page from the other device applies here too.' }),
           el('div', { 'class': 'hw-actions' }, [mergeBtn, el('button', { 'class': 'btn', type: 'button', text: 'Cancel', onclick: function () { preview.replaceChildren(); } })])
         ]));
         preview.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -1845,7 +1861,8 @@
       el('section', { 'class': 'sync-box' }, [
         el('h2', { text: 'How merging works' }),
         el('ul', { 'class': 'sync-list' }, [
-          el('li', { text: 'A lesson or unit completed on either device counts as completed.' }),
+          el('li', { text: 'For each lesson or unit, the latest choice wins: completed or unmarked.' }),
+          el('li', { text: 'Resetting a course also removes its earlier progress from devices you merge with. Its best scores there are cleared too.' }),
           el('li', { text: 'For each review item, the copy you practised most recently wins, so your review schedule stays right.' }),
           el('li', { text: 'Game proficiency keeps the record with more answers; best scores keep the higher one; streak days are combined.' }),
           el('li', { text: 'Your theme and flashcard deck choices stay per device.' })

@@ -57,10 +57,15 @@ GitHub they show as plain text). The content check verifies their syntax.
 
 ## Progress and sync
 
-- All progress is in `localStorage`: `nb-done` (completed pages), `nb-hira`, `nb-kata` and `nb-kanji`
-  (review deck, game stats, best scores, streak days; format `v: 2`), plus per-device preferences
-  `nb-theme` and `nb-deck`.
-- `assets/progress.js` packs the first four into a compact, deflate-compressed, base64url code for
+- All progress is in `localStorage`: `nb-done` (completed pages), `nb-done-at` (when each page was
+  marked or unmarked), `nb-hira`, `nb-kata` and `nb-kanji` (review deck, game stats, best scores,
+  streak days, last reset; format `v: 3`), plus per-device preferences `nb-theme` and `nb-deck`.
+- Merging must be safe to repeat and give the same result in either direction. For pages the latest
+  mark or unmark wins. A course reset leaves an empty store with its time (`reset`); merging then
+  drops items and game stats not practised since, and, from a copy that hadn't seen the reset, its
+  best scores and the streak days up to the reset day.
+- Change `nb-done` through `setDone` in `assets/app.js`, so the time is recorded.
+- `assets/progress.js` packs the first five into a compact, deflate-compressed, base64url code for
   transfer links (`#/import/<code>`) and files, and merges imports.
 - If you add a field to saved progress, add it to the compact form and the merge rules there too,
   and bump the format version if old codes can't express it.

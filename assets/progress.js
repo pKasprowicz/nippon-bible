@@ -2,15 +2,17 @@
    Progress is packed into a compact code: JSON → deflate (when the browser supports it) →
    base64url. The code travels in a link's #fragment, which browsers never send to a server,
    or in a downloaded file. Importing merges with what's already on the device:
-   - completed lessons: done on either device counts as done
+   - completed lessons: the latest mark or unmark wins (without a time, done beats not done)
+   - a course reset: review items and game stats not practised since are dropped, as are
+     the best scores and earlier streak days of a copy that hadn't seen the reset
    - review items: the copy reviewed most recently wins (then more reviews, then later due)
    - game stats per character: the record with more answers wins
    - best scores: the higher one; streak days: the union */
 (function () {
   'use strict';
 
-  var KEYS = { done: 'nb-done', hira: 'nb-hira', kata: 'nb-kata', kanji: 'nb-kanji' };
-  var FORMAT = 2;
+  var KEYS = { done: 'nb-done', doneAt: 'nb-done-at', hira: 'nb-hira', kata: 'nb-kata', kanji: 'nb-kanji' };
+  var FORMAT = 3; // 3 added page mark times (da) and course reset times (x)
 
   function read(key, fallback) {
     try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; }
@@ -22,6 +24,7 @@
   function slimStore(st) {
     if (!st) return null;
     var out = { s: {}, b: st.best || {}, d: st.days || [], g: {} };
+    if (st.reset) out.x = st.reset;
     Object.keys(st.srs || {}).forEach(function (id) {
       var it = st.srs[id], row = [it.box, it.due, it.n, it.lapses, it.last || 0];
       if (id.slice(0, 2) === 'w:') row.push(it.r || '', it.m || ''); // word readings and meanings live only in the lessons
@@ -33,6 +36,7 @@
   function fullStore(slim, script) {
     if (!slim) return null;
     var D = kanaData(script), st = { v: FORMAT, srs: {}, best: slim.b || {}, days: slim.d || [], game: {} };
+    if (slim.x) st.reset = slim.x;
     Object.keys(slim.s || {}).forEach(function (id) {
       var r = slim.s[id], kind = id.slice(0, 2), k = id.slice(2);
       var base = kind === 'w:' ? { t: 'w', k: k, r: r[5] || '', m: r[6] || '' }
@@ -49,6 +53,7 @@
     return {
       app: 'nippon-bible', v: FORMAT, at: Date.now(),
       done: Object.keys(done).filter(function (k) { return done[k]; }),
+      da: read(KEYS.doneAt, {}),
       h: slimStore(read(KEYS.hira, null)), k: slimStore(read(KEYS.kata, null)), c: slimStore(read(KEYS.kanji, null))
     };
   }
@@ -111,7 +116,7 @@
   function validate(obj) {
     if (!obj || obj.app !== 'nippon-bible' || typeof obj.v !== 'number') throw friendly('This isn\'t a Nippon Bible progress link or file.');
     if (obj.v > FORMAT) throw friendly('This progress comes from a newer version of the site. Reload this page and try again.');
-    return { at: obj.at || 0, done: Array.isArray(obj.done) ? obj.done : [], hira: fullStore(obj.h, 'hira'), kata: fullStore(obj.k, 'kata'), kanji: fullStore(obj.c, 'kanji') };
+    return { at: obj.at || 0, done: Array.isArray(obj.done) ? obj.done : [], doneAt: obj.da || {}, hira: fullStore(obj.h, 'hira'), kata: fullStore(obj.k, 'kata'), kanji: fullStore(obj.c, 'kanji') };
   }
   // Files hold readable JSON in the same compact shape.
   function parseFile(text) {
@@ -128,10 +133,31 @@
     if ((b.n || 0) !== (a.n || 0)) return (b.n || 0) > (a.n || 0);
     return (b.due || 0) > (a.due || 0);
   }
+  // Days are stored as "2026-11-7" (no zero padding), so compare them as numbers, not as dates or text.
+  function dayNumber(d) { var p = d.split('-').map(Number); return p[0] * 10000 + p[1] * 100 + p[2]; }
+  // What is left of a copy once a course reset at time `reset` is applied to it. A copy that has
+  // already seen that reset is left alone.
+  function afterReset(st, reset) {
+    if ((st.reset || 0) >= reset) return st;
+    function since(map) {
+      var out = {};
+      Object.keys(map || {}).forEach(function (id) { if ((map[id].last || 0) > reset) out[id] = map[id]; });
+      return out;
+    }
+    var d = new Date(reset), day = dayNumber(d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate());
+    // Best scores carry no time, so none of an older copy's survive; nor do days up to the reset.
+    return { srs: since(st.srs), game: since(st.game), best: {}, days: (st.days || []).filter(function (x) { return dayNumber(x) > day; }) };
+  }
   function mergeStore(local, incoming, report) {
     if (!incoming) return local;
     var out = local ? JSON.parse(JSON.stringify(local)) : { srs: {}, best: {}, days: [], game: {} };
+    var reset = Math.max(out.reset || 0, incoming.reset || 0);
+    var before = Object.keys(out.srs || {}).length;
+    out = afterReset(out, reset);
+    incoming = afterReset(incoming, reset);
+    if (reset) out.reset = reset;
     out.srs = out.srs || {}; out.best = out.best || {}; out.days = out.days || []; out.game = out.game || {};
+    report.removed += before - Object.keys(out.srs).length;
     Object.keys(incoming.srs).forEach(function (id) {
       var a = out.srs[id], b = incoming.srs[id];
       if (!a) { out.srs[id] = b; report.added++; }
@@ -145,23 +171,37 @@
     Object.keys(incoming.best).forEach(function (k) { if (!(out.best[k] >= incoming.best[k])) out.best[k] = incoming.best[k]; });
     var days = {};
     out.days.concat(incoming.days).forEach(function (d) { days[d] = 1; });
-    // Days are stored as "2026-11-7" (no zero padding), so sort numerically, not as dates or text.
-    var num = function (d) { var p = d.split('-').map(Number); return p[0] * 10000 + p[1] * 100 + p[2]; };
-    out.days = Object.keys(days).sort(function (x, y) { return num(x) - num(y); }).slice(-400);
+    out.days = Object.keys(days).sort(function (x, y) { return dayNumber(x) - dayNumber(y); }).slice(-400);
     out.v = FORMAT;
     return out;
   }
+  // For each page the latest mark or unmark wins. Progress saved before times were recorded
+  // counts as time 0, and between two of those a completed page stays completed.
+  function mergeDone(done, doneAt, data, report) {
+    var incoming = {};
+    Object.keys(data.doneAt).forEach(function (id) { incoming[id] = false; });
+    data.done.forEach(function (id) { incoming[id] = true; });
+    Object.keys(incoming).forEach(function (id) {
+      var mine = doneAt[id] || 0, theirs = data.doneAt[id] || 0, value = incoming[id];
+      if (theirs < mine || (theirs === mine && !value)) return;
+      if (value !== !!done[id]) { if (value) report.lessons++; else report.unmarked++; done[id] = value; }
+      if (theirs) doneAt[id] = theirs;
+    });
+  }
   function apply(data) {
-    var report = { lessons: 0, hira: { added: 0, updated: 0, kept: 0 }, kata: { added: 0, updated: 0, kept: 0 }, kanji: { added: 0, updated: 0, kept: 0 } };
-    var done = read(KEYS.done, {});
-    data.done.forEach(function (id) { if (!done[id]) { done[id] = true; report.lessons++; } });
+    function counts() { return { added: 0, updated: 0, kept: 0, removed: 0 }; }
+    var report = { lessons: 0, unmarked: 0, hira: counts(), kata: counts(), kanji: counts() };
+    var done = read(KEYS.done, {}), doneAt = read(KEYS.doneAt, {});
+    mergeDone(done, doneAt, data, report);
     var hira = mergeStore(read(KEYS.hira, null), data.hira, report.hira);
     var kata = mergeStore(read(KEYS.kata, null), data.kata, report.kata);
     var kanji = mergeStore(read(KEYS.kanji, null), data.kanji, report.kanji);
     // Write everything or nothing: storage can be full or blocked.
-    var backup = { done: localStorage.getItem(KEYS.done), hira: localStorage.getItem(KEYS.hira), kata: localStorage.getItem(KEYS.kata), kanji: localStorage.getItem(KEYS.kanji) };
+    var backup = {};
+    Object.keys(KEYS).forEach(function (k) { backup[k] = localStorage.getItem(KEYS[k]); });
     try {
       write(KEYS.done, done);
+      write(KEYS.doneAt, doneAt);
       if (hira) write(KEYS.hira, hira);
       if (kata) write(KEYS.kata, kata);
       if (kanji) write(KEYS.kanji, kanji);

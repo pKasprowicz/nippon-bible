@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **Merging progress keeps your latest choices.** Unmarking a page or resetting a course is no longer undone when you merge progress from another device: the newer choice wins, and a reset also removes the earlier progress there. Transfer links and files from this version can't be opened by older versions; older ones still open here.
+
+### Fixed
+- A transfer that only added kanji progress no longer says "Nothing new".
+- A page left open in another tab no longer overwrites pages completed since.
+
 ## [1.23.3] - 2026-12-22
 
 ### Fixed
