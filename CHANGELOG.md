@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.24.0] - 2026-12-24
 
 ### Added
 - **Automatic sync between devices, without an account.** Turn it on under *Sync progress* with an invitation code, and open the pairing link, or scan its QR code, on your other device. Progress is encrypted on your device before it is uploaded. Turn it off, or delete the copy on the server, at any time. A privacy note on the same page says what is stored.
