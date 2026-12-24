@@ -1743,7 +1743,10 @@
   /* ---------- automatic sync (assets/sync.js) ---------- */
   var redrawSync = null; // set while the Sync progress page is open
   if (window.NBSync) window.NBSync.onChange(function (what) {
-    if (what === 'progress') reloadDone();
+    if (what === 'progress') {
+      reloadDone();
+      if (rendered === 'home') showHome(); // its tiles show counts
+    }
     if (redrawSync) redrawSync();
   });
   function syncBox(joinCode, onMerged) {
@@ -1767,7 +1770,7 @@
     function draw() {
       var s = S.state(), nodes = [el('h2', { text: 'Automatic sync' })];
       if (pending) {
-        nodes.push(el('p', { text: (s ? 'This pairing link replaces the sync this device uses now. ' : '') + 'Join only with a link you made on your own device: the progress on both is combined, and both see it from then on.' }),
+        nodes.push(el('p', { text: (s ? 'This pairing link replaces the sync this device uses now. ' : '') + 'Join only with a link you made on your own device: the progress on both is combined, and both see it from then on. A course reset made on either also removes that course\'s older progress from the other.' }),
           el('div', { 'class': 'hw-actions' }, [
             button('Join sync', true, function () { act('Joining…', S.join(pending)); }),
             button('Cancel', false, function () { pending = ''; draw(); })
@@ -1779,7 +1782,7 @@
           button('Sync now', true, function () { act('Syncing…', S.sync()); }),
           button('Add a device', false, function () {
             linkBox.value = link(); linkBox.hidden = false; linkBox.select();
-            var told = 'Open this link on your other device, or paste it there. Keep it private: anyone who has it can read and change your progress.';
+            var told = 'Open this link on your other device, or paste it there (on an iPhone with the app installed, paste it: a tapped link opens Safari). Keep it private: anyone who has it can read and change your progress.';
             status.textContent = told;
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(linkBox.value).then(function () { status.textContent = 'Link copied. ' + told; }, function () {});
           }),
@@ -1807,7 +1810,11 @@
       box.replaceChildren.apply(box, nodes);
     }
     // Redraw after a background sync, but not under the reader's hands.
-    redrawSync = function () { if (box.isConnected && !box.contains(document.activeElement) && linkBox.hidden) draw(); };
+    redrawSync = function () {
+      if (!box.isConnected) return;
+      onMerged();
+      if (!box.contains(document.activeElement) && linkBox.hidden) draw();
+    };
     draw();
     return box;
   }

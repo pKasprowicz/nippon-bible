@@ -1093,6 +1093,8 @@
         sh.body.replaceChildren(stats, el('div', { 'class': 'hw-start' }, actions));
       }
       function stat(n, label) { return el('div', { 'class': 'hw-stat' }, [el('strong', { text: String(n) }), el('span', { text: label })]); }
+      // Progress merged from another device: refresh the counts, but never under a running round.
+      document.addEventListener('nb-hira-changed', function () { if (sh.root.isConnected && sh.body.querySelector('.hw-stats')) overview(); });
       overview();
       return sh.root;
     };

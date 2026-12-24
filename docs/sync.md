@@ -13,8 +13,12 @@ link and file transfer ([exercises.md](exercises.md#progress-and-sync)) stays an
   the same as for links and files.
 - A round fetches the record, merges it, and writes back only if something differs. The write names
   the version it read; if another device wrote first, the round starts again.
-- It runs when the app opens, comes back online, is hidden or shown, and every five minutes while
-  visible. Offline, the app works from local data and syncs later.
+- It runs when the app opens, comes back online, is hidden or shown, ten seconds after moving to
+  another page, and every five minutes while visible. Offline, the app works from local data and syncs later.
+- After merging remote progress, the home tiles, the review overview, the map and the *Sync progress*
+  summary redraw. A round in progress is left alone.
+- On iPhone an installed app has its own storage and a tapped link opens Safari, so pair the installed
+  app by pasting the link.
 - A device whose record has been deleted (by *Delete synced copy* or the 12-month cleanup) turns
   sync off rather than uploading it again.
 

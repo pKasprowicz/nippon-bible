@@ -11,7 +11,7 @@
   var KEY = 'nb-sync'; // { code, version, hash, at, error }
   var P = window.NBProgress;
   var supported = !!(P && window.crypto && crypto.subtle && window.fetch);
-  var listeners = [], running = null, lastRun = 0;
+  var listeners = [], running = null, again = false, lastRun = 0, soon = 0;
 
   function state() {
     try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
@@ -150,9 +150,14 @@
     });
   }
 
+  // A call during a running round asks for one more: what just changed may have missed it.
   function sync() {
     if (!supported || !state()) return Promise.resolve();
-    if (!running) running = run().then(function () { running = null; }, function (e) { running = null; throw e; });
+    if (running) again = true;
+    else {
+      var round = function () { again = false; return run().then(function () { return again ? round() : undefined; }); };
+      running = round().then(function () { running = null; }, function (e) { running = null; throw e; });
+    }
     return running;
   }
   function quietly() { sync().catch(function () { /* shown on the Sync progress page */ }); }
@@ -177,6 +182,8 @@
 
   if (!supported) return;
   window.addEventListener('online', quietly);
+  // Moving to another page usually follows something worth saving.
+  window.addEventListener('hashchange', function () { clearTimeout(soon); soon = setTimeout(quietly, 10000); });
   document.addEventListener('visibilitychange', function () {
     // Leaving: save what was just done. Coming back: fetch what other devices did meanwhile.
     if (document.visibilityState === 'hidden' || Date.now() - lastRun > 30000) quietly();
