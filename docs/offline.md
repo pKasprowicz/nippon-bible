@@ -9,6 +9,8 @@ updates, the reset page and audio playback.
   with a launcher icon; iOS uses *Add to Home Screen*).
 - `sw.js` is a service worker. On install it saves every file listed in `precache.json`, then serves
   the site from that cache. Google Fonts are cached as they are used.
+- The site's own address (`./`, with or without a `#` route) is answered with the saved `index.html`,
+  whether it is a page load or a plain `fetch()`, such as one from a browser extension.
 - The deploy runs `node scripts/build-offline.mjs _site`, which writes `precache.json` (every published
   file with a hash of its contents) and stamps `BUILD = '__BUILD__'` in `sw.js` with a hash of the
   whole site. Keep the placeholder in `sw.js`, and don't commit `precache.json`.
