@@ -1,0 +1,24 @@
+name: Keep sync service awake
+
+# Supabase pauses a free project after a week without activity, which stops progress sync.
+# This asks it for a record that doesn't exist every other day. See docs/sync.md.
+on:
+  schedule:
+    - cron: '23 5 */2 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query the sync database
+        env:
+          # Public values, the same as in assets/sync.js.
+          URL: https://klreujqsfhdzyhwwaggn.supabase.co/rest/v1/rpc/sync_get
+          KEY: sb_publishable_C6slhb41Lm0U1ZclJhtZQw_pA7ds0RP
+        run: |
+          curl --fail-with-body --silent --show-error --retry 3 --max-time 30 \
+            -H "apikey: $KEY" -H 'Content-Type: application/json' \
+            -d '{"p_id":"keep-alive"}' "$URL"

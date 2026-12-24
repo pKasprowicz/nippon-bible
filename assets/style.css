@@ -514,6 +514,11 @@ details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px
   background: var(--surface); color: var(--ink); font: 13px/1.4 var(--font-mono); resize: vertical; word-break: break-all;
 }
 .sync-code[hidden] { display: none; }
+.sync-invite { width: 100%; max-width: 280px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: inherit; font: inherit; text-transform: uppercase; }
+/* Black on white in both themes: cameras read that best. */
+.sync-qr { width: 240px; max-width: 100%; margin-top: 12px; background: #fff; border-radius: 12px; overflow: hidden; }
+.sync-qr[hidden] { display: none; }
+.sync-qr svg { display: block; width: 100%; height: auto; }
 .sync-status { margin: 10px 0 0; font-size: 15px; }
 .sync-status:empty { display: none; }
 .sync-error { margin: 10px 0 0; color: var(--accent); font-weight: 600; }
