@@ -90,7 +90,15 @@
       keepalive: body.length < 60000 // lets a save finish while the app is being closed
     }).then(function (r) {
       return r.text().then(function (text) {
-        if (!r.ok) throw fail(/sync_full/.test(text) ? 'The sync service is full. Try again later.' : 'The sync service didn\'t answer (HTTP ' + r.status + ').');
+        if (!r.ok) {
+          if (/sync_invite_invalid/.test(text)) throw fail('That invitation code isn\'t valid. Check it and try again.');
+          if (/sync_invite_used/.test(text)) {
+            var used = fail('That invitation already has a synced copy.');
+            used.used = true;
+            throw used;
+          }
+          throw fail('The sync service didn\'t answer (HTTP ' + r.status + ').');
+        }
         return text ? JSON.parse(text) : null;
       });
     }, function () { throw fail('No connection to the sync service.'); });
@@ -98,7 +106,8 @@
 
   /* ---------- one round of syncing ---------- */
   // mode: 'create' (new code), 'join' (code from another device) or nothing (already paired).
-  function round(s, keys, mode, attempt) {
+  // invite: { code, replace }, needed to create.
+  function round(s, keys, mode, attempt, invite) {
     var known = mode ? 0 : s.version || 0;
     return rpc('sync_get', { p_id: keys.id, p_known: known }).then(function (remote) {
       if (!remote && mode === 'join') throw fail('No synced progress found for this code. Check that you copied the whole link.');
@@ -120,7 +129,9 @@
           var upToDate = remote && (theirs === null ? hash === s.hash : theirs === mine);
           if (upToDate) return { version: version, hash: hash };
           return P.encode(snapshot).then(function (text) { return encrypt(keys.key, text); }).then(function (data) {
-            return rpc('sync_put', { p_id: keys.id, p_expected: version, p_data: data });
+            var args = { p_id: keys.id, p_expected: version, p_data: data };
+            if (!version) { args.p_invite = invite.code; args.p_replace = invite.replace; }
+            return rpc('sync_put', args);
           }).then(function (next) {
             if (next) return { version: next, hash: hash };
             if (attempt >= 3) throw fail('Another device keeps changing the synced copy. Try again in a moment.');
@@ -134,12 +145,12 @@
   function exclusive(fn) {
     return navigator.locks ? navigator.locks.request('nb-sync', fn) : fn();
   }
-  function run(code, mode) {
+  function run(code, mode, invite) {
     return exclusive(function () {
       var s = mode ? { code: code } : state();
       if (!s) return Promise.resolve();
       lastRun = Date.now();
-      return derive(s.code).then(function (keys) { return round(s, keys, mode, 0); }).then(function (res) {
+      return derive(s.code).then(function (keys) { return round(s, keys, mode, 0, invite); }).then(function (res) {
         if (!mode && !state()) return; // turned off while syncing
         setState({ code: s.code, version: res.version, hash: res.hash, at: Date.now() });
       }).catch(function (e) {
@@ -167,7 +178,8 @@
     state: state,
     extractCode: extractCode,
     sync: sync,
-    start: function () { return run(toB64url(crypto.getRandomValues(new Uint8Array(16))), 'create'); },
+    // replace: give up the copy this invitation already has (its devices stop syncing).
+    start: function (invite, replace) { return run(toB64url(crypto.getRandomValues(new Uint8Array(16))), 'create', { code: invite, replace: !!replace }); },
     join: function (code) { return run(code, 'join'); },
     stop: function () { setState(null); },
     remove: function () {

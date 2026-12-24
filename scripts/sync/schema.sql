@@ -4,6 +4,8 @@
 -- The table holds one encrypted blob per sync code. Row-level security is on with no policies,
 -- so the publishable key cannot read or list it: the only way in is through the three functions,
 -- and each needs the record's id, which only devices holding the sync code can derive.
+-- A new record also needs an invitation, which only you can create, here in the SQL editor:
+--   select create_invite('nickname');
 
 create table if not exists public.sync (
   id         text primary key check (id ~ '^[A-Za-z0-9_-]{43}$'),
@@ -14,6 +16,36 @@ create table if not exists public.sync (
 );
 alter table public.sync enable row level security;
 revoke all on public.sync from anon, authenticated;
+
+-- Only the hash of an invitation is kept. Deleting one also deletes its synced copy.
+create table if not exists public.invites (
+  id         bigint generated always as identity primary key,
+  hash       text not null unique,
+  label      text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.invites enable row level security;
+revoke all on public.invites from anon, authenticated;
+
+alter table public.sync add column if not exists invite_id bigint references public.invites(id) on delete cascade;
+create unique index if not exists sync_one_per_invite on public.sync (invite_id);
+
+-- Dashes, spaces and capitals don't matter when an invitation is typed in.
+create or replace function public.invite_hash(p_invite text)
+returns text language sql immutable set search_path = '' as $$
+  select encode(sha256(convert_to(regexp_replace(lower(p_invite), '[^0-9a-f]', '', 'g'), 'UTF8')), 'hex');
+$$;
+
+-- Returns the new invitation. It is shown this once only.
+create or replace function public.create_invite(p_label text)
+returns text language plpgsql set search_path = '' as $$
+declare secret text := substr(gen_random_uuid()::text, 1, 8) || substr(gen_random_uuid()::text, 1, 8); -- 64 random bits
+begin
+  insert into public.invites (hash, label) values (public.invite_hash(secret), p_label);
+  return upper(substr(secret, 1, 4) || '-' || substr(secret, 5, 4) || '-' || substr(secret, 9, 4) || '-' || substr(secret, 13, 4));
+end $$;
+-- Supabase lets the public key call new functions unless that is taken away.
+revoke all on function public.create_invite(text), public.invite_hash(text) from public, anon, authenticated;
 
 -- null if there is no record; "data" is null when the caller already has this version.
 create or replace function public.sync_get(p_id text, p_known bigint default 0)
@@ -30,17 +62,24 @@ end $$;
 
 -- Writes only if the record is still at version p_expected (0: it must not exist yet).
 -- Returns the new version, or null when another device got there first.
-create or replace function public.sync_put(p_id text, p_expected bigint, p_data text)
+-- Creating a record needs an invitation; each has one record, replaced only when p_replace says so.
+drop function if exists public.sync_put(text, bigint, text);
+create or replace function public.sync_put(p_id text, p_expected bigint, p_data text, p_invite text default null, p_replace boolean default false)
 returns bigint language plpgsql security definer set search_path = '' as $$
-declare v bigint;
+declare v bigint; inv bigint;
 begin
   if p_expected = 0 then
-    -- Limits on new records, so that nobody can fill the database through the public key.
-    if (select count(*) from public.sync s where s.created_at > now() - interval '1 hour') >= 100
-       or (select count(*) from public.sync) >= 4000 then
-      raise exception 'sync_full';
+    select i.id into inv from public.invites i where i.hash = public.invite_hash(p_invite) for update;
+    if inv is null then
+      raise exception 'sync_invite_invalid';
     end if;
-    insert into public.sync (id, data) values (p_id, p_data)
+    if exists (select 1 from public.sync s where s.invite_id = inv) then
+      if not p_replace then
+        raise exception 'sync_invite_used';
+      end if;
+      delete from public.sync s where s.invite_id = inv;
+    end if;
+    insert into public.sync (id, data, invite_id) values (p_id, p_data, inv)
       on conflict (id) do nothing returning version into v;
   else
     update public.sync s set data = p_data, version = s.version + 1, used_at = now()
@@ -54,8 +93,8 @@ returns void language sql security definer set search_path = '' as $$
   delete from public.sync s where s.id = p_id;
 $$;
 
-revoke all on function public.sync_get(text, bigint), public.sync_put(text, bigint, text), public.sync_delete(text) from public;
-grant execute on function public.sync_get(text, bigint), public.sync_put(text, bigint, text), public.sync_delete(text) to anon;
+revoke all on function public.sync_get(text, bigint), public.sync_put(text, bigint, text, text, boolean), public.sync_delete(text) from public;
+grant execute on function public.sync_get(text, bigint), public.sync_put(text, bigint, text, text, boolean), public.sync_delete(text) to anon;
 
 -- Delete records that no device has used for 12 months.
 create extension if not exists pg_cron;
