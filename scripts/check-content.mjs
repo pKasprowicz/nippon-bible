@@ -1,9 +1,13 @@
 // Sanity checks for the course content and the website that renders it.
 // Run: node scripts/check-content.mjs
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { dirname, join, normalize } from 'node:path';
+import { tmpdir } from 'node:os';
+import { posix } from 'node:path';
 import vm from 'node:vm';
 import { buildSearchIndex } from './build-search.mjs';
+
+// Forward slashes on every system, to match the paths built from folder names below.
+const { dirname, join, normalize } = posix;
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -226,7 +230,7 @@ for (const [page, slug, heading] of searchSections) if (slug && !heading.trim())
 //     and the fetched substance and link data are present.
 {
   const { execFileSync } = await import('node:child_process');
-  const tmp = (process.env.TMPDIR || '/tmp') + '/nb-terms-report.json';
+  const tmp = join(tmpdir(), 'nb-terms-report.json');
   execFileSync(process.execPath, ['scripts/build-terms.mjs', '--report', tmp]);
   const miss = JSON.parse(readFileSync(tmp, 'utf8'));
   for (const [text, page] of miss.ja) fail(`terms: no pop-up entry for 「${text}」 (${page}); add it to terms/words.tsv`);
