@@ -1969,6 +1969,16 @@
           el('li', { text: 'Game proficiency keeps the record with more answers; best scores keep the higher one; streak days are combined.' }),
           el('li', { text: 'Your theme and flashcard deck choices stay per device.' })
         ])
+      ]),
+      el('section', { 'class': 'sync-box' }, [
+        el('h2', { text: 'Privacy' }),
+        el('ul', { 'class': 'sync-list' }, [
+          el('li', { text: 'This site sets no cookies and uses no analytics. Without automatic sync, your progress stays in this browser unless you send a link or file yourself.' }),
+          el('li', { text: 'With sync on, Supabase stores your progress encrypted on your device, so the database can\'t read it. It also stores a random record number, when the copy was made and last used, and the nickname and creation date of your invitation.' }),
+          el('li', { text: 'Supabase sees your IP address and keeps request logs for a short time.' }),
+          el('li', { text: '"Delete synced copy" removes your progress from the server, and a copy unused for 12 months is deleted. To see or remove your nickname, ask whoever gave you the invitation.' }),
+          el('li', { text: 'The site itself is hosted on GitHub Pages and loads fonts from Google; both see your IP address.' })
+        ])
       ])
     );
     if (joinCode) {

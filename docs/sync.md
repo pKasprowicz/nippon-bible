@@ -50,5 +50,9 @@ the secret key or database password in the repository.
 
 - Set up or update: run the whole SQL file in the project's SQL editor.
 - Limits: 100,000 characters per record, one record per invitation.
+- [keep-alive.yml](../.github/workflows/keep-alive.yml) queries the database every other day so the
+  free plan doesn't pause it. GitHub switches scheduled workflows off after 60 days without
+  repository activity; turn it back on under *Actions*.
+- The privacy note is on the *Sync progress* page (`assets/app.js`). Update it when what is stored changes.
 - The free plan pauses a project after a quiet week. Sync then shows an error until the project is
   resumed in the dashboard; nothing on the devices is lost.
