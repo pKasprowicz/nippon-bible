@@ -6,7 +6,8 @@ link and file transfer ([exercises.md](exercises.md#progress-and-sync)) stays an
 ## How it works
 
 - `assets/sync.js` keeps a random 128-bit sync code in `localStorage` (`nb-sync`). The pairing link
-  is `#/sync/<code>`; opening it asks before joining.
+  is `#/sync/<code>`, also shown as a QR code (`assets/vendor/qrcode.js`, qrcode-generator 2.0.4, MIT);
+  opening it asks before joining.
 - From the code (HKDF) it derives the record id and an AES-GCM key. The server gets the id and the
   encrypted blob, never the code or the key. A lost code cannot be recovered.
 - The blob is the transfer format of `assets/progress.js`, so merge rules and the format version are

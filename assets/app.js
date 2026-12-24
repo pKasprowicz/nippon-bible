@@ -1755,6 +1755,14 @@
     if (!S || !S.supported) return box.appendChild(el('p', { text: 'Automatic sync isn\'t available in this browser.' })), box;
     var status = el('p', { 'class': 'sync-status', 'aria-live': 'polite' });
     var linkBox = el('textarea', { 'class': 'sync-code', readonly: true, rows: '2', 'aria-label': 'Pairing link', hidden: true });
+    var qrBox = el('div', { 'class': 'sync-qr', role: 'img', 'aria-label': 'QR code of the pairing link', hidden: true });
+    function showQr(text) {
+      if (!window.qrcode) return; // the link alone still works
+      var qr = window.qrcode(0, 'M'); // size chosen to fit, medium error correction
+      qr.addData(text); qr.make();
+      qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); // margin: the 4-module quiet zone
+      qrBox.hidden = false;
+    }
     var pending = joinCode;
     function button(text, primary, onclick) {
       return el('button', { 'class': primary ? 'btn primary' : 'btn', type: 'button', text: text, onclick: onclick });
@@ -1782,7 +1790,8 @@
           button('Sync now', true, function () { act('Syncing…', S.sync()); }),
           button('Add a device', false, function () {
             linkBox.value = link(); linkBox.hidden = false; linkBox.select();
-            var told = 'Open this link on your other device, or paste it there (on an iPhone with the app installed, paste it: a tapped link opens Safari). Keep it private: anyone who has it can read and change your progress.';
+            showQr(linkBox.value);
+            var told = 'Scan the code with your other device\'s camera, or send it this link. On an iPhone with the app installed, paste the link into the app: a scanned or tapped link opens Safari. Keep it private: anyone who has it can read and change your progress.';
             status.textContent = told;
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(linkBox.value).then(function () { status.textContent = 'Link copied. ' + told; }, function () {});
           }),
@@ -1792,10 +1801,10 @@
           button('Delete synced copy', false, function () {
             if (window.confirm('Delete the copy on the sync server? Sync stops on every device; the progress on each device is kept.')) act('Deleting…', S.remove());
           })
-        ]), linkBox);
+        ]), qrBox, linkBox);
       } else {
         var paste = el('textarea', { 'class': 'sync-code', rows: '2', placeholder: 'Paste a pairing link here', 'aria-label': 'Paste a pairing link' });
-        linkBox.hidden = true;
+        linkBox.hidden = true; qrBox.hidden = true;
         nodes.push(el('p', { text: 'Keep your devices up to date without an account. Progress is encrypted on your device before it is sent to Supabase, the hosting service, which cannot read it but does see your IP address. A copy unused for 12 months is deleted.' }),
           el('div', { 'class': 'hw-actions' }, [button('Turn on sync', true, function () { act('Turning on…', S.start()); })]),
           el('p', { text: 'Already on for another device? Paste its pairing link:' }), paste,
