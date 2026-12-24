@@ -103,8 +103,11 @@ self.addEventListener('fetch', (event) => {
     const cache = await caches.open(CACHE);
     // The site routes by #hash, so every page load is index.html,
     // except a file opened directly, such as a diagram opened full size.
+    // The site's own address is saved only as index.html, and not only page loads ask for it
+    // (a browser extension may fetch() the open page), so answer any request for it.
+    const isHome = url.pathname === new URL('./', self.location).pathname;
     const isFile = /\.[a-z0-9]+$/i.test(url.pathname) && !/\/index\.html$/.test(url.pathname);
-    if (req.mode === 'navigate' && !isFile) {
+    if (isHome || (req.mode === 'navigate' && !isFile)) {
       return (await cache.match('index.html', { ignoreVary: true })) || fetch(req);
     }
     // ignoreVary: GitHub Pages sends "Vary: Accept-Encoding", and audio elements send a

@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- **No more failed requests for the site's own address.** A browser extension (or anything else) asking
+  for the open page without loading it got a network error offline or on a poor connection. It is now
+  answered from the saved copy.
+
 ## [1.24.1] - 2026-12-24
 
 ### Fixed
