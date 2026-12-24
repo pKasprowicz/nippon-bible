@@ -7,12 +7,17 @@
      the best scores and earlier streak days of a copy that hadn't seen the reset
    - review items: the copy reviewed most recently wins (then more reviews, then later due)
    - game stats per character: the record with more answers wins
-   - best scores: the higher one; streak days: the union */
+   - best scores: the higher one; streak days: the union
+   Times that can't be true (negative, or well in the future) are ignored: anyone can craft a link,
+   and such a time would outrank everything done afterwards. */
 (function () {
   'use strict';
 
   var KEYS = { done: 'nb-done', doneAt: 'nb-done-at', hira: 'nb-hira', kata: 'nb-kata', kanji: 'nb-kanji' };
   var FORMAT = 3; // 3 added page mark times (da) and course reset times (x)
+  var DAY = 864e5;
+  var CLOCK_SLACK = 2 * DAY;    // how far ahead another device's clock may be
+  var MAX_INTERVAL = 32 * DAY;  // the longest wait before a review (see kana-engine.js)
 
   function read(key, fallback) {
     try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; }
@@ -128,6 +133,24 @@
   }
 
   /* ---------- merging ---------- */
+  function possible(t, ahead) { return typeof t === 'number' && t >= 0 && t <= Date.now() + CLOCK_SLACK + (ahead || 0); }
+  function time(t) { return possible(t) ? t : 0; }
+  // A copy of a store without impossible times. It cleans what is saved here as well as what comes
+  // in, so a device that already took such a time recovers at its next merge.
+  function cleanStore(st) {
+    var out = JSON.parse(JSON.stringify(st));
+    if (!possible(out.reset)) delete out.reset;
+    Object.keys(out.srs || {}).forEach(function (id) {
+      var it = out.srs[id];
+      it.last = time(it.last);
+      if (!possible(it.due, MAX_INTERVAL)) it.due = 0; // due now, rather than never
+    });
+    Object.keys(out.game || {}).forEach(function (k) { out.game[k].last = time(out.game[k].last); });
+    var latest = new Date(Date.now() + CLOCK_SLACK);
+    var limit = dayNumber(latest.getFullYear() + '-' + (latest.getMonth() + 1) + '-' + latest.getDate());
+    out.days = (out.days || []).filter(function (d) { return dayNumber(d) <= limit; });
+    return out;
+  }
   function newer(a, b) { // true when review item b should replace a
     if ((b.last || 0) !== (a.last || 0)) return (b.last || 0) > (a.last || 0);
     if ((b.n || 0) !== (a.n || 0)) return (b.n || 0) > (a.n || 0);
@@ -150,7 +173,8 @@
   }
   function mergeStore(local, incoming, report) {
     if (!incoming) return local;
-    var out = local ? JSON.parse(JSON.stringify(local)) : { srs: {}, best: {}, days: [], game: {} };
+    var out = cleanStore(local || { srs: {}, best: {}, days: [], game: {} });
+    incoming = cleanStore(incoming);
     var reset = Math.max(out.reset || 0, incoming.reset || 0);
     var before = Object.keys(out.srs || {}).length;
     out = afterReset(out, reset);
@@ -179,10 +203,11 @@
   // counts as time 0, and between two of those a completed page stays completed.
   function mergeDone(done, doneAt, data, report) {
     var incoming = {};
+    Object.keys(doneAt).forEach(function (id) { if (!possible(doneAt[id])) delete doneAt[id]; });
     Object.keys(data.doneAt).forEach(function (id) { incoming[id] = false; });
     data.done.forEach(function (id) { incoming[id] = true; });
     Object.keys(incoming).forEach(function (id) {
-      var mine = doneAt[id] || 0, theirs = data.doneAt[id] || 0, value = incoming[id];
+      var mine = doneAt[id] || 0, theirs = time(data.doneAt[id]), value = incoming[id];
       if (theirs < mine || (theirs === mine && !value)) return;
       if (value !== !!done[id]) { if (value) report.lessons++; else report.unmarked++; done[id] = value; }
       if (theirs) doneAt[id] = theirs;
