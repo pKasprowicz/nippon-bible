@@ -27,6 +27,9 @@ then works with no connection. On Android, choose *Install app* in Chrome's ⋮ 
 *Install the app* link on the home page) to get a launcher icon; on iPhone, use Safari's
 *Share › Add to Home Screen*. See *Install & offline* in the site's menu.
 
+**Keep your progress on every device:** *Sync progress* in the site's menu moves it by link or file,
+or, with an invitation code, syncs it automatically and encrypted, without an account.
+
 **Search everything:** the magnifier in the site's top bar (or the `/` key) searches every lesson,
 course and handbook at once, in English, romaji, kana or kanji, and opens the matching section.
 It works offline too.
