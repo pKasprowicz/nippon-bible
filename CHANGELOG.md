@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-29
+
 ### Added
 - **First sentences.** A new module in Language: nine units on making simple sentences, in romaji and kana, with a new exercise where you tap words into order. It needs no Japanese reading; words you practise join your kana reviews if you have started those scripts.
 - **Parts of kanji.** Each of units 1 to 8 of the kanji course shows the building blocks in its kanji (water, gate, hand…), says which are dictionary radicals, and drills them, including a guess at a kanji you haven't learned. Parts you practise join the kanji daily review. A new page lists them all. Completed units stay completed.
