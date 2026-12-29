@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.24.3] - 2026-12-29
 
 ### Fixed
 - **A slow or unreachable font server no longer delays the page.** Text shows at once in the system font and switches to Noto Sans JP when it arrives. Saved font files are no longer downloaded again on each use.
