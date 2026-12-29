@@ -62,6 +62,6 @@ The pictures are public-domain Meiji prints and early photographs, and freely li
 
 Finally, a [glossary](14-glossary.md) and the [complete list of sources and image credits](15-sources.md).
 
-This handbook builds on the practical [Lesson 6: Subways in Tokyo & Osaka](../lessons/06-subways.md) of the Japan guide.
+This handbook builds on the practical [Lesson 2: Subways in Tokyo & Osaka](../lessons/06-subways.md) of the travel guide.
 
 ➡️ Begin with [Chapter 1: The first railway](01-first-line.md)

@@ -1,4 +1,4 @@
-# Lesson 7: Customs, Etiquette, Do's & Don'ts
+# Lesson 3: Customs, Etiquette, Do's & Don'ts
 
 Japanese etiquette rests on three ideas: **don't inconvenience others**
 (*meiwaku o kakenai*), **keep inside and outside separate** (shoes, dirt,
@@ -109,6 +109,6 @@ perfect, but making an effort is noticed and appreciated.
 - **Blow your nose** at the table or loudly in public. Step aside, or into a toilet.
 - **Point** with your chopsticks or your index finger at people.
 - **Litter**, or leave rubbish at sightseeing spots.
-- Bring **medicines** into Japan without checking the rules. Some common European cold and ADHD medicines are banned (see Lesson 8).
+- Bring **medicines** into Japan without checking the rules. Some common European cold and ADHD medicines are banned (see Lesson 4).
 
-➡️ Next: [Lesson 8: Tourist pitfalls](08-pitfalls.md)
+➡️ Next: [Lesson 4: Tourist pitfalls](08-pitfalls.md)

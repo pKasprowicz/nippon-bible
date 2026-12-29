@@ -1,4 +1,4 @@
-# Lesson 4: Phrases & Sentence Patterns
+# Phrases & Sentence Patterns
 
 ## 1. The ten phrases you'll use every day
 
@@ -112,4 +112,4 @@ Turn any statement into a question by adding **ka**: *Daijōbu desu.* (It's OK.)
 | **tennai de omeshiagari desu ka?** | eating in? | *Tennai de.* (eat in) / *Mochikaeri de.* (take away) |
 | **arigatō gozaimashita** | thank you (said as you leave) | *Dōmo* or *gochisōsama deshita* |
 
-➡️ Next: [Lesson 5: Situations](05-situations.md)
+➡️ Next: [Picture dictionary](../pictures/00-start.md)

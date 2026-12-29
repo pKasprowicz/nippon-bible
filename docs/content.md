@@ -16,7 +16,12 @@ dictionary and the signs gallery. The exercise blocks used in the courses are in
 - Pages are `<folder>/NN-name.md` in the content folders (`lessons/`, `hiragana/`, `katakana/`,
   `kanatest/`, `kanji/`, the handbooks, `pictures/`, `signs/`). Register every page in `LESSONS` in
   `assets/app.js` (id, file, group, title); the content check fails on an unregistered page. The
-  Japan guide's overview is `lessons/00-guide.md`; other parts start at `00-start.md`.
+  travel guide's overview is `lessons/00-guide.md`; other parts start at `00-start.md`.
+- Each group in `GROUPS` belongs to a module, `language` or `culture`, and names what its pages are
+  called (`unit`). Keep a module's pages together in `LESSONS`: previous/next follow that order and
+  stop at the module's edge. `lessons/` holds pages of both modules.
+- Page ids are what saved progress is keyed by: never rename one, even when a page moves or its
+  number on screen changes.
 - Use `##` for a page's main sections and `###` for subsections. The site builds each page's
   contents navigation and the search results from them, so keep headings short. To link to a
   section, use the GitHub anchor (`06-subways.md#2-tokyo`); the link works on GitHub and on the site.

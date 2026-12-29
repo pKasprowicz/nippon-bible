@@ -1,4 +1,4 @@
-# Lesson 6: Subways in Tokyo & Osaka
+# Lesson 2: Subways in Tokyo & Osaka
 
 Both cities have huge networks, but they're logical once you know how the
 signs work. Plan routes with Google Maps or a transit app, and use this lesson
@@ -127,4 +127,4 @@ Shin-Ōsaka ── Umeda ── Shinsaibashi ── Namba ── Tennōji
 If something goes wrong at the gate (it beeps and closes), step back and go
 to the **staffed window** (有人改札 *yūjin kaisatsu*) next to the gates.
 
-➡️ Next: [Lesson 7: Customs & etiquette](07-etiquette.md)
+➡️ Next: [Lesson 3: Customs & etiquette](07-etiquette.md)

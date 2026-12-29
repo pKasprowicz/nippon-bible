@@ -7,6 +7,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **The site is now in two modules, Language and Culture.** Home shows the two, each with its own page, and the sidebar lists one at a time. *Language* holds pronunciation, the writing overview, the kana and kanji courses, the kana test, core words, phrases, the picture dictionary and the signs gallery, in a suggested order with today's reviews on top. *Culture* holds the travel guide and the six handbooks. The travel guide's lessons are now numbered 1 to 6. Your progress is unaffected.
 - **Documentation caught up with sync and the font fix.** The README mentions progress transfer and sync, and the contributor docs list the sync guide.
 
 ## [1.24.4] - 2026-12-29

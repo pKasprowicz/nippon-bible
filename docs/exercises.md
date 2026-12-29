@@ -13,7 +13,8 @@ and transferred. The rules for what a unit may contain are in [content.md](conte
   (`say`); that enables the `meaning` and `find` question modes.
 - The kana test (`assets/kana-test.js`) reuses the hiragana and katakana data; see
   [content.md](content.md#kana-test).
-- The home page tiles are built in `showHome()` in `assets/app.js`.
+- The home and module pages are built in `showHome()`, `showLanguage()` and `showCulture()` in
+  `assets/app.js`.
 - After a correct answer the exercises wait for the answer's sound to finish (at most 4 s more,
   1.5 s in speed rounds) before showing the next question, so it isn't cut off. They preload the
   current and next question's sound (`ctx.preload`); see [offline.md](offline.md#audio-playback).
@@ -59,7 +60,7 @@ GitHub they show as plain text). The content check verifies their syntax.
 
 - All progress is in `localStorage`: `nb-done` (completed pages), `nb-done-at` (when each page was
   marked or unmarked), `nb-hira`, `nb-kata` and `nb-kanji` (review deck, game stats, best scores,
-  streak days, last reset; format `v: 3`), plus per-device preferences `nb-theme` and `nb-deck`.
+  streak days, last reset; format `v: 3`), plus per-device preferences `nb-theme`, `nb-deck` and `nb-last` (the last page opened).
 - Merging must be safe to repeat and give the same result in either direction. For pages the latest
   mark or unmark wins. A course reset leaves an empty store with its time (`reset`); merging then
   drops items and game stats not practised since, and, from a copy that hadn't seen the reset, its

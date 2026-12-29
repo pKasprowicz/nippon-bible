@@ -1,4 +1,4 @@
-# Lesson 8: Common Tourist Pitfalls
+# Lesson 4: Common Tourist Pitfalls
 
 These are the mistakes that cost visitors money, time or goodwill most often,
 grouped by when you'll meet them.
@@ -32,7 +32,7 @@ grouped by when you'll meet them.
 | **Missing the last train**: services stop around midnight, and taxis are expensive. | Check your **last connection** in the app before dinner. |
 | **Big suitcases on the Shinkansen**: on the Tōkaidō, San'yō and Kyūshū lines, bags with total dimensions of 161–250 cm need a **seat with an oversized-baggage area** booked in advance. | Book it with your ticket, or send your luggage ahead. |
 | **Hauling luggage through rush hour and station stairs** | Use **luggage forwarding** (*takkyūbin*, e.g. Yamato "TA-Q-BIN"): hotel to hotel, usually next day, from any konbini or hotel front desk. |
-| **Getting lost in giant stations** (Shinjuku, Umeda, Tokyo) | Allow 10–15 minutes. Follow the **line colours** and **exit numbers**, not the crowd (see Lesson 6). |
+| **Getting lost in giant stations** (Shinjuku, Umeda, Tokyo) | Allow 10–15 minutes. Follow the **line colours** and **exit numbers**, not the crowd (see Lesson 2). |
 | **Japanese addresses**: most streets have no names, and buildings are numbered by block. | Navigate with map pins, and save your hotel's name and address in Japanese to show taxi drivers. |
 | **Over-planning**: distances in Tokyo are large, and transfers take time. | Plan **one area per half day**. Expect to walk 15,000–25,000 steps a day. |
 
@@ -44,7 +44,7 @@ grouped by when you'll meet them.
 | **Assuming walk-ins are fine** at well-known sushi, kaiseki or popular restaurants | Reserve through your hotel or a booking site. Expect queues at famous ramen shops. |
 | **Waiting to be served at a ticket-machine restaurant** | Buy a ticket (食券) from the machine at the entrance first, then hand it to staff. |
 | **Monday closures**: many museums close on Mondays (or Tuesday after a holiday), and restaurants have a **定休日** (regular day off). | Check opening days before you go. |
-| **Allergies and vegetarian diets**: fish stock (*dashi*) is in almost everything. | Carry a card in Japanese describing your diet (see Lesson 5). |
+| **Allergies and vegetarian diets**: fish stock (*dashi*) is in almost everything. | Carry a card in Japanese describing your diet (see Lesson 1). |
 
 ## 5. Sightseeing & behaviour
 
@@ -66,4 +66,4 @@ Japan is very safe, but natural hazards are real:
 - **Lost property** is usually handed in: ask at the station office or the nearest **kōban** (交番, police box).
 - Emergency numbers: **110** police · **119** ambulance & fire · **050-3816-2787** Japan Visitor Hotline.
 
-➡️ Next: [Lesson 9: Food & dishes](09-food.md)
+➡️ Next: [Lesson 5: Food & dishes](09-food.md)

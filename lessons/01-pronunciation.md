@@ -1,4 +1,4 @@
-# Lesson 1: Pronunciation
+# Pronunciation
 
 Japanese pronunciation is **easier for Europeans than English**. Spelling is
 regular, there are only five vowels, and if you speak Italian, Spanish or
@@ -92,4 +92,4 @@ Read aloud, clapping once per beat. On the website, tap the Japanese to hear it:
 4. しんかんせん *Shinkansen* (shi-n-ka-n-se-n) – 6 beats
 5. おねがいします *onegaishimasu* (o-ne-ga-i-shi-ma-s) – 7 beats
 
-➡️ Next: [Lesson 2: Writing systems & recognition](02-writing.md)
+➡️ Next: [Writing systems & recognition](02-writing.md)

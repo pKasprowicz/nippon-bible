@@ -1,6 +1,6 @@
 # 2. Food
 
-A set meal on a tray, a bowl of ramen, a sushi counter, and the words for how food tastes. For how Japanese food is made, see the [Cuisine handbook](../cuisine/00-start.md); for ordering, [Lesson 9](../lessons/09-food.md).
+A set meal on a tray, a bowl of ramen, a sushi counter, and the words for how food tastes. For how Japanese food is made, see the [Cuisine handbook](../cuisine/00-start.md); for ordering, [Lesson 5](../lessons/09-food.md).
 
 **How to use the pictures.** In *Study*, tap anything to hear its name and see it written. *Find it* says a word and you tap the object; *Name it* circles an object and you choose its name. Words you miss go into your daily review in the [kana](../hiragana/00-start.md) and [kanji](../kanji/00-start.md) courses. Romaji is hidden until you switch it on.
 

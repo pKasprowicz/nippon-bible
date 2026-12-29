@@ -1,4 +1,4 @@
-# Lesson 5: Situations
+# Lesson 1: Situations
 
 Short dialogues for the situations you'll meet most often, plus the etiquette
 that matters. **S** = staff / local, **You** = you.
@@ -159,8 +159,8 @@ Lost property often gets returned. Ask at the station office or the nearest
 
 ## 9. More on getting around and behaving well
 
-- Subways in Tokyo and Osaka: [Lesson 6](06-subways.md)
-- Customs, etiquette, do's and don'ts: [Lesson 7](07-etiquette.md)
-- Tourist pitfalls and how to avoid them: [Lesson 8](08-pitfalls.md)
+- Subways in Tokyo and Osaka: [Lesson 2](06-subways.md)
+- Customs, etiquette, do's and don'ts: [Lesson 3](07-etiquette.md)
+- Tourist pitfalls and how to avoid them: [Lesson 4](08-pitfalls.md)
 
-➡️ Next: [Lesson 6: Subways in Tokyo & Osaka](06-subways.md)
+➡️ Next: [Lesson 2: Subways in Tokyo & Osaka](06-subways.md)

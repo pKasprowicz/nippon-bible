@@ -1,4 +1,4 @@
-# Lesson 10: Cheat Sheet & Self-Test
+# Lesson 6: Cheat Sheet & Self-Test
 
 ## Cheat sheet (screenshot this)
 
@@ -140,4 +140,4 @@ Try every question before opening the answers.
 
 🎌 *Ki o tsukete!* · Take care, and have a great trip!
 
-⬅️ Back to the [Japan guide overview](00-guide.md) · Next: learn to read with the [Hiragana course](../hiragana/00-start.md)
+⬅️ Back to the [travel guide overview](00-guide.md) · Next: learn to read with the [Hiragana course](../hiragana/00-start.md)
