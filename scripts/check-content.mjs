@@ -16,7 +16,7 @@ const fail = (msg) => errors.push(msg);
 const app = readFileSync('assets/app.js', 'utf8');
 const entries = [...app.matchAll(/\{ id: '([^']+)', file: '([^']+)'/g)].map((m) => ({ id: m[1], file: m[2] }));
 const registered = entries.map((e) => e.file);
-const pageFiles = ['lessons', 'hiragana', 'katakana', 'kanji', 'cuisine', 'folklore', 'popculture', 'bathing', 'railways', 'festivals', 'pictures', 'kanatest', 'signs'].flatMap((dir) =>
+const pageFiles = ['lessons', 'hiragana', 'katakana', 'kanji', 'cuisine', 'folklore', 'popculture', 'bathing', 'railways', 'festivals', 'pictures', 'kanatest', 'signs', 'basics'].flatMap((dir) =>
   readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => `${dir}/${f}`));
 for (const e of entries) if (!existsSync(e.file)) fail(`assets/app.js lists '${e.id}' but ${e.file} is missing`);
 for (const f of pageFiles) if (!registered.includes(f)) fail(`${f} is not listed in LESSONS in assets/app.js`);
@@ -187,6 +187,19 @@ for (const file of pageFiles.filter((f) => f.startsWith('kanatest/'))) {
     if (cfg.level && !['basic', 'voiced', 'combo', 'all'].includes(cfg.level)) fail(`${file}: kanatest '${cfg.title}' has unknown level '${cfg.level}'`);
     if (cfg.kind === 'words' && rows.length < 4) fail(`${file}: kanatest '${cfg.title}' needs at least 4 word rows`);
     for (const r of rows) if (r.split('|').length < 3) fail(`${file}: kanatest row "${r}" needs word | romaji | meaning`);
+  }
+}
+
+// 4e. First sentences: every tile to build with has its romaji.
+for (const file of pageFiles.filter((f) => f.startsWith('basics/'))) {
+  for (const [, body] of readFileSync(file, 'utf8').matchAll(/```build\n([\s\S]*?)```/g)) {
+    blocks++;
+    for (const row of body.split('\n').filter((l) => l.includes('|'))) {
+      const [ja, ro, en, extra] = row.split('|').map((s) => s.trim());
+      const count = (s) => s.split(/\s+/).filter(Boolean).length;
+      if (!ja || !ro || !en || count(ja) !== count(ro)) fail(`${file}: build row "${row}" needs matching Japanese and romaji tiles, and a meaning`);
+      if (extra && extra.split(/\s+/).some((x) => !/^[^:]+:[^:]+$/.test(x))) fail(`${file}: build row "${row}" has a wrong tile without romaji`);
+    }
   }
 }
 

@@ -14,7 +14,7 @@ dictionary and the signs gallery. The exercise blocks used in the courses are in
 ## Every page
 
 - Pages are `<folder>/NN-name.md` in the content folders (`lessons/`, `hiragana/`, `katakana/`,
-  `kanatest/`, `kanji/`, the handbooks, `pictures/`, `signs/`). Register every page in `LESSONS` in
+  `kanatest/`, `kanji/`, `basics/`, the handbooks, `pictures/`, `signs/`). Register every page in `LESSONS` in
   `assets/app.js` (id, file, group, title); the content check fails on an unregistered page. The
   travel guide's overview is `lessons/00-guide.md`; other parts start at `00-start.md`.
 - Each group in `GROUPS` belongs to a module, `language` or `culture`, and names what its pages are
@@ -103,6 +103,13 @@ word | romaji | meaning   # rows, for words and exam tests
 
 Use words from the hiragana and katakana courses, so each has a recorded clip. The content check
 verifies kinds, levels and rows.
+
+## First sentences
+
+`basics/` holds `00-start.md` and one page per unit. It must not require reading Japanese: every
+example and exercise shows romaji. Spaces between words are a learning aid. A unit ends with a
+`build` block ([exercises.md](exercises.md)) marked `checkpoint: yes`, then prompts to say aloud with
+the answers in a `<details>` block.
 
 ## Picture dictionary
 

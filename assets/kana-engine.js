@@ -257,6 +257,7 @@
           if (b.getAttribute('data-value') === String(current.answerValue)) b.classList.add('is-right');
           else if (b.getAttribute('data-chosen')) b.classList.add('is-wrong');
         });
+        stage.querySelectorAll('.hw-build button').forEach(function (b) { b.disabled = true; });
         var input = stage.querySelector('.hw-input');
         if (input) { input.disabled = true; input.classList.add(res.ok ? 'is-right' : 'is-wrong'); }
         fb.className = 'hw-feedback ' + (res.ok ? 'ok' : 'bad');
@@ -301,7 +302,9 @@
         if (ctx.busy && ctx.busy()) ctx.stop();
         var promptBox = el('div', { 'class': 'hw-prompt' }, [q.prompt()]);
         var answerBox;
-        if (q.options) {
+        if (q.custom) {
+          answerBox = q.custom(respond);
+        } else if (q.options) {
           answerBox = el('div', { 'class': 'hw-options' + (q.options.length > 4 ? ' many' : '') }, q.options.map(function (o, i) {
             var b = el('button', { 'class': 'hw-opt', type: 'button', 'data-value': String(o.value), lang: o.lang || null }, [
               el('span', { 'class': 'hw-key', 'aria-hidden': 'true', text: String(i + 1) }), el('span', { 'class': 'hw-opt-label', text: o.label })
@@ -462,7 +465,8 @@
       if (mode === 'meaning') {
         // Loanwords: sound the word out, then recognise the meaning.
         q.prompt = function () {
-          return el('div', {}, [el('p', { 'class': 'hw-ask', text: (w.context ? w.context + ' · ' : '') + (KANJI_RE.test(w.k) ? 'What does this sign mean?' : 'Sound it out. What does it mean?') }), el('div', { 'class': 'hw-big hw-word', lang: 'ja', text: w.k })]);
+          return el('div', {}, [el('p', { 'class': 'hw-ask', text: (w.context ? w.context + ' · ' : '') + (KANJI_RE.test(w.k) ? 'What does this sign mean?' : 'Sound it out. What does it mean?') }), el('div', { 'class': 'hw-big hw-word', lang: 'ja', text: w.k }),
+            w.showRomaji ? el('p', { 'class': 'hw-ask', text: w.r }) : null]);
         };
         var pool = shuffle(all.filter(function (o) { return o.k !== w.k && o.m !== w.m; }));
         q.options = shuffle([w].concat(pool.slice(0, 3))).map(function (o) { return { label: o.m, value: o.k, chosenLabel: o.m + ' (' + o.k + ')' }; });
@@ -641,17 +645,19 @@
     // Word reading: ```words\ntitle: …\nmode: read|listen\nえき | eki | station | optional context
     WIDGETS.words = function (block, env) {
       var c = block.cfg, mode = c.mode || 'read';
-      var words = block.rows.map(function (r) { return { k: r[0], r: r[1], m: r[2] || '', context: r[3] || '' }; });
+      var words = block.rows.map(function (r) { return { k: r[0], r: r[1], m: r[2] || '', context: r[3] || '', showRomaji: c.romaji === 'yes' }; });
       var sh = shell(c.title || (mode === 'listen' ? 'Listen and choose' : mode === 'meaning' ? 'Guess the word' : 'Read real words'),
         mode === 'listen' ? words.length + ' words. Listen and pick the spelling you hear.'
-          : mode === 'meaning' ? words.length + ' words borrowed from other languages. Read each one aloud and pick its meaning.'
+          : mode === 'meaning' ? words.length + (c.romaji === 'yes' ? ' words. Say each one aloud and pick its meaning.' : ' words borrowed from other languages. Read each one aloud and pick its meaning.')
           : words.length + ' words. Read them aloud first, then type what you read.');
       function begin() {
         var qs = shuffle(words).map(function (w) { return wordQuestion(w, mode, words); });
         runSession(sh.body, {
           questions: qs,
           onDone: function (res) {
-            var added = enroll(words.map(function (w) { return { id: 'w:' + w.k, t: 'w', k: w.k, r: w.r, m: w.m }; }));
+            var items = words.map(function (w) { return { id: 'w:' + w.k, t: 'w', k: w.k, r: w.r, m: w.m }; });
+            // First sentences needs no kana: its words are only reviewed by those learning that script.
+            var added = /^basics/.test(env.pageKey) && ctx.enrollStarted ? ctx.enrollStarted(items) : enroll(items);
             var out = [scoreLine(res)];
             if (res.missed.length) {
               out.push(el('div', { 'class': 'hw-missed' }, [el('p', { text: 'To look at again:' })].concat(uniq(res.missed.map(function (q) { return q.answerValue; })).map(function (k) {
@@ -875,6 +881,77 @@
       }
       startScreen(sh.body, 'Start', begin);
       return el('div', {}, [grid, sh.root]);
+    };
+
+    /* ---------- sentence building ---------- */
+    // ```build\ncheckpoint: yes\nこれ は みず です | kore wa mizu desu | This is water. | が:ga
+    // Tiles are separated by spaces, in Japanese and in romaji ("_" joins words on one tile);
+    // the last column, if any, holds wrong tiles to leave out.
+    WIDGETS.build = function (block, env) {
+      var c = block.cfg;
+      function words(s) { return String(s || '').split(/\s+/).filter(Boolean); }
+      var sentences = block.rows.map(function (row) {
+        var ro = words(row[1]).map(function (r) { return r.replace(/_/g, ' '); });
+        return {
+          tiles: words(row[0]).map(function (k, i) { return { k: k, r: ro[i] || '' }; }),
+          meaning: row[2] || '',
+          extra: words(row[3]).map(function (x) { var p = x.split(':'); return { k: p[0], r: (p[1] || '').replace(/_/g, ' ') }; })
+        };
+      });
+      var sh = shell(c.title || (c.checkpoint ? 'Checkpoint: build the sentences' : 'Build the sentence'),
+        sentences.length + ' sentences. Tap the words in order; tap a placed word to take it back.' + (c.checkpoint ? ' 90% completes the unit.' : ''));
+      function tileContent(t) { return [el('span', { 'class': 'hw-tile-k', lang: 'ja', text: t.k }), el('span', { 'class': 'hw-tile-r', text: t.r })]; }
+      function question(s, i) {
+        var text = s.tiles.map(function (t) { return t.k; }).join(' ');
+        var romaji = s.tiles.map(function (t) { return t.r; }).join(' ');
+        var q = { id: 'b:' + i, k: 'b:' + i, answerValue: text, audio: text, pauseOnCorrect: true,
+          answerLabel: '<span lang="ja">' + text + '</span> · <strong>' + romaji + '</strong>',
+          sentence: { k: text, r: romaji, m: s.meaning } };
+        q.prompt = function () { return el('div', {}, [el('p', { 'class': 'hw-ask', text: 'Say it in Japanese:' }), el('p', { 'class': 'hw-build-ask', text: s.meaning })]); };
+        q.custom = function (respond) {
+          var placed = [];
+          var line = el('div', { 'class': 'hw-build-line', 'aria-label': 'Your sentence', 'aria-live': 'polite' });
+          var bank = el('div', { 'class': 'hw-build-bank' });
+          var check = el('button', { 'class': 'btn primary', type: 'button', text: 'Check', onclick: function () {
+            respond(placed.map(function (b) { return b.getAttribute('data-k'); }).join(' '));
+          } });
+          function draw() {
+            line.replaceChildren.apply(line, placed);
+            check.disabled = !placed.length;
+          }
+          shuffle(s.tiles.concat(s.extra)).forEach(function (t) {
+            var b = el('button', { 'class': 'hw-tile', type: 'button', 'data-k': t.k }, tileContent(t));
+            b.addEventListener('click', function () {
+              var at = placed.indexOf(b);
+              if (at < 0) placed.push(b); else { placed.splice(at, 1); bank.appendChild(b); }
+              draw();
+            });
+            bank.appendChild(b);
+          });
+          draw();
+          return el('div', { 'class': 'hw-build' }, [line, bank, el('div', { 'class': 'hw-actions' }, [check,
+            el('button', { 'class': 'hw-link', type: 'button', text: 'I don\'t know', onclick: function () { respond(''); } })])]);
+        };
+        q.check = function (v) { return { ok: v === text }; };
+        return q;
+      }
+      function begin() {
+        runSession(sh.body, { questions: shuffle(sentences.map(question)), onDone: function (res) {
+          var out = [scoreLine(res)];
+          if (c.checkpoint) {
+            if (res.score >= 0.9) { out.push(el('p', { 'class': 'hw-win', text: '🎉 Unit completed.' })); ctx.markDone(env.pageKey); }
+            else out.push(el('p', { 'class': 'hw-note', text: 'Not yet 90%. Look at the pattern again, then have another go.' }));
+          }
+          if (res.missed.length) out.push(el('div', { 'class': 'hw-missed' }, [el('p', { text: 'To look at again:' })].concat(res.missed.map(function (q) {
+            var s = q.sentence;
+            return el('p', {}, [el('span', { 'class': 'hw-mini-kana', lang: 'ja', text: s.k }), ' ', el('strong', { text: s.r }), ' · ' + s.m]);
+          }))));
+          out.push(el('div', { 'class': 'hw-actions' }, [el('button', { 'class': 'btn', type: 'button', text: 'Again', onclick: begin })]));
+          sh.body.replaceChildren(el('div', { 'class': 'hw-result' }, out));
+        } });
+      }
+      startScreen(sh.body, 'Start', begin);
+      return sh.root;
     };
 
     /* ---------- endless game ---------- */

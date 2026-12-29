@@ -31,10 +31,11 @@ GitHub they show as plain text). The content check verifies their syntax.
 |-------|---------|---------|
 | ` ```cards ` | `kana: かきくけこ` | Character cards with memory aid and audio |
 | ` ```practice ` | `kana:` targets, `mix:` earlier characters, `modes: see,pick,listen,type` (kanji also `meaning`, `find`), `count:`, optional `timer: 60` (speed round), `checkpoint: yes` (90% marks the unit complete), `title:` | Kana drill; adds the targets to the daily review |
-| ` ```words ` | rows `kana \| romaji \| meaning \| optional context`, optional `mode: listen` or `mode: meaning` (pick the meaning; needs 4+ words), `title:` | Read (type), listen-and-choose, or guess-the-meaning for real words |
+| ` ```words ` | rows `kana \| romaji \| meaning \| optional context`, optional `mode: listen` or `mode: meaning` (pick the meaning; needs 4+ words), `romaji: yes` (show the reading, for pages that don't require kana), `title:` | Read (type), listen-and-choose, or guess-the-meaning for real words |
 | ` ```station ` | rows `kana \| romaji \| kanji \| prev \| next`, optional `color:` | Read a station sign |
 | ` ```contrast ` | rows `き さ \| cue` | Look-alike discrimination |
 | ` ```parts ` | `unit: N` or `all: yes` (kanji only) | Cards for the parts in that unit's kanji and a drill that adds them to the daily review; `all: yes` lists every part |
+| ` ```build ` | rows `Japanese tiles \| romaji tiles \| meaning \| wrong tiles as か:ka`, tiles split by spaces (`_` joins words on one tile), optional `checkpoint: yes`, `title:` | Build a sentence by tapping words into order |
 | ` ```quiz ` | `? question`, `- option` (mark the right one with `*`), `> explanation` | Multiple-choice questions |
 | ` ```game ` | `unit: N` (every character from units 1–N, with unit N's new ones boosted) or `pool: learned` (the review deck), `modes:`, `title:` | Endless adaptive game with live per-character proficiency |
 | ` ```review `, ` ```map `, ` ```reset ` | empty | Daily spaced review, progress map, progress reset |
