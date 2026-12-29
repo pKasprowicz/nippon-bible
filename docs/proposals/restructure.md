@@ -1,7 +1,6 @@
 # Proposal: two modules, Language and Culture
 
-Status: **agreed**, with the recommended choices. All three parts of section 6 are built. Audio for
-the First sentences module is not recorded yet.
+Status: **agreed**, with the recommended choices. All three parts of section 6 are built.
 
 ## 1. The split
 
