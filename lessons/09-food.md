@@ -1,4 +1,4 @@
-# Lesson 9: Food & Dishes
+# Lesson 5: Food & Dishes
 
 What the dishes are called, what goes into them and how they are made, so you
 can read a menu, order with confidence and know what will arrive. Names are
@@ -529,7 +529,7 @@ the best part.
 |--------|------------|
 | **定食 · teishoku** | A set meal on a tray: one main (grilled fish, fried pork, ginger pork **生姜焼き · shōgayaki**) with rice, miso soup and pickles. Cheap and balanced; rice refills are often free (**おかわり自由 · okawari jiyū**). |
 | **弁当 · bentō** | A boxed meal. **駅弁 · ekiben** are station bentō with regional specialities, made to eat on the train (eating on long-distance trains is fine). **幕の内弁当 · makunouchi bentō** has rice and a little of everything. |
-| **居酒屋 · izakaya** | A pub that serves many small shared dishes. A small **お通し · otōshi** starter arrives unasked and is charged as a cover (see Lesson 8). Order drinks first, then dishes a few at a time. **飲み放題 · nomihōdai** / **食べ放題 · tabehōdai** mean all-you-can-drink / all-you-can-eat, always with a time limit (often 90–120 minutes) and a **L.O.** (last order) before it. |
+| **居酒屋 · izakaya** | A pub that serves many small shared dishes. A small **お通し · otōshi** starter arrives unasked and is charged as a cover (see Lesson 4). Order drinks first, then dishes a few at a time. **飲み放題 · nomihōdai** / **食べ放題 · tabehōdai** mean all-you-can-drink / all-you-can-eat, always with a time limit (often 90–120 minutes) and a **L.O.** (last order) before it. |
 | **懐石 / 会席 · kaiseki** | Japan's multi-course haute cuisine. **懐石** (written with "breast-stone") was originally the simple meal served at the tea ceremony; **会席** ("gathering seats") is the banquet version served at ryokan and restaurants. Both are pronounced *kaiseki*. A typical sequence: an appetiser (**先付 · sakizuke**), a seasonal platter (**八寸 · hassun**), sashimi (**向付 · mukōzuke**), a simmered dish (**煮物 · nimono** or **炊き合わせ · takiawase**), a grilled dish (**焼物 · yakimono**), then rice with miso soup and pickles, and fruit or a sweet. Dishes are arranged to show the season. |
 | **精進料理 · shōjin ryōri** | Buddhist temple cuisine: no meat or fish, traditionally no garlic or onions either. Built on tofu, sesame, vegetables, mountain plants and kelp dashi. The best option for vegetarians and vegans; served at temples in Kyoto, Kōyasan and elsewhere. |
 | **立ち食い · tachigui** | Stand-up counters, especially soba at stations: order, eat in five minutes, go. |
@@ -586,7 +586,7 @@ grassy) rather than pan-fired as in China.
 | **麦茶 · mugicha** | Roasted barley "tea", no caffeine | Drunk ice-cold in summer, often free at restaurants. |
 
 Free tea or water arrives automatically in most restaurants. In vending machines,
-**つめたい** = cold and **あたたかい** = hot (Lesson 2).
+**つめたい** = cold and **あたたかい** = hot ([writing overview](02-writing.md)).
 
 ### Sake 日本酒 · nihonshu
 
@@ -695,7 +695,7 @@ take the waiter outside and point: *Kore o kudasai* (this one, please).
 - *Oishii desu!* · It's delicious! (Staff love hearing it.)
 - *Gochisōsama deshita.* · Thank you for the meal (as you leave).
 
-**Dietary needs** (see also Lesson 5):
+**Dietary needs** (see also Lesson 1):
 
 - **Vegetarians and vegans**: dashi made with bonito is in miso soup, noodle
   broths, simmered dishes and many sauces, so "vegetable" dishes are often not
@@ -748,4 +748,4 @@ Want to know *how* these dishes get their taste and texture? The
 [Japanese cuisine handbook](../cuisine/00-start.md) explains dashi, kōji, soy sauce, miso,
 rice, noodles, tofu and wagashi in depth, with sources.
 
-➡️ Next: [Lesson 10: Cheat sheet & self-test](10-cheat-sheet.md)
+➡️ Next: [Lesson 6: Cheat sheet & self-test](10-cheat-sheet.md)

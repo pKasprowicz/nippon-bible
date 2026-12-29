@@ -75,7 +75,7 @@ restaurant
 - a machine where you buy a meal ticket *
 - a cash machine
 - a call button
-> Buy the ticket first, then hand it to the staff ([Lesson 5](../lessons/05-situations.md)).
+> Buy the ticket first, then hand it to the staff ([Lesson 1](../lessons/05-situations.md)).
 
 ? The clerk asks 温めますか. What is the question?
 - Shall I heat it up? *

@@ -1,4 +1,4 @@
-# Lesson 2: Writing Systems & Recognition
+# Writing Systems & Recognition
 
 You don't need to *write* Japanese. You need to **recognise** it fast enough
 to find the exit, the toilet, the right train and the price.
@@ -229,4 +229,4 @@ guaranteed and the sides may swap daily, so **always read the kanji**.
 - **〜** = "to / from": 10:00〜18:00 · 1,000円〜 (from ¥1,000).
 - **。** = full stop · **、** = comma · **「 」** = quotation marks.
 
-➡️ Next: [Lesson 3: Core words](03-core-words.md)
+➡️ Next: [Hiragana course](../hiragana/00-start.md)

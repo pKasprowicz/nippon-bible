@@ -1,6 +1,6 @@
 # 6. The Subways of Tokyo and Osaka
 
-Tokyo opened Japan's first subway line in 1927, and Osaka followed in 1933. Before the pandemic, in fiscal 2019, Tokyo's two subway operators carried more than ten million passengers a day (MLIT 2020). This chapter tells the story of both cities' subways. For practical advice on riding them, see [Lesson 6 of the Japan guide](../lessons/06-subways.md).
+Tokyo opened Japan's first subway line in 1927, and Osaka followed in 1933. Before the pandemic, in fiscal 2019, Tokyo's two subway operators carried more than ten million passengers a day (MLIT 2020). This chapter tells the story of both cities' subways. For practical advice on riding them, see [Lesson 2 of the travel guide](../lessons/06-subways.md).
 
 ## 6.1 Hayakawa Noritsugu and the first subway
 

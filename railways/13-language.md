@@ -1,6 +1,6 @@
 # 13. Railway Japanese
 
-Most large stations have signs in English, but smaller ones may not, and announcements on local lines are often only in Japanese. This chapter collects the words and phrases that matter. Tap any Japanese word to hear it. For the subway in particular, see also [Lesson 6](../lessons/06-subways.md).
+Most large stations have signs in English, but smaller ones may not, and announcements on local lines are often only in Japanese. This chapter collects the words and phrases that matter. Tap any Japanese word to hear it. For the subway in particular, see also [Lesson 2](../lessons/06-subways.md).
 
 ## 13.1 Kinds of train
 

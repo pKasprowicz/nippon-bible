@@ -41,7 +41,7 @@ town
 - a police box *
 - a post office
 - a bus stop
-> A small police post; ask there for lost property or directions ([Lesson 8](../lessons/08-pitfalls.md)).
+> A small police post; ask there for lost property or directions ([Lesson 4](../lessons/08-pitfalls.md)).
 
 ? Which place has a torii gate?
 - 神社 (jinja) *

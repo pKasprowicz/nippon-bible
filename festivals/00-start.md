@@ -66,6 +66,6 @@ Then the [glossary](13-glossary.md) and the [sources and image credits](14-sourc
 
 - [Folklore, Chapter 6: Ancestors, Bon and the afterlife](../folklore/06-ancestors.md), for the beliefs behind Bon and *higan*.
 - [Railways, Chapter 5: Railways that built cities](../railways/05-private.md), for the railways that made New Year shrine visits popular.
-- [Lesson 8: Pitfalls](../lessons/08-pitfalls.md), for heat and crowds in summer.
+- [Lesson 4: Pitfalls](../lessons/08-pitfalls.md), for heat and crowds in summer.
 
 ➡️ Start: [Chapter 1: The old calendar and the switch of 1873](01-calendars.md)

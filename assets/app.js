@@ -1,33 +1,33 @@
 (function () {
   'use strict';
 
+  // The site has two modules; each group of pages belongs to one. `section` is the heading the
+  // group sits under in the sidebar, `flat` shows its pages there without a fold, and `unit` is
+  // what one of its pages is called.
+  var MODULES = { language: 'Language', culture: 'Culture' };
   var GROUPS = [
-    { id: 'course', title: 'Japan guide' },
-    { id: 'hiragana', title: 'Hiragana course' },
-    { id: 'katakana', title: 'Katakana course' },
-    { id: 'kanatest', title: 'Kana test' },
-    { id: 'kanji', title: 'Kanji course' },
-    { id: 'cuisine', title: 'Cuisine handbook' },
-    { id: 'folklore', title: 'Folklore handbook' },
-    { id: 'popculture', title: 'Pop culture handbook' },
-    { id: 'bathing', title: 'Bathing handbook' },
-    { id: 'railways', title: 'Railways handbook' },
-    { id: 'festivals', title: 'Festivals handbook' },
-    { id: 'pictures', title: 'Picture dictionary' },
-    { id: 'signs', title: 'Signs in the wild' }
+    { id: 'sounds', module: 'language', section: 'Sounds', title: 'Pronunciation', unit: 'Lesson', flat: true },
+    { id: 'writing', module: 'language', section: 'Scripts', title: 'Writing overview', unit: 'Lesson', flat: true },
+    { id: 'hiragana', module: 'language', section: 'Scripts', title: 'Hiragana course', unit: 'Unit' },
+    { id: 'katakana', module: 'language', section: 'Scripts', title: 'Katakana course', unit: 'Unit' },
+    { id: 'kanatest', module: 'language', section: 'Scripts', title: 'Kana test', unit: 'Level' },
+    { id: 'kanji', module: 'language', section: 'Scripts', title: 'Kanji course', unit: 'Unit' },
+    { id: 'phrases', module: 'language', section: 'Basics', title: 'Words and phrases', unit: 'Lesson', flat: true },
+    { id: 'pictures', module: 'language', section: 'Use it', title: 'Picture dictionary', unit: 'Topic' },
+    { id: 'signs', module: 'language', section: 'Use it', title: 'Signs in the wild', unit: 'Page', flat: true },
+    { id: 'course', module: 'culture', section: 'Travel', title: 'Travel guide', unit: 'Lesson' },
+    { id: 'cuisine', module: 'culture', section: 'Handbooks', title: 'Cuisine handbook', unit: 'Chapter' },
+    { id: 'folklore', module: 'culture', section: 'Handbooks', title: 'Folklore handbook', unit: 'Chapter' },
+    { id: 'popculture', module: 'culture', section: 'Handbooks', title: 'Pop culture handbook', unit: 'Chapter' },
+    { id: 'bathing', module: 'culture', section: 'Handbooks', title: 'Bathing handbook', unit: 'Chapter' },
+    { id: 'railways', module: 'culture', section: 'Handbooks', title: 'Railways handbook', unit: 'Chapter' },
+    { id: 'festivals', module: 'culture', section: 'Handbooks', title: 'Festivals handbook', unit: 'Chapter' }
   ];
+  // Language chapters of the handbooks, listed on the Language page too.
+  var TOPIC_PAGES = ['popculture-14', 'bathing-12', 'railways-13', 'festivals-12', 'cuisine-14'];
   var LESSONS = [
-    { id: 'guide', file: 'lessons/00-guide.md', group: 'course', title: 'Overview', label: '★' },
-    { id: '01-pronunciation', file: 'lessons/01-pronunciation.md', group: 'course', title: 'Pronunciation' },
-    { id: '02-writing', file: 'lessons/02-writing.md', group: 'course', title: 'Writing & recognition' },
-    { id: '03-core-words', file: 'lessons/03-core-words.md', group: 'course', title: 'Core words' },
-    { id: '04-phrases', file: 'lessons/04-phrases.md', group: 'course', title: 'Phrases & patterns' },
-    { id: '05-situations', file: 'lessons/05-situations.md', group: 'course', title: 'Situations' },
-    { id: '06-subways', file: 'lessons/06-subways.md', group: 'course', title: 'Subways: Tokyo & Osaka' },
-    { id: '07-etiquette', file: 'lessons/07-etiquette.md', group: 'course', title: 'Customs & etiquette' },
-    { id: '08-pitfalls', file: 'lessons/08-pitfalls.md', group: 'course', title: 'Tourist pitfalls' },
-    { id: '09-food', file: 'lessons/09-food.md', group: 'course', title: 'Food & dishes' },
-    { id: '10-cheat-sheet', file: 'lessons/10-cheat-sheet.md', group: 'course', title: 'Cheat sheet & self-test' },
+    { id: '01-pronunciation', file: 'lessons/01-pronunciation.md', group: 'sounds', title: 'Pronunciation', label: '♪' },
+    { id: '02-writing', file: 'lessons/02-writing.md', group: 'writing', title: 'Writing & recognition', label: '字' },
     { id: 'hiragana', file: 'hiragana/00-start.md', group: 'hiragana', title: 'Start here', label: '★' },
     { id: 'hiragana-1', file: 'hiragana/01-vowels.md', group: 'hiragana', title: 'あいうえお vowels' },
     { id: 'hiragana-2', file: 'hiragana/02-k-s.md', group: 'hiragana', title: 'か・さ rows' },
@@ -66,6 +66,26 @@
     { id: 'kanji-8', file: 'kanji/08-safety.md', group: 'kanji', title: 'Safety and rules' },
     { id: 'kanji-9', file: 'kanji/09-real-world.md', group: 'kanji', title: 'Real-world signs & final test' },
     { id: 'kanji-review', file: 'kanji/10-review.md', group: 'kanji', title: 'Daily review', label: '↻' },
+    { id: '03-core-words', file: 'lessons/03-core-words.md', group: 'phrases', title: 'Core words' },
+    { id: '04-phrases', file: 'lessons/04-phrases.md', group: 'phrases', title: 'Phrases & patterns' },
+    { id: 'pictures', file: 'pictures/00-start.md', group: 'pictures', title: 'Start here', label: '★' },
+    { id: 'pictures-1', file: 'pictures/01-places.md', group: 'pictures', title: 'Where things are and finding the way' },
+    { id: 'pictures-2', file: 'pictures/02-food.md', group: 'pictures', title: 'Food' },
+    { id: 'pictures-3', file: 'pictures/03-shops.md', group: 'pictures', title: 'Shops and restaurants' },
+    { id: 'pictures-4', file: 'pictures/04-stations-hotels.md', group: 'pictures', title: 'Stations and hotels' },
+    { id: 'pictures-5', file: 'pictures/05-body-pharmacy.md', group: 'pictures', title: 'The body and the pharmacy' },
+    { id: 'pictures-6', file: 'pictures/06-money.md', group: 'pictures', title: 'Money and counting' },
+    { id: 'pictures-7', file: 'pictures/07-time.md', group: 'pictures', title: 'Time and the week' },
+    { id: 'pictures-8', file: 'pictures/08-town.md', group: 'pictures', title: 'The town' },
+    { id: 'pictures-9', file: 'pictures/09-home.md', group: 'pictures', title: 'Rooms and the bath' },
+    { id: 'signs', file: 'signs/00-gallery.md', group: 'signs', title: 'Photo gallery', label: '▦', kind: 'Gallery' },
+    { id: 'guide', file: 'lessons/00-guide.md', group: 'course', title: 'Overview', label: '★' },
+    { id: '05-situations', file: 'lessons/05-situations.md', group: 'course', title: 'Situations' },
+    { id: '06-subways', file: 'lessons/06-subways.md', group: 'course', title: 'Subways: Tokyo & Osaka' },
+    { id: '07-etiquette', file: 'lessons/07-etiquette.md', group: 'course', title: 'Customs & etiquette' },
+    { id: '08-pitfalls', file: 'lessons/08-pitfalls.md', group: 'course', title: 'Tourist pitfalls' },
+    { id: '09-food', file: 'lessons/09-food.md', group: 'course', title: 'Food & dishes' },
+    { id: '10-cheat-sheet', file: 'lessons/10-cheat-sheet.md', group: 'course', title: 'Cheat sheet & self-test' },
     { id: 'cuisine', file: 'cuisine/00-start.md', group: 'cuisine', title: 'Start here', label: '★' },
     { id: 'cuisine-1', file: 'cuisine/01-umami.md', group: 'cuisine', title: 'Umami' },
     { id: 'cuisine-2', file: 'cuisine/02-dashi.md', group: 'cuisine', title: 'Dashi' },
@@ -161,24 +181,15 @@
     { id: 'festivals-11', file: 'festivals/11-visiting.md', group: 'festivals', title: 'Going to a festival' },
     { id: 'festivals-12', file: 'festivals/12-language.md', group: 'festivals', title: 'Festival and season Japanese' },
     { id: 'festivals-glossary', file: 'festivals/13-glossary.md', group: 'festivals', title: 'Glossary', label: 'A–Z', kind: 'Glossary' },
-    { id: 'festivals-sources', file: 'festivals/14-sources.md', group: 'festivals', title: 'Sources and image credits', label: '§', kind: 'Sources' },
-    { id: 'pictures', file: 'pictures/00-start.md', group: 'pictures', title: 'Start here', label: '★' },
-    { id: 'pictures-1', file: 'pictures/01-places.md', group: 'pictures', title: 'Where things are and finding the way' },
-    { id: 'pictures-2', file: 'pictures/02-food.md', group: 'pictures', title: 'Food' },
-    { id: 'pictures-3', file: 'pictures/03-shops.md', group: 'pictures', title: 'Shops and restaurants' },
-    { id: 'pictures-4', file: 'pictures/04-stations-hotels.md', group: 'pictures', title: 'Stations and hotels' },
-    { id: 'pictures-5', file: 'pictures/05-body-pharmacy.md', group: 'pictures', title: 'The body and the pharmacy' },
-    { id: 'pictures-6', file: 'pictures/06-money.md', group: 'pictures', title: 'Money and counting' },
-    { id: 'pictures-7', file: 'pictures/07-time.md', group: 'pictures', title: 'Time and the week' },
-    { id: 'pictures-8', file: 'pictures/08-town.md', group: 'pictures', title: 'The town' },
-    { id: 'pictures-9', file: 'pictures/09-home.md', group: 'pictures', title: 'Rooms and the bath' },
-    { id: 'signs', file: 'signs/00-gallery.md', group: 'signs', title: 'Photo gallery', label: '▦', kind: 'Gallery' }
+    { id: 'festivals-sources', file: 'festivals/14-sources.md', group: 'festivals', title: 'Sources and image credits', label: '§', kind: 'Sources' }
   ];
   // Number lessons within their group unless they have their own label.
   GROUPS.forEach(function (g) {
     var n = 0;
     LESSONS.forEach(function (l) { if (l.group === g.id && !l.label) l.label = String(++n); });
   });
+  function groupOf(id) { return GROUPS.filter(function (g) { return g.id === id; })[0]; }
+  function moduleOf(lesson) { return groupOf(lesson.group).module; }
   var BY_FILE = {};
   LESSONS.forEach(function (l) { BY_FILE[l.file] = l; });
   // Old lesson ids (kept so bookmarks and saved progress keep working)
@@ -525,7 +536,7 @@
       body.textContent = t.length > 320 ? t.slice(0, 317) + '…' : t;
     }).catch(function () { body.textContent = ''; });
     return [
-      popTag(groupTitle(l.group) + (l.label && /^\d+$/.test(l.label) ? ' · ' + (l.group === 'course' ? 'Lesson ' : 'Chapter ') + l.label : '')),
+      popTag(groupTitle(l.group) + (l.label && /^\d+$/.test(l.label) ? ' · ' + groupOf(l.group).unit + ' ' + l.label : '')),
       el('p', { 'class': 'pop-title', text: l.title }),
       body,
       el('p', { 'class': 'pop-links' }, [el('a', { 'class': 'btn primary pop-open', href: href, text: 'Open', onclick: closePop })])
@@ -703,21 +714,41 @@
     btn.setAttribute('aria-expanded', String(open));
     document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
   }
+  // The sidebar lists one module at a time.
+  var navModule = lastLesson() ? moduleOf(lastLesson()) : 'language';
+  function navPage(l) {
+    return el('li', {}, [el('a', {
+      'class': 'nav-link' + (done[l.id] ? ' done' : '') + (l.group === 'hiragana' ? ' nav-hira' : ''), href: '#/' + l.id, 'data-route': l.id
+    }, [
+      el('span', { 'class': 'nav-num', 'aria-hidden': 'true', text: done[l.id] ? '✓' : l.label }),
+      el('span', { text: l.title }),
+      done[l.id] ? el('span', { 'class': 'sr-only', style: 'position:absolute;left:-9999px', text: ' (completed)' }) : null
+    ])]);
+  }
+  function navTop(href, route, glyph, title) {
+    return el('li', {}, [el('a', { 'class': 'nav-link', href: href, 'data-route': route }, [
+      el('span', { 'class': 'nav-num', 'aria-hidden': 'true', text: glyph }), el('span', { text: title })
+    ])]);
+  }
   function buildNav() {
     navList.innerHTML = '';
-    navList.appendChild(el('li', {}, [el('a', { 'class': 'nav-link', href: '#/', 'data-route': '' }, [
-      el('span', { 'class': 'nav-num', 'aria-hidden': 'true', text: '⌂' }), el('span', { text: 'Home' })
-    ])]));
-    GROUPS.forEach(function (g) {
-      var sub = el('ol', { 'class': 'nav-sub', id: 'nav-' + g.id }, LESSONS.filter(function (l) { return l.group === g.id; }).map(function (l) {
-        return el('li', {}, [el('a', {
-          'class': 'nav-link' + (done[l.id] ? ' done' : '') + (l.group === 'hiragana' ? ' nav-hira' : ''), href: '#/' + l.id, 'data-route': l.id
-        }, [
-          el('span', { 'class': 'nav-num', 'aria-hidden': 'true', text: done[l.id] ? '✓' : l.label }),
-          el('span', { text: l.title }),
-          done[l.id] ? el('span', { 'class': 'sr-only', style: 'position:absolute;left:-9999px', text: ' (completed)' }) : null
-        ])]);
-      }));
+    navList.appendChild(navTop('#/', '', '⌂', 'Home'));
+    navList.appendChild(el('li', { 'class': 'nav-switch', role: 'group', 'aria-label': 'Module' }, Object.keys(MODULES).map(function (m) {
+      return el('button', { type: 'button', 'aria-pressed': String(navModule === m), 'data-module': m, text: MODULES[m], onclick: function () {
+        navModule = m; buildNav(); setCurrent(navRoute);
+        navList.querySelector('.nav-switch [data-module="' + m + '"]').focus();
+      } });
+    })));
+    navList.appendChild(navTop('#/' + navModule, navModule, navModule === 'language' ? '語' : '文', MODULES[navModule] + ' overview'));
+    var section = '';
+    GROUPS.filter(function (g) { return g.module === navModule; }).forEach(function (g) {
+      if (g.section !== section) {
+        section = g.section;
+        navList.appendChild(el('li', { 'class': 'nav-heading', text: section }));
+      }
+      var pages = LESSONS.filter(function (l) { return l.group === g.id; }).map(navPage);
+      if (g.flat) { pages.forEach(function (li) { navList.appendChild(li); }); return; }
+      var sub = el('ol', { 'class': 'nav-sub', id: 'nav-' + g.id }, pages);
       sub.hidden = !navOpen[g.id];
       var btn = el('button', {
         type: 'button', 'class': 'nav-group', 'data-group': g.id, 'aria-controls': sub.id, 'aria-expanded': String(!!navOpen[g.id]),
@@ -729,7 +760,9 @@
   function setCurrent(route) {
     if (route !== navRoute) {
       navRoute = route;
-      var here = LESSONS.filter(function (l) { return l.id === route; })[0];
+      var here = lessonById(route);
+      var module = here ? moduleOf(here) : MODULES.hasOwnProperty(route) ? route : route === 'drill' ? 'language' : navModule;
+      if (module !== navModule) { navModule = module; buildNav(); }
       GROUPS.forEach(function (g) { showNavGroup(g.id, !!here && here.group === g.id); });
     }
     document.querySelectorAll('.nav-link').forEach(function (a) {
@@ -1226,24 +1259,27 @@
     return el('div', {}, [LESSONS[i].kind === 'Gallery' ? null : el('div', { 'class': 'lesson-foot' }, [btn]), pager(id)]);
   }
 
-  /* ---------- previous / next in content order (guide → hiragana → katakana → kanji → cuisine → folklore → pop culture) ---------- */
-  function groupTitle(g) { return (GROUPS.filter(function (x) { return x.id === g; })[0] || {}).title || ''; }
+  /* ---------- previous / next in content order, within a module ---------- */
+  function groupTitle(g) { return (groupOf(g) || {}).title || ''; }
   function pageKind(l) {
     if (l.kind) return l.kind;
     if (l.label === '★') return l.group === 'course' ? 'Overview' : 'Start here';
     if (l.label === '↻') return 'Daily review';
-    return (l.group === 'course' ? 'Lesson ' : (l.group === 'cuisine' || l.group === 'folklore' || l.group === 'popculture' || l.group === 'bathing' || l.group === 'railways' || l.group === 'festivals') ? 'Chapter ' : l.group === 'pictures' ? 'Topic ' : l.group === 'kanatest' ? 'Level ' : 'Unit ') + l.label;
+    var unit = groupOf(l.group).unit;
+    return /^\d+$/.test(l.label) ? unit + ' ' + l.label : unit;
   }
   function neighbours(id) {
-    var i = LESSONS.findIndex(function (l) { return l.id === id; });
-    return { i: i, prev: LESSONS[i - 1] || null, next: LESSONS[i + 1] || null };
+    var i = LESSONS.findIndex(function (l) { return l.id === id; }), module = moduleOf(LESSONS[i]);
+    function near(l) { return l && moduleOf(l) === module ? l : null; }
+    return { i: i, prev: near(LESSONS[i - 1]), next: near(LESSONS[i + 1]) };
   }
   function pagerCard(target, dir, from) {
     if (!target) {
-      return el('a', { 'class': 'pager-card ' + dir + ' home', href: '#/', rel: dir }, [
+      var module = moduleOf(from);
+      return el('a', { 'class': 'pager-card ' + dir + ' home', href: '#/' + module, rel: dir }, [
         el('span', { 'class': 'pager-dir', text: dir === 'prev' ? '← Previous' : 'Next →' }),
-        el('span', { 'class': 'pager-title', text: 'Home' }),
-        el('span', { 'class': 'pager-meta', text: dir === 'prev' ? 'All seven sections' : 'You\'ve reached the end. Back to all seven sections' })
+        el('span', { 'class': 'pager-title', text: MODULES[module] }),
+        el('span', { 'class': 'pager-meta', text: dir === 'prev' ? 'Module overview' : 'You\'ve reached the end. Back to the overview' })
       ]);
     }
     var crossing = target.group !== from.group;
@@ -1260,17 +1296,21 @@
     return el('nav', { 'class': 'pager', 'aria-label': 'Previous and next page' }, [pagerCard(n.prev, 'prev', here), pagerCard(n.next, 'next', here)]);
   }
   function topPager(id) {
-    var n = neighbours(id), here = LESSONS[n.i];
+    var n = neighbours(id), here = LESSONS[n.i], module = moduleOf(here);
     var inGroup = LESSONS.filter(function (l) { return l.group === here.group; });
     var pos = inGroup.indexOf(here) + 1;
     function link(target, dir) {
       var label = dir === 'prev' ? '‹ Previous' : 'Next ›';
-      return el('a', { 'class': 'pager-mini', rel: dir, href: target ? '#/' + target.id : '#/',
-        title: target ? (dir === 'prev' ? 'Previous: ' : 'Next: ') + target.title + ' (' + groupTitle(target.group) + ')' : 'Home',
-        'aria-label': target ? (dir === 'prev' ? 'Previous page: ' : 'Next page: ') + target.title : 'Home' }, [label]);
+      return el('a', { 'class': 'pager-mini', rel: dir, href: '#/' + (target ? target.id : module),
+        title: target ? (dir === 'prev' ? 'Previous: ' : 'Next: ') + target.title + ' (' + groupTitle(target.group) + ')' : MODULES[module],
+        'aria-label': target ? (dir === 'prev' ? 'Previous page: ' : 'Next page: ') + target.title : MODULES[module] + ' overview' }, [label]);
     }
     return el('nav', { 'class': 'pager-top', 'aria-label': 'Page position' }, [
-      el('span', { 'class': 'pager-pos' }, [el('a', { href: '#/' + LESSONS.filter(function (l) { return l.group === here.group; })[0].id, text: groupTitle(here.group) }), ' · ' + pageKind(here) + ' · ' + pos + ' of ' + inGroup.length]),
+      el('span', { 'class': 'pager-pos' }, [
+        el('a', { href: '#/' + module, text: MODULES[module] }), ' · ',
+        el('a', { href: '#/' + inGroup[0].id, text: groupTitle(here.group) }),
+        inGroup.length > 1 ? ' · ' + pageKind(here) + ' · ' + pos + ' of ' + inGroup.length : ''
+      ]),
       el('span', { 'class': 'pager-links' }, [link(n.prev, 'prev'), link(n.next, 'next')])
     ]);
   }
@@ -1445,20 +1485,37 @@
         content.replaceChildren(el('div', { 'class': 'page' }, [article]));
       }
       rendered = pageKey;
+      save('nb-last', pageKey);
       var h1 = article.querySelector('h1');
       document.title = (h1 ? h1.textContent.replace(/^(Lesson|Hiragana|Katakana) \d+:\s*/, '').replace(/#$/, '') + ' · ' : '') + 'Nippon Bible';
     });
   }
 
-  /* ---------- home: eight tiles ---------- */
+  /* ---------- home and module pages ---------- */
+  function progressPages(group) {
+    return LESSONS.filter(function (l) { return l.group === group && l.label !== '★' && l.label !== '↻' && !l.kind; });
+  }
   function groupProgress(group) {
-    var pages = LESSONS.filter(function (l) { return l.group === group && l.label !== '★' && l.label !== '↻' && !l.kind; });
+    var pages = progressPages(group);
     var doneCount = pages.filter(function (l) { return done[l.id]; }).length;
     var next = pages.filter(function (l) { return !done[l.id]; })[0];
     return { total: pages.length, done: doneCount, next: next };
   }
+  // A module's pages that can be completed, in path order.
+  function modulePages(module) {
+    var out = [];
+    GROUPS.forEach(function (g) { if (g.module === module) out = out.concat(progressPages(g.id)); });
+    return out;
+  }
+  function lastLesson() {
+    var id = load('nb-last', '');
+    return LESSONS.filter(function (l) { return l.id === id; })[0] || null;
+  }
+  function bar(value, total, label) {
+    var pct = total ? Math.round(100 * value / total) : 0;
+    return el('span', { 'class': 'home-bar', role: 'img', 'aria-label': label }, [el('span', { style: 'width:' + pct + '%' })]);
+  }
   function tile(opts) {
-    var pct = opts.total ? Math.round(100 * opts.value / opts.total) : 0;
     return el('a', { 'class': 'home-tile tile-' + opts.id, href: opts.href }, [
       el('span', { 'class': 'home-glyph', lang: 'ja', 'aria-hidden': 'true', text: opts.glyph }),
       el('span', { 'class': 'home-kicker', text: opts.kicker }),
@@ -1466,23 +1523,43 @@
       el('span', { 'class': 'home-desc', text: opts.desc }),
       el('span', { 'class': 'home-examples', lang: 'ja', text: opts.examples }),
       opts.progressLabel ? el('span', { 'class': 'home-progress' }, [
-        el('span', { 'class': 'home-bar', role: 'img', 'aria-label': opts.progressLabel }, [el('span', { style: 'width:' + pct + '%' })]),
+        bar(opts.value, opts.total, opts.progressLabel),
         el('span', { 'class': 'home-progress-text', text: opts.progressLabel })
       ]) : null,
       el('span', { 'class': 'home-cta', text: opts.cta + ' →' })
     ]);
   }
-  function kanaTile(id, glyph, title, desc, examples) {
+  // A compact progress row of the Language page.
+  function row(opts) {
+    return el('li', {}, [el('a', { 'class': 'path-row tile-' + opts.id, href: opts.href }, [
+      el('span', { 'class': 'path-glyph', lang: 'ja', 'aria-hidden': 'true', text: opts.glyph }),
+      el('span', { 'class': 'path-title', text: opts.title }),
+      el('span', { 'class': 'path-desc', text: opts.desc }),
+      opts.label ? el('span', { 'class': 'path-progress' }, [
+        bar(opts.value, opts.total, opts.label),
+        el('span', { 'class': 'home-progress-text', text: opts.label })
+      ]) : null
+    ])]);
+  }
+  // A row for a group counted by pages: it opens the next unfinished one once started.
+  function groupRow(group, id, glyph, title, desc, noun) {
+    var g = groupProgress(group), first = LESSONS.filter(function (l) { return l.group === group; })[0];
+    return row({
+      id: id, glyph: glyph, title: title, desc: desc, value: g.done, total: g.total,
+      href: '#/' + (g.done && g.next ? g.next.id : first.id),
+      label: g.done + ' of ' + g.total + ' ' + noun + ' completed'
+    });
+  }
+  function kanaRow(id, glyph, title, desc) {
     var g = groupProgress(id), sum = window.NBKana ? window.NBKana.summary(id) : null;
-    var label = sum && sum.learned
-      ? sum.learned + ' of ' + sum.total + (id === 'kanji' ? ' kanji' : ' characters') + ' learned · ' + sum.mastered + ' mastered' + (sum.due ? ' · ' + sum.due + ' review' + (sum.due > 1 ? 's' : '') + ' due' : '')
+    var learned = sum && sum.learned;
+    var label = learned
+      ? sum.learned + ' of ' + sum.total + (id === 'kanji' ? ' kanji' : ' characters') + ' learned · ' + sum.mastered + ' mastered'
       : g.done + ' of ' + g.total + ' units completed';
-    var started = (sum && sum.learned) || g.done;
-    return tile({
-      id: id, glyph: glyph, kicker: 'Interactive course', title: title, desc: desc, examples: examples,
-      href: started && g.next ? '#/' + g.next.id : '#/' + id,
-      value: sum && sum.learned ? sum.learned : g.done, total: sum && sum.learned ? sum.total : g.total, progressLabel: label,
-      cta: !started ? 'Start learning' : g.next ? 'Continue: unit ' + g.next.label : 'Review and play'
+    return row({
+      id: id, glyph: glyph, title: title, desc: desc, label: label,
+      href: (learned || g.done) && g.next ? '#/' + g.next.id : '#/' + id,
+      value: learned ? sum.learned : g.done, total: learned ? sum.total : g.total
     });
   }
   function cuisineTile() {
@@ -1551,34 +1628,6 @@
       cta: !g.done ? 'Open the handbook' : g.next ? 'Continue: chapter ' + g.next.label : 'Browse the glossary'
     });
   }
-  function picturesTile() {
-    var g = groupProgress('pictures');
-    return tile({
-      id: 'pictures', glyph: '絵', kicker: 'Picture dictionary', title: 'Words you can see',
-      desc: 'Drawn scenes to learn about 220 everyday words and 70 phrases: where things are and the way, food, shops and restaurants, stations and hotels, the body and the pharmacy, money and counting, time, the town, and rooms and the bath. Tap to hear, then test yourself with Find it and Name it; missed words join your daily review.',
-      examples: '右 · 箸 · 改札 · 薬局',
-      href: !g.done ? '#/pictures' : g.next ? '#/' + g.next.id : '#/pictures',
-      value: g.done, total: g.total, progressLabel: g.done + ' of ' + g.total + ' topics completed',
-      cta: !g.done ? 'Open the pictures' : g.next ? 'Continue: topic ' + g.next.label : 'Practise again'
-    });
-  }
-  function kanatestTile() {
-    var g = groupProgress('kanatest');
-    return tile({
-      id: 'kanatest', glyph: 'あア', kicker: 'Tests only', title: 'Kana test',
-      desc: 'Hiragana and katakana together: reading, listening, twin pairs and look-alikes, in four levels and a final exam, with a report of your weakest characters.',
-      examples: 'シ · ツ · り · リ', href: g.done && g.next ? '#/' + g.next.id : '#/kanatest',
-      value: g.done, total: g.total, progressLabel: g.done + ' of ' + g.total + ' levels completed',
-      cta: !g.done ? 'Take a test' : g.next ? 'Continue: level ' + g.next.label : 'Retake the final exam'
-    });
-  }
-  function signsTile() {
-    return tile({
-      id: 'signs', glyph: '看', kicker: 'Photo gallery', title: 'Signs in the wild',
-      desc: 'Real Japanese text in public space: station boards, warnings and notices, shop signs and noren, posters and road signs. Public-domain photos to practise reading on.',
-      examples: '出口 · 注意 · 営業中 · 止まれ', href: '#/signs', cta: 'Open the gallery'
-    });
-  }
   function homeOffline() {
     var line = el('p', { 'class': 'home-foot home-offline' });
     function refresh() {
@@ -1592,50 +1641,122 @@
     refresh(); onOfflineChange(refresh);
     return line;
   }
+  function showOverview(key, title, className, children) {
+    var article = el('article', { 'class': className }, children);
+    var hero = article.querySelector('.home-hero');
+    if (hero) markSpeakable(hero);
+    content.replaceChildren(el('div', { 'class': 'page' }, [article]));
+    rendered = key;
+    document.title = title;
+    return Promise.resolve();
+  }
+  function hero(kickerJa, kicker, title, lead) {
+    return el('header', { 'class': 'home-hero' }, [
+      el('p', { 'class': 'home-hero-kicker' }, [el('span', { lang: 'ja', text: kickerJa }), ' · ' + kicker]),
+      el('h1', { text: title }),
+      el('p', { 'class': 'home-lead', text: lead })
+    ]);
+  }
+  function moduleTile(id, glyph, kicker, desc, examples) {
+    var pages = modulePages(id), count = pages.filter(function (l) { return done[l.id]; }).length;
+    return tile({
+      id: id, glyph: glyph, kicker: kicker, title: MODULES[id], desc: desc, examples: examples, href: '#/' + id,
+      value: count, total: pages.length, progressLabel: count + ' of ' + pages.length + ' ' + (id === 'language' ? 'units' : 'lessons and chapters') + ' completed',
+      cta: 'Open ' + MODULES[id]
+    });
+  }
   function showHome() {
-    var guide = groupProgress('course');
-    var article = el('article', { 'class': 'home' }, [
-      el('header', { 'class': 'home-hero' }, [
-        el('p', { 'class': 'home-hero-kicker' }, [el('span', { lang: 'ja', text: '日本へようこそ' }), ' · welcome to Japan']),
-        el('h1', { text: 'Japanese for your trip' }),
-        el('p', { 'class': 'home-lead', text: 'Thirteen ways in. Get the practical know-how for travelling in Japan, learn to read the scripts on every sign, menu and station board and test yourself on both kana, learn everyday words from pictures, then go deeper into how Japanese food is made, into the kami, ghosts and yōkai of Japanese belief, into manga, anime, film and the rest of Japanese pop culture, into hot springs and bathhouses, into Japan’s railways, and into the festivals and seasons of the Japanese year. Then try your reading on photos of real signs.' })
+    var last = lastLesson();
+    return showOverview('home', 'Nippon Bible: Japanese for your trip', 'home', [
+      hero('日本へようこそ', 'welcome to Japan', 'Japanese for your trip',
+        'Two ways in. Learn the language: its sounds, the three scripts, everyday words and phrases. Or get to know the country: how to travel there, and its food, beliefs, pop culture, baths, railways and festivals.'),
+      last ? el('p', { 'class': 'home-continue' }, ['Continue where you left off: ', el('a', { href: '#/' + last.id, text: groupTitle(last.group) + ' · ' + last.title })]) : null,
+      el('div', { 'class': 'home-tiles module-tiles' }, [
+        moduleTile('language', '語', 'Read and speak', 'Pronunciation, hiragana, katakana and kanji, core words and phrases, a picture dictionary and photos of real signs, with daily review.', 'あいうえお · カタカナ · 出口'),
+        moduleTile('culture', '文', 'Know the country', 'A travel guide and six handbooks: cuisine, folklore, pop culture, bathing, railways and festivals.', '駅 · 出汁 · 妖怪 · 温泉 · 祭り')
       ]),
-      el('div', { 'class': 'home-tiles' }, [
+      el('p', { 'class': 'home-foot' }, [
+        'Tip: tap any Japanese text to hear it. Quick practice: ',
+        el('a', { href: '#/drill', text: 'flashcard drill' }),
+        '. Using two devices? ', el('a', { href: '#/progress', text: 'Sync your progress' }), '.'
+      ]),
+      homeOffline()
+    ]);
+  }
+  // Today's reviews, one button for each script.
+  function todayStrip() {
+    var items = [['hiragana', 'Hiragana'], ['katakana', 'Katakana'], ['kanji', 'Kanji']].map(function (s) {
+      var sum = window.NBKana ? window.NBKana.summary(s[0]) : null;
+      var due = sum ? sum.due : 0;
+      return el('a', { 'class': 'today-item' + (due ? ' due' : ''), href: '#/' + s[0] + '-review' }, [
+        el('span', { text: s[1] }),
+        el('strong', { text: due ? due + ' due' : sum && sum.learned ? 'done' : 'not started' })
+      ]);
+    });
+    return el('nav', { 'class': 'today', 'aria-label': 'Daily review' }, [el('span', { 'class': 'today-title', text: 'Review today' })].concat(items));
+  }
+  function pathSection(number, title, rows) {
+    return el('section', { 'class': 'path-section' }, [
+      el('h2', {}, [el('span', { 'class': 'path-num', 'aria-hidden': 'true', text: number }), title]),
+      el('ul', { 'class': 'path-list' }, rows)
+    ]);
+  }
+  function showLanguage() {
+    var pages = modulePages('language'), next = pages.filter(function (l) { return !done[l.id]; })[0];
+    var started = pages.some(function (l) { return done[l.id]; });
+    return showOverview('language', 'Language · Nippon Bible', 'home module', [
+      hero('日本語', 'the language', 'Language', 'Follow the steps in order, or go straight to what you need: nothing is locked.'),
+      todayStrip(),
+      next ? el('p', { 'class': 'next-step' }, [
+        el('a', { 'class': 'btn primary', href: '#/' + next.id, text: (started ? 'Next step' : 'Start') + ': ' + (groupOf(next.group).flat ? next.title : groupTitle(next.group) + ' · ' + next.title) })
+      ]) : null,
+      pathSection('1', 'Sounds', [
+        groupRow('sounds', 'guide', '♪', 'Pronunciation', 'Vowels, long vowels, double consonants and rhythm.', 'lesson')
+      ]),
+      pathSection('2', 'Scripts', [
+        groupRow('writing', 'guide', '字', 'Writing overview', 'The three scripts, the kana chart and survival kanji.', 'lesson'),
+        kanaRow('hiragana', 'あ', 'Hiragana course', 'Grammar, food words, station names.'),
+        kanaRow('katakana', 'ア', 'Katakana course', 'Foreign words on menus, shops and signs.'),
+        groupRow('kanatest', 'kanatest', 'あア', 'Kana test', 'Both kana together: reading, listening, look-alikes.', 'levels'),
+        kanaRow('kanji', '漢', 'Kanji course', 'The 95 kanji you meet most on signs.')
+      ]),
+      pathSection('3', 'Basics', [
+        groupRow('phrases', 'guide', '話', 'Words and phrases', 'Numbers, core words and eight sentence templates.', 'lessons')
+      ]),
+      pathSection('4', 'Use it', [
+        groupRow('pictures', 'pictures', '絵', 'Picture dictionary', 'Tap drawn scenes to learn words, then test yourself.', 'topics'),
+        row({ id: 'signs', glyph: '看', title: 'Signs in the wild', desc: 'Photos of real signs to practise reading on.', href: '#/signs' }),
+        row({ id: 'kanatest', glyph: '札', title: 'Flashcard drill', desc: 'Quick cards: kana and sign kanji.', href: '#/drill' })
+      ]),
+      el('section', { 'class': 'path-section' }, [
+        el('h2', { text: 'Japanese by topic' }),
+        el('ul', { 'class': 'topic-list' }, TOPIC_PAGES.map(function (id) {
+          var l = lessonById(id);
+          return el('li', {}, [el('a', { href: '#/' + id, text: l.title }), ' · ' + groupTitle(l.group)]);
+        }))
+      ])
+    ]);
+  }
+  function showCulture() {
+    var guide = groupProgress('course');
+    return showOverview('culture', 'Culture · Nippon Bible', 'home module', [
+      hero('日本の文化', 'the country', 'Culture', 'Practical know-how for the trip, then long-form handbooks on how things work and why.'),
+      el('div', { 'class': 'home-tiles culture-tiles' }, [
         tile({
-          id: 'guide', glyph: '日本', kicker: 'Travel know-how', title: 'Japan guide',
-          desc: 'Pronunciation, survival words and phrases, trains and subways, etiquette, food and tourist pitfalls.',
+          id: 'guide', glyph: '旅', kicker: 'Travel know-how', title: 'Travel guide',
+          desc: 'Everyday situations, trains and subways, etiquette, tourist pitfalls, food and a cheat sheet.',
           examples: 'すみません · 駅 · いただきます', href: guide.done && guide.next ? '#/' + guide.next.id : '#/guide',
           value: guide.done, total: guide.total, progressLabel: guide.done + ' of ' + guide.total + ' lessons completed',
           cta: !guide.done ? 'Open the guide' : guide.next ? 'Continue: lesson ' + guide.next.label : 'Revise the cheat sheet'
         }),
-        kanaTile('hiragana', 'あ', 'Hiragana course', 'The native script: grammar, food words, station names and the ゆ on onsen curtains.', 'えき · すし · ありがとう'),
-        kanaTile('katakana', 'ア', 'Katakana course', 'The script for foreign words. Menus, shops and signs are full of them, and you already know most of the words.', 'ホテル · コーヒー · タクシー'),
-        kanatestTile(),
-        kanaTile('kanji', '漢', 'Kanji course', 'The 95 kanji on signs in stations, restaurants, shops, toilets and onsen: what they mean and how to read them.', '出口 · 駅 · 禁煙'),
         cuisineTile(),
         folkloreTile(),
         popcultureTile(),
         bathingTile(),
         railwaysTile(),
-        festivalsTile(),
-        picturesTile(),
-        signsTile()
-      ]),
-      el('p', { 'class': 'home-foot' }, [
-        'Tip: tap any Japanese text to hear it. Quick practice: ',
-        el('a', { href: '#/drill', text: 'flashcard drill' }), ' · ',
-        el('a', { href: '#/hiragana-review', text: 'hiragana review' }), ' · ',
-        el('a', { href: '#/katakana-review', text: 'katakana review' }), ' · ',
-        el('a', { href: '#/kanji-review', text: 'kanji review' }),
-        '. Using two devices? ', el('a', { href: '#/progress', text: 'Sync your progress' }), '.'
-      ]),
-      homeOffline()
+        festivalsTile()
+      ])
     ]);
-    markSpeakable(article.querySelector('.home-hero'));
-    content.replaceChildren(el('div', { 'class': 'page' }, [article]));
-    rendered = 'home';
-    document.title = 'Nippon Bible: Japanese for your trip';
-    return Promise.resolve();
   }
 
   /* ---------- flashcard drill ---------- */
@@ -1745,7 +1866,10 @@
   if (window.NBSync) window.NBSync.onChange(function (what) {
     if (what === 'progress') {
       reloadDone();
-      if (rendered === 'home') showHome(); // its tiles show counts
+      // These pages show counts.
+      if (rendered === 'home') showHome();
+      else if (rendered === 'language') showLanguage();
+      else if (rendered === 'culture') showCulture();
     }
     if (redrawSync) redrawSync();
   });
@@ -2197,7 +2321,7 @@
       decks = decks || parseDecks(md);
       var article = el('article', {}, [
         el('h1', { text: 'Flashcard drill' }),
-        el('p', { text: 'Cards come from Lesson 2. Pick a deck, say the reading out loud, then check. Cards you miss come back a few cards later.' }),
+        el('p', { text: 'Cards come from the writing overview. Pick a deck, say the reading out loud, then check. Cards you miss come back a few cards later.' }),
         el('div', { id: 'drill' })
       ]);
       content.replaceChildren(article);
@@ -2381,7 +2505,7 @@
     var r = parts[0], section = '';
     try { section = decodeURIComponent(parts.slice(1).join('/')); } catch (e) { section = ''; }
     if (ALIASES[r]) { location.replace('#/' + ALIASES[r] + (section ? '/' + section : '')); return; }
-    var special = r === 'drill' || r === 'progress' || r === 'import' || r === 'sync' || r === 'offline' || r === 'search';
+    var special = r === 'drill' || r === 'progress' || r === 'import' || r === 'sync' || r === 'offline' || r === 'search' || MODULES.hasOwnProperty(r);
     if (r && !special && !LESSONS.some(function (l) { return l.id === r; })) { r = ''; section = ''; }
     var key = special ? r : (r || 'home');
     if (!special && key !== 'home' && key === rendered) { scrollToSection(section, true); return; }
@@ -2389,7 +2513,7 @@
     stopSpeech();
     if (spyHandler) { window.removeEventListener('scroll', spyHandler); spyHandler = null; }
     rendered = null;
-    var p = r === 'search' ? showSearch(section) : r === 'drill' ? showDrill() : r === 'progress' ? showProgress() : r === 'offline' ? showOffline()
+    var p = r === 'language' ? showLanguage() : r === 'culture' ? showCulture() : r === 'search' ? showSearch(section) : r === 'drill' ? showDrill() : r === 'progress' ? showProgress() : r === 'offline' ? showOffline()
       : r === 'import' ? showProgress(parts.slice(1).join('/')) : r === 'sync' ? showProgress('', (window.NBSync && window.NBSync.extractCode(parts[1])) || false) : r ? showPage(r) : showHome();
     p.then(function () {
       if (r === 'search') return;   // showSearch handles focus and scrolling
