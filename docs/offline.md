@@ -11,6 +11,8 @@ updates, the reset page and audio playback.
   the site from that cache. Google Fonts are cached as they are used: the
   stylesheet is refreshed in the background, the font files are downloaded once. `index.html` loads
   the stylesheet without blocking the page, which shows in the system font until the fonts arrive.
+  An opaque font copy can't answer the page's request, so it is never saved, and one saved earlier
+  is deleted.
 - The site's own address (`./`, with or without a `#` route) is answered with the saved `index.html`,
   whether it is a page load or a plain `fetch()`, such as one from a browser extension.
 - The deploy runs `node scripts/build-offline.mjs _site`, which writes `precache.json` (every published

@@ -33,5 +33,5 @@ blocks become interactive widgets. There is no build step for local preview.
 
 [docs/overview.md](docs/overview.md) maps tasks to docs: [content](docs/content.md),
 [exercises](docs/exercises.md), [offline](docs/offline.md), [audio](docs/audio.md),
-[pop-ups and search](docs/lookup.md). Workflow and releases: [CONTRIBUTING.md](CONTRIBUTING.md).
+[pop-ups and search](docs/lookup.md), [sync](docs/sync.md). Workflow and releases: [CONTRIBUTING.md](CONTRIBUTING.md).
 Update the matching doc when you change the behaviour it describes.
