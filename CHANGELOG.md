@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.24.4] - 2026-12-29
+
+### Fixed
+- **The web font loads again on devices that had saved an unusable copy.** The offline cache could keep a font stylesheet the browser refuses to use, giving a network error on every visit until it was replaced. Such copies are now discarded and never saved.
+
 ## [1.24.3] - 2026-12-29
 
 ### Fixed

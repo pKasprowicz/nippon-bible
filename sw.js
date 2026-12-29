@@ -84,9 +84,15 @@ self.addEventListener('fetch', (event) => {
   if (FONT_HOSTS.includes(url.hostname)) {
     event.respondWith((async () => {
       const cache = await caches.open(FONTS);
-      const hit = await cache.match(req);
+      let hit = await cache.match(req);
+      // An "opaque" copy (from a no-cors request) can't answer the page's CORS request: the
+      // browser turns it into a network error. Drop it, so devices that saved one recover.
+      if (hit && hit.type === 'opaque') {
+        await cache.delete(req, { ignoreVary: true });
+        hit = undefined;
+      }
       if (hit && url.hostname === 'fonts.gstatic.com') return hit;
-      const net = fetch(req).then((res) => { if (res.ok || res.type === 'opaque') cache.put(req, res.clone()); return res; });
+      const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; });
       if (hit) { event.waitUntil(net.catch(() => {})); return hit; }
       return net;
     })());
