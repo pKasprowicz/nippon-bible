@@ -12,6 +12,7 @@
     { id: 'katakana', module: 'language', section: 'Scripts', title: 'Katakana course', unit: 'Unit' },
     { id: 'kanatest', module: 'language', section: 'Scripts', title: 'Kana test', unit: 'Level' },
     { id: 'kanji', module: 'language', section: 'Scripts', title: 'Kanji course', unit: 'Unit' },
+    { id: 'basics', module: 'language', section: 'Basics', title: 'First sentences', unit: 'Unit' },
     { id: 'phrases', module: 'language', section: 'Basics', title: 'Words and phrases', unit: 'Lesson', flat: true },
     { id: 'pictures', module: 'language', section: 'Use it', title: 'Picture dictionary', unit: 'Topic' },
     { id: 'signs', module: 'language', section: 'Use it', title: 'Signs in the wild', unit: 'Page', flat: true },
@@ -67,6 +68,16 @@
     { id: 'kanji-9', file: 'kanji/09-real-world.md', group: 'kanji', title: 'Real-world signs & final test' },
     { id: 'kanji-parts', file: 'kanji/11-parts.md', group: 'kanji', title: 'Parts of kanji', label: '部', kind: 'Reference' },
     { id: 'kanji-review', file: 'kanji/10-review.md', group: 'kanji', title: 'Daily review', label: '↻' },
+    { id: 'basics', file: 'basics/00-start.md', group: 'basics', title: 'Start here', label: '★' },
+    { id: 'basics-1', file: 'basics/01-desu.md', group: 'basics', title: 'A is B' },
+    { id: 'basics-2', file: 'basics/02-questions.md', group: 'basics', title: 'Questions' },
+    { id: 'basics-3', file: 'basics/03-asking.md', group: 'basics', title: 'Asking for things' },
+    { id: 'basics-4', file: 'basics/04-particles.md', group: 'basics', title: 'Particles' },
+    { id: 'basics-5', file: 'basics/05-verbs.md', group: 'basics', title: 'Verbs' },
+    { id: 'basics-6', file: 'basics/06-adjectives.md', group: 'basics', title: 'Adjectives' },
+    { id: 'basics-7', file: 'basics/07-numbers.md', group: 'basics', title: 'Numbers, counting and time' },
+    { id: 'basics-8', file: 'basics/08-wishes.md', group: 'basics', title: 'Wanting and permission' },
+    { id: 'basics-9', file: 'basics/09-dialogues.md', group: 'basics', title: 'Dialogues' },
     { id: '03-core-words', file: 'lessons/03-core-words.md', group: 'phrases', title: 'Core words' },
     { id: '04-phrases', file: 'lessons/04-phrases.md', group: 'phrases', title: 'Phrases & patterns' },
     { id: 'pictures', file: 'pictures/00-start.md', group: 'pictures', title: 'Start here', label: '★' },
@@ -696,6 +707,13 @@
       busy: speechBusy,
       stop: stopSpeech,
       toast: toast,
+      // Adds words to the review deck of their script, but only for scripts the reader has begun.
+      enrollStarted: function (items) {
+        return items.reduce(function (n, it) {
+          var deck = picDeck(it.k), eng = deck && window.NBKana.engine(deck);
+          return n + (eng && window.NBKana.summary(deck).learned ? eng.enroll([it]) : 0);
+        }, 0);
+      },
       markDone: function (id) {
         if (done[id]) return;
         setDone(id, true); reloadDone();
@@ -1673,7 +1691,7 @@
         'Two ways in. Learn the language: its sounds, the three scripts, everyday words and phrases. Or get to know the country: how to travel there, and its food, beliefs, pop culture, baths, railways and festivals.'),
       last ? el('p', { 'class': 'home-continue' }, ['Continue where you left off: ', el('a', { href: '#/' + last.id, text: groupTitle(last.group) + ' · ' + last.title })]) : null,
       el('div', { 'class': 'home-tiles module-tiles' }, [
-        moduleTile('language', '語', 'Read and speak', 'Pronunciation, hiragana, katakana and kanji, core words and phrases, a picture dictionary and photos of real signs, with daily review.', 'あいうえお · カタカナ · 出口'),
+        moduleTile('language', '語', 'Read and speak', 'Pronunciation, hiragana, katakana and kanji, first sentences, core words and phrases, a picture dictionary and photos of real signs, with daily review.', 'あいうえお · カタカナ · 出口'),
         moduleTile('culture', '文', 'Know the country', 'A travel guide and six handbooks: cuisine, folklore, pop culture, bathing, railways and festivals.', '駅 · 出汁 · 妖怪 · 温泉 · 祭り')
       ]),
       el('p', { 'class': 'home-foot' }, [
@@ -1722,6 +1740,7 @@
         kanaRow('kanji', '漢', 'Kanji course', 'The 95 kanji you meet most on signs.')
       ]),
       pathSection('3', 'Basics', [
+        groupRow('basics', 'guide', '文', 'First sentences', 'Build your own sentences, one pattern at a time.', 'units'),
         groupRow('phrases', 'guide', '話', 'Words and phrases', 'Numbers, core words and eight sentence templates.', 'lessons')
       ]),
       pathSection('4', 'Use it', [
