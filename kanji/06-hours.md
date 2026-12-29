@@ -34,7 +34,15 @@ title: Guess first
 > 日曜日 (nichiyōbi) = sun-day, Sunday. 月曜日 = moon-day, Monday, just like in many European languages.
 ```
 
-## 3. Meet the week
+## 3. Parts to look for
+
+Spot these building blocks in the new kanji. All the parts are listed in [Parts of kanji](11-parts.md).
+
+```parts
+unit: 6
+```
+
+## 4. Meet the week
 
 The days follow the order **sun, moon, fire, water, tree, gold, earth**. You already know
 水 (water) and 金 (gold, money).
@@ -55,7 +63,7 @@ kana: 日月火木土曜
 
 Signs and calendars often use only the first kanji in brackets: (月) = Monday, (土) = Saturday.
 
-## 4. Meet hours and business
+## 5. Meet hours and business
 
 ```cards
 kana: 時分営業休本
@@ -74,7 +82,7 @@ modes: see,listen,type
 count: 18
 ```
 
-## 5. Tell them apart
+## 6. Tell them apart
 
 ```contrast
 日 月 | 日 is a closed box with one bar inside; 月 is open at the bottom, with two bars.
@@ -83,7 +91,7 @@ count: 18
 休 木 | 休 adds a person (亻) leaning on the tree.
 ```
 
-## 6. Read the door signs
+## 7. Read the door signs
 
 ```words
 title: Read the signs
@@ -121,7 +129,7 @@ mode: meaning
 **A typical sign:** 営業時間 十時〜二十時 · 定休日 水曜日 = open 10:00–20:00, closed on
 Wednesdays. (時間 *jikan* = hours.)
 
-## 7. Checkpoint
+## 8. Checkpoint
 
 ```practice
 kana: 日月火木土曜時分営業休本
@@ -131,14 +139,14 @@ count: 18
 checkpoint: yes
 ```
 
-## 8. Endless game
+## 9. Endless game
 
 ```game
 unit: 6
 modes: meaning,find,type,listen
 ```
 
-## 9. Before you go
+## 10. Before you go
 
 - **Museums** in Japan are often closed on 月曜日 (Monday). Check for 休館日 (*kyūkanbi*, closing day) on their websites.
 - **日本** (*Nihon*) means "origin of the sun", which is why Japan is called the Land of the Rising Sun.

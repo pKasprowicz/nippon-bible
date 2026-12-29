@@ -36,7 +36,7 @@ kana: あいうえお
 ```
 
 The vowels sound like **Italian or Spanish vowels**: short and pure (see
-[Lesson 1: Pronunciation](../lessons/01-pronunciation.md)).
+[Pronunciation](../lessons/01-pronunciation.md)).
 
 ## 3. Practice
 

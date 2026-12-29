@@ -50,7 +50,7 @@ Festival crowds can kill. On **21 July 2001**, at the 32nd Akashi City Summer Fe
 
 ## 11.5 Heat
 
-Summer festivals are held in the hottest weeks of the year. Drink water, use shade and take breaks: see [Lesson 8](../lessons/08-pitfalls.md) on heatstroke.
+Summer festivals are held in the hottest weeks of the year. Drink water, use shade and take breaks: see [Lesson 4](../lessons/08-pitfalls.md) on heatstroke.
 
 ## Self-check
 

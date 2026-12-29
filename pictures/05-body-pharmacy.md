@@ -1,6 +1,6 @@
 # 5. The Body and the Pharmacy
 
-The parts of the body, the medicines on a pharmacy shelf, and how to say what hurts. This page teaches words, not medicine: ask a pharmacist or a doctor. For emergencies, see [Lesson 5](../lessons/05-situations.md).
+The parts of the body, the medicines on a pharmacy shelf, and how to say what hurts. This page teaches words, not medicine: ask a pharmacist or a doctor. For emergencies, see [Lesson 1](../lessons/05-situations.md).
 
 **How to use the pictures.** In *Study*, tap anything to hear its name and see it written. *Find it* says a word and you tap the object; *Name it* circles an object and you choose its name. Words you miss go into your daily review in the [kana](../hiragana/00-start.md) and [kanji](../kanji/00-start.md) courses. Romaji is hidden until you switch it on.
 

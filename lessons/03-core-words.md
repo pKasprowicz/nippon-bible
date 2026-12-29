@@ -1,4 +1,4 @@
-# Lesson 3: Core Words
+# Core Words
 
 About 100 words that cover most of a tourist's day.
 
@@ -128,4 +128,4 @@ You'll hear **o-** before many words (*o-cha, o-kane, o-kaikei, o-tera*). It
 makes the word polite or softer. It doesn't change the meaning, so if you
 hear *o-mizu*, that's still just *mizu*.
 
-➡️ Next: [Lesson 4: Phrases & sentence patterns](04-phrases.md)
+➡️ Next: [Phrases & sentence patterns](04-phrases.md)

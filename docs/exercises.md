@@ -11,9 +11,13 @@ and transferred. The rules for what a unit may contain are in [content.md](conte
   its own progress. The site picks the engine from the page's group in `LESSONS` in `assets/app.js`.
 - Kanji entries also carry a `meaning`, other accepted readings (`alt`) and a kana reading for audio
   (`say`); that enables the `meaning` and `find` question modes.
+- Parts of kanji (`parts` in `assets/kanji-data.js`: meaning, position, the course kanji that contain
+  each, which of those have it as dictionary radical, and an untaught kanji to guess) are reviewed as
+  `p:` items beside the `k:` kanji. A part that is also a kanji (口, 木) is a separate item.
 - The kana test (`assets/kana-test.js`) reuses the hiragana and katakana data; see
   [content.md](content.md#kana-test).
-- The home page tiles are built in `showHome()` in `assets/app.js`.
+- The home and module pages are built in `showHome()`, `showLanguage()` and `showCulture()` in
+  `assets/app.js`.
 - After a correct answer the exercises wait for the answer's sound to finish (at most 4 s more,
   1.5 s in speed rounds) before showing the next question, so it isn't cut off. They preload the
   current and next question's sound (`ctx.preload`); see [offline.md](offline.md#audio-playback).
@@ -27,9 +31,11 @@ GitHub they show as plain text). The content check verifies their syntax.
 |-------|---------|---------|
 | ` ```cards ` | `kana: かきくけこ` | Character cards with memory aid and audio |
 | ` ```practice ` | `kana:` targets, `mix:` earlier characters, `modes: see,pick,listen,type` (kanji also `meaning`, `find`), `count:`, optional `timer: 60` (speed round), `checkpoint: yes` (90% marks the unit complete), `title:` | Kana drill; adds the targets to the daily review |
-| ` ```words ` | rows `kana \| romaji \| meaning \| optional context`, optional `mode: listen` or `mode: meaning` (pick the meaning; needs 4+ words), `title:` | Read (type), listen-and-choose, or guess-the-meaning for real words |
+| ` ```words ` | rows `kana \| romaji \| meaning \| optional context`, optional `mode: listen` or `mode: meaning` (pick the meaning; needs 4+ words), `romaji: yes` (show the reading, for pages that don't require kana), `title:` | Read (type), listen-and-choose, or guess-the-meaning for real words |
 | ` ```station ` | rows `kana \| romaji \| kanji \| prev \| next`, optional `color:` | Read a station sign |
 | ` ```contrast ` | rows `き さ \| cue` | Look-alike discrimination |
+| ` ```parts ` | `unit: N` or `all: yes` (kanji only) | Cards for the parts in that unit's kanji and a drill that adds them to the daily review; `all: yes` lists every part |
+| ` ```build ` | rows `Japanese tiles \| romaji tiles \| meaning \| wrong tiles as か:ka`, tiles split by spaces (`_` joins words on one tile), optional `checkpoint: yes`, `title:` | Build a sentence by tapping words into order |
 | ` ```quiz ` | `? question`, `- option` (mark the right one with `*`), `> explanation` | Multiple-choice questions |
 | ` ```game ` | `unit: N` (every character from units 1–N, with unit N's new ones boosted) or `pool: learned` (the review deck), `modes:`, `title:` | Endless adaptive game with live per-character proficiency |
 | ` ```review `, ` ```map `, ` ```reset ` | empty | Daily spaced review, progress map, progress reset |
@@ -59,7 +65,7 @@ GitHub they show as plain text). The content check verifies their syntax.
 
 - All progress is in `localStorage`: `nb-done` (completed pages), `nb-done-at` (when each page was
   marked or unmarked), `nb-hira`, `nb-kata` and `nb-kanji` (review deck, game stats, best scores,
-  streak days, last reset; format `v: 3`), plus per-device preferences `nb-theme` and `nb-deck`.
+  streak days, last reset; format `v: 3`), plus per-device preferences `nb-theme`, `nb-deck` and `nb-last` (the last page opened).
 - Merging must be safe to repeat and give the same result in either direction. For pages the latest
   mark or unmark wins. A course reset leaves an empty store with its time (`reset`); merging then
   drops items and game stats not practised since, and, from a copy that hadn't seen the reset, its

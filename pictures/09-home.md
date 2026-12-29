@@ -6,7 +6,7 @@ A Japanese-style room, as in a *ryokan*, and a toilet and bathroom. For bathing 
 
 ## 9.1 A Japanese-style room
 
-A 和室 (*washitsu*) is a room with *tatami* floors. Take your slippers off before you step on the *tatami* ([Lesson 7](../lessons/07-etiquette.md)).
+A 和室 (*washitsu*) is a room with *tatami* floors. Take your slippers off before you step on the *tatami* ([Lesson 3](../lessons/07-etiquette.md)).
 
 ```picture
 washitsu
@@ -30,7 +30,7 @@ washitsu
 
 ## 9.2 The toilet and the bath
 
-Toilet flushes are marked 大 (big) and 小 (small) for a full or a half flush, and you wash on the stool before you get into the bath ([Lesson 7](../lessons/07-etiquette.md)).
+Toilet flushes are marked 大 (big) and 小 (small) for a full or a half flush, and you wash on the stool before you get into the bath ([Lesson 3](../lessons/07-etiquette.md)).
 
 ```picture
 bath
@@ -77,7 +77,7 @@ bath
 - small (half) flush *
 - big (full) flush
 - hot water
-> 大 is the full flush (Lesson 7).
+> 大 is the full flush (Lesson 3).
 
 ? What is 湯船?
 - the bathtub *

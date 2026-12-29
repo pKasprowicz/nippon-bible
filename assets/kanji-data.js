@@ -121,6 +121,51 @@
     ]
   };
 
+  /* Parts: the building blocks that recur in the kanji above. `in` lists the course's kanji
+     that contain the part; `rad` those among them whose dictionary (Kangxi) radical it is, as
+     many useful parts are not radicals. `guess` is a kanji the course doesn't teach, for
+     practising what a part suggests.
+     [part, meaning, where it sits, in, rad, guess, guess meaning] */
+  var PART_ROWS = [
+    ['口', 'mouth, opening', 'inside or below', '右店税割営険常', '右', '味', 'taste'],
+    ['亻', 'person', 'left side (人 on its own)', '休使符', '休使', '体', 'body'],
+    ['氵', 'water', 'left side (水 on its own)', '洗湯温注泉線', '洗湯温注泉', '海', 'sea'],
+    ['扌', 'hand, action of the hand', 'left side (手 on its own)', '抜押', '抜押', '持', 'hold'],
+    ['日', 'sun', 'left side, top or inside', '時曜東温湯意', '時曜', '明', 'bright'],
+    ['木', 'tree, wood', 'left side or below', '札本東休禁', '札本東', '林', 'grove'],
+    ['火', 'fire', 'left side', '煙', '煙', '焼', 'grill, burn'],
+    ['土', 'earth, ground', 'left side or below', '場煙', '場', '地', 'ground'],
+    ['田', 'rice field', 'top or below', '男番', '男番', '畑', 'vegetable field'],
+    ['十', 'ten, a cross', 'top or below', '千南', '千南', '', ''],
+    ['白', 'white', 'below or above', '百泉線', '百', '', ''],
+    ['工', 'work, a carpenter’s square', 'inside or below', '左空', '左', '', ''],
+    ['ナ', 'a hand reaching out', 'top left', '左右', '', '', ''],
+    ['力', 'strength, power', 'below or right', '男', '', '助', 'help'],
+    ['刀', 'knife, cutting (刂 on the right)', 'right side or below', '切券分割', '切券分割', '剣', 'sword'],
+    ['門', 'gate', 'around', '開閉', '開閉', '間', 'space between'],
+    ['阝', 'hill, mound', 'left side', '険', '険', '階', 'storey, stairs'],
+    ['心', 'heart, mind', 'below', '意', '意', '思', 'think'],
+    ['糸', 'thread', 'left side', '線', '線', '紙', 'paper'],
+    ['馬', 'horse', 'left side', '駅', '駅', '騎', 'ride a horse'],
+    ['雨', 'rain, weather', 'top', '電', '電', '雪', 'snow'],
+    ['攵', 'a hand striking: an action', 'right side', '改', '改', '', ''],
+    ['⺮', 'bamboo', 'top', '符', '符', '箸', 'chopsticks'],
+    ['艹', 'plants', 'top', '茶', '茶', '花', 'flower'],
+    ['食', 'food, eating', 'left side', '飲', '飲', '飯', 'meal, cooked rice'],
+    ['欠', 'an open, gaping mouth', 'right side', '飲', '', '歌', 'sing'],
+    ['牛', 'cow', 'left side', '物', '物', '牧', 'pasture'],
+    ['月', 'meat, the body (as a side part, not the moon)', 'left side', '豚', '', '腕', 'arm'],
+    ['宀', 'roof', 'top', '定割', '定', '家', 'house'],
+    ['穴', 'hole', 'top', '空', '空', '窓', 'window'],
+    ['广', 'building, shelter', 'top and left', '店', '店', '庫', 'storehouse'],
+    ['禾', 'grain', 'left side', '税', '税', '秋', 'autumn'],
+    ['辶', 'road, movement', 'left and below', '込', '込', '道', 'road'],
+    ['弓', 'bow', 'left side', '引', '引', '弦', 'bowstring'],
+    ['王', 'jewel', 'left side', '現', '現', '珠', 'pearl, bead'],
+    ['示', 'altar, the sacred', 'below', '禁', '禁', '祭', 'festival'],
+    ['巾', 'cloth', 'below', '常', '常', '布', 'cloth']
+  ];
+
   var LABELS = {
     1: 'Numbers and prices', 2: 'Entrances and directions', 3: 'Stations and trains', 4: 'Restaurants and food',
     5: 'Shops and money', 6: 'Opening hours and days', 7: 'Toilets, onsen and hotels', 8: 'Safety and rules'
@@ -141,8 +186,19 @@
     });
   });
 
+  var PARTS = PART_ROWS.map(function (row) {
+    var chars = Array.from(row[3]);
+    return {
+      p: row[0], meaning: row[1], where: row[2], kanji: chars, rad: Array.from(row[4]),
+      guess: row[5] ? { k: row[5], meaning: row[6] } : null,
+      units: Object.keys(UNIT_CHARS).map(Number).filter(function (u) {
+        return chars.some(function (c) { return BY_CHAR[c] && BY_CHAR[c].unit === u; });
+      })
+    };
+  });
+
   root.NB_KANJI = {
-    name: 'kanji', Name: 'Kanji', list: KANJI, byChar: BY_CHAR, unitChars: UNIT_CHARS,
+    name: 'kanji', Name: 'Kanji', list: KANJI, byChar: BY_CHAR, unitChars: UNIT_CHARS, parts: PARTS,
     exclude: [], gojuon: [],
     sets: Object.keys(LABELS).map(function (u) { return { set: 'u' + u, label: 'Unit ' + u + ': ' + LABELS[u], wide: true }; }),
     // Kanji have meanings as well as readings: reviews and games ask both.

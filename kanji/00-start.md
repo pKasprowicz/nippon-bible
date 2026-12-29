@@ -32,7 +32,8 @@ When you type a reading, any correct reading is accepted.
 
 **Kanji are built from parts.** About 200 small building blocks recur everywhere: 氵 (water)
 in 湯 *hot water*, 洗 *wash* and 温 *warm*; 木 (tree) in 休 *rest* and 本 *origin*. The memory aids
-use these parts, so each new kanji gets easier.
+use these parts, so each new kanji gets easier. Each unit drills the parts in its kanji, and
+[Parts of kanji](11-parts.md) lists them all.
 
 ## 3. How this course works
 
