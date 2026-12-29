@@ -23,13 +23,21 @@ title: Guess first
 > 十 (jū) = ten. Think of the Roman X turned upright.
 ```
 
-## 2. Meet one to ten
+## 2. Parts to look for
+
+Spot these building blocks in the new kanji. All the parts are listed in [Parts of kanji](11-parts.md).
+
+```parts
+unit: 1
+```
+
+## 3. Meet one to ten
 
 ```cards
 kana: 一二三四五六七八九十
 ```
 
-## 3. Meet the big numbers and yen
+## 4. Meet the big numbers and yen
 
 ```cards
 kana: 百千万円
@@ -37,7 +45,7 @@ kana: 百千万円
 
 **万 = 10,000** is its own unit in Japanese: ¥30,000 is 三万円, "three ten-thousands".
 
-## 4. Practice: what does it mean?
+## 5. Practice: what does it mean?
 
 ```practice
 kana: 一二三四五六七八九十百千万円
@@ -45,7 +53,7 @@ modes: meaning,find
 count: 16
 ```
 
-## 5. Practice: how is it read?
+## 6. Practice: how is it read?
 
 ```practice
 kana: 一二三四五六七八九十百千万円
@@ -53,7 +61,7 @@ modes: see,listen,type
 count: 16
 ```
 
-## 6. Tell them apart
+## 7. Tell them apart
 
 ```contrast
 二 三 | Count the strokes: 二 two, 三 three.
@@ -62,7 +70,7 @@ count: 16
 八 六 | 六 is 八 with a lid on top.
 ```
 
-## 7. How prices are written
+## 8. How prices are written
 
 Kanji numbers work like saying the number aloud: **digit, then its unit**.
 
@@ -102,7 +110,7 @@ mode: meaning
 五千八百円 | gosen happyaku en | ¥5,800
 ```
 
-## 8. Checkpoint
+## 9. Checkpoint
 
 Meaning and reading: score **90%** to master the unit.
 
@@ -113,7 +121,7 @@ count: 18
 checkpoint: yes
 ```
 
-## 9. Endless game
+## 10. Endless game
 
 Every kanji so far, checkpoint-style, weakest first. Play as long as you like.
 
@@ -122,7 +130,7 @@ unit: 1
 modes: meaning,find,type,listen
 ```
 
-## 10. Before you go
+## 11. Before you go
 
 - **Practise in the wild:** at a 100-yen shop (百円ショップ, *hyaku-en shoppu*) the kanji are on every shelf.
 - Your 14 kanji are now in the kanji [Daily review](10-review.md).

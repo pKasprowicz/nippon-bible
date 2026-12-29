@@ -31,19 +31,27 @@ title: Guess first
 > 出口 (deguchi) = exit. 入口 (iriguchi) = entrance.
 ```
 
-## 3. Meet in, out and opening
+## 3. Parts to look for
+
+Spot these building blocks in the new kanji. All the parts are listed in [Parts of kanji](11-parts.md).
+
+```parts
+unit: 2
+```
+
+## 4. Meet in, out and opening
 
 ```cards
 kana: 入出口中
 ```
 
-## 4. Meet up, down, left and right
+## 5. Meet up, down, left and right
 
 ```cards
 kana: 上下左右
 ```
 
-## 5. Meet the compass points
+## 6. Meet the compass points
 
 ```cards
 kana: 東西南北
@@ -62,7 +70,7 @@ modes: see,listen,type
 count: 16
 ```
 
-## 6. Tell them apart
+## 7. Tell them apart
 
 ```contrast
 左 右 | Both start with a hand (ナ). 左 has 工 (a tool) below it; 右 has 口 (a mouth).
@@ -71,7 +79,7 @@ count: 16
 西 四 | 西 has a bar across the top and legs inside; 四 is a closed box with curtains.
 ```
 
-## 7. Read the signs
+## 8. Read the signs
 
 ```words
 title: Read the signs
@@ -102,7 +110,7 @@ mode: meaning
 南北 | nanboku | north–south
 ```
 
-## 8. Checkpoint
+## 9. Checkpoint
 
 ```practice
 kana: 入出口上下左右東西南北中
@@ -112,14 +120,14 @@ count: 18
 checkpoint: yes
 ```
 
-## 9. Endless game
+## 10. Endless game
 
 ```game
 unit: 2
 modes: meaning,find,type,listen
 ```
 
-## 10. Before you go
+## 11. Before you go
 
 - **Meet at the right exit:** in a big station, "meet at the east exit" is *higashiguchi de*. Check which exit is closest to where you're going before you leave the platform.
 - **東西** and **南北** are also Tokyo subway lines: the Tōzai line and the Namboku line. You'll read their full names in Unit 3.

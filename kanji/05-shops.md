@@ -31,13 +31,21 @@ title: Guess first
 > 現金 (genkin) = cash. 現金のみ = cash only.
 ```
 
-## 3. Meet the shop kanji
+## 3. Parts to look for
+
+Spot these building blocks in the new kanji. All the parts are listed in [Parts of kanji](11-parts.md).
+
+```parts
+unit: 5
+```
+
+## 4. Meet the shop kanji
 
 ```cards
 kana: 店売現金
 ```
 
-## 4. Meet the price-tag kanji
+## 5. Meet the price-tag kanji
 
 ```cards
 kana: 税込抜割引
@@ -56,13 +64,13 @@ modes: see,listen,type
 count: 16
 ```
 
-## 5. Tell them apart
+## 6. Tell them apart
 
 ```contrast
 込 入 | 込 is 入 riding on a road (辶): put in, included.
 ```
 
-## 6. Read the price tags
+## 7. Read the price tags
 
 ```words
 title: Read the signs
@@ -95,7 +103,7 @@ mode: meaning
 
 **割 counts tenths:** 1割引 = 10% off, 3割引 = 30% off. 半額 (*hangaku*) = half price.
 
-## 7. Checkpoint
+## 8. Checkpoint
 
 ```practice
 kana: 店売税込抜割引現金
@@ -105,14 +113,14 @@ count: 16
 checkpoint: yes
 ```
 
-## 8. Endless game
+## 9. Endless game
 
 ```game
 unit: 5
 modes: meaning,find,type,listen
 ```
 
-## 9. Before you go
+## 10. Before you go
 
 - **Two prices on one tag?** Since 2021 shops must show the tax-included price (税込), but many also show the price without tax (税抜), sometimes in bigger print. The 税込 price is what you pay.
 - **金** also means Friday (金曜日), and **引** also means "pull" on doors (Unit 8).

@@ -11,6 +11,9 @@ and transferred. The rules for what a unit may contain are in [content.md](conte
   its own progress. The site picks the engine from the page's group in `LESSONS` in `assets/app.js`.
 - Kanji entries also carry a `meaning`, other accepted readings (`alt`) and a kana reading for audio
   (`say`); that enables the `meaning` and `find` question modes.
+- Parts of kanji (`parts` in `assets/kanji-data.js`: meaning, position, the course kanji that contain
+  each, which of those have it as dictionary radical, and an untaught kanji to guess) are reviewed as
+  `p:` items beside the `k:` kanji. A part that is also a kanji (口, 木) is a separate item.
 - The kana test (`assets/kana-test.js`) reuses the hiragana and katakana data; see
   [content.md](content.md#kana-test).
 - The home and module pages are built in `showHome()`, `showLanguage()` and `showCulture()` in
@@ -31,6 +34,7 @@ GitHub they show as plain text). The content check verifies their syntax.
 | ` ```words ` | rows `kana \| romaji \| meaning \| optional context`, optional `mode: listen` or `mode: meaning` (pick the meaning; needs 4+ words), `title:` | Read (type), listen-and-choose, or guess-the-meaning for real words |
 | ` ```station ` | rows `kana \| romaji \| kanji \| prev \| next`, optional `color:` | Read a station sign |
 | ` ```contrast ` | rows `き さ \| cue` | Look-alike discrimination |
+| ` ```parts ` | `unit: N` or `all: yes` (kanji only) | Cards for the parts in that unit's kanji and a drill that adds them to the daily review; `all: yes` lists every part |
 | ` ```quiz ` | `? question`, `- option` (mark the right one with `*`), `> explanation` | Multiple-choice questions |
 | ` ```game ` | `unit: N` (every character from units 1–N, with unit N's new ones boosted) or `pool: learned` (the review deck), `modes:`, `title:` | Endless adaptive game with live per-character proficiency |
 | ` ```review `, ` ```map `, ` ```reset ` | empty | Daily spaced review, progress map, progress reset |

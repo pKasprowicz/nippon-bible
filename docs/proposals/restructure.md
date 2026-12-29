@@ -1,7 +1,7 @@
 # Proposal: two modules, Language and Culture
 
-Status: **agreed**, with the recommended choices. Part 1 of section 6 (the restructure) is done; parts 2
-and 3 are to come.
+Status: **agreed**, with the recommended choices. Parts 1 and 2 of section 6 (the restructure and the parts
+of kanji) are done; part 3 is to come.
 
 ## 1. The split
 

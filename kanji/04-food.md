@@ -32,13 +32,21 @@ title: Guess first
 > 魚 (sakana) = fish.
 ```
 
-## 3. Meet eating and drinking
+## 3. Parts to look for
+
+Spot these building blocks in the new kanji. All the parts are listed in [Parts of kanji](11-parts.md).
+
+```parts
+unit: 4
+```
+
+## 4. Meet eating and drinking
 
 ```cards
 kana: 食飲水茶物
 ```
 
-## 4. Meet the menu kanji
+## 5. Meet the menu kanji
 
 ```cards
 kana: 肉牛豚魚生定券
@@ -57,14 +65,14 @@ modes: see,listen,type
 count: 18
 ```
 
-## 5. Tell them apart
+## 6. Tell them apart
 
 ```contrast
 牛 生 | 牛: one horn pokes up through the top bar. 生: a small extra stroke on the top left, nothing pokes through.
 食 飲 | 飲 is 食 squeezed onto the left, with an open mouth (欠) on the right.
 ```
 
-## 6. Read the menu
+## 7. Read the menu
 
 ```words
 title: Read the menu
@@ -98,7 +106,7 @@ mode: meaning
 in, press it, and hand the ticket (食券) to the staff. Buttons often show the price in
 kanji or numerals: 八百円 = ¥800.
 
-## 7. Checkpoint
+## 8. Checkpoint
 
 ```practice
 kana: 食飲水茶肉牛豚魚生定券物
@@ -108,14 +116,14 @@ count: 18
 checkpoint: yes
 ```
 
-## 8. Endless game
+## 9. Endless game
 
 ```game
 unit: 4
 modes: meaning,find,type,listen
 ```
 
-## 9. Before you go
+## 10. Before you go
 
 - **Allergies and diets:** 牛 (beef), 豚 (pork) and 魚 (fish) are now readable on labels. For the full menu vocabulary, see the [Food lesson](../lessons/09-food.md).
 - **水** also means Wednesday (水曜日). You'll meet the days of the week in Unit 6.

@@ -44,7 +44,15 @@
     function isDue(item) { return item.due < dayStart(Date.now(), 1); }
     function daysUntil(item) { return Math.round((dayStart(item.due) - dayStart(Date.now())) / DAY); }
     // Only items the review can ask count as due: one with no question would stay due for ever.
-    function askable(item) { return item.t === 'w' || !!info(item.k); }
+    // Parts of kanji are kept beside the kanji as "p:" items. Go by the id: a merge of saved
+    // progress doesn't keep the type of anything but words.
+    function partOf(id) {
+      return id.slice(0, 2) === 'p:' ? (D.parts || []).filter(function (x) { return x.p === id.slice(2); })[0] : undefined;
+    }
+    function askable(id, item) {
+      if (id.slice(0, 2) === 'p:') return !!partOf(id);
+      return item.t === 'w' || !!info(item.k);
+    }
 
     // Every character of a completed unit belongs in the review deck, including any that no
     // practice targeted. Catches up units finished earlier: a unit counts once its page is marked
@@ -536,6 +544,8 @@
       var ks = uniq(res.missed.map(function (q) { return q.k || q.answerValue; }));
       if (!ks.length) return null;
       return el('div', { 'class': 'hw-missed' }, [el('p', { text: 'To look at again:' })].concat(ks.map(function (k) {
+        var part = partOf(k);
+        if (part) return el('p', {}, [el('span', { 'class': 'hw-mini-kana', lang: 'ja', text: part.p }), ' ', el('strong', { text: part.meaning })]);
         var e = info(k);
         return el('p', {}, [el('span', { 'class': 'hw-mini-kana', lang: 'ja', text: k }), ' ', el('strong', { text: e ? e.r : '' }), e ? ' · ' + e.m : '']);
       })));
@@ -769,6 +779,102 @@
       }
       startScreen(sh.body, 'Board the train', begin);
       return sh.root;
+    };
+
+    /* ---------- parts of kanji (kanji course only) ---------- */
+    function kanjiList(chars) { return chars.map(function (k) { return k + ' "' + info(k).meaning + '"'; }).join(', '); }
+    function partExplain(part) {
+      return el('div', { 'class': 'hw-explain' }, [el('p', {}, [el('span', { 'class': 'hw-mini-kana', lang: 'ja', text: part.p }),
+        ' ', el('strong', { text: part.meaning }), ' · in ' + kanjiList(part.kanji)])]);
+    }
+    // modes: meaning (what does this part mean?), find (which kanji has it?), guess (what might
+    // a kanji not taught here mean?). `unit` keeps the choices within what has been taught.
+    function partQuestion(part, mode, unit) {
+      var q = { id: 'p:' + part.p, k: 'p:' + part.p, explain: partExplain(part) };
+      function others(field) {
+        var seen = {}; seen[field(part)] = true;
+        return shuffle(D.parts).filter(function (o) {
+          var v = o !== part && field(o);
+          if (!v || seen[v]) return false;
+          seen[v] = true; return true;
+        }).slice(0, 3);
+      }
+      function choose(right, wrong) {
+        q.answerValue = right.value;
+        q.options = shuffle([right].concat(wrong));
+        q.check = function (v) { return { ok: v === right.value }; };
+      }
+      if (mode === 'find') {
+        var taught = part.kanji.filter(function (k) { return info(k).unit <= unit; });
+        var right = pick(taught.length ? taught : part.kanji);
+        var wrong = shuffle(D.list.filter(function (e) { return e.unit <= Math.max(unit, 2) && part.kanji.indexOf(e.k) < 0; })).slice(0, 3);
+        q.prompt = function () {
+          return el('div', {}, [el('p', { 'class': 'hw-ask', text: 'Which kanji has the part that means…' }), el('div', { 'class': 'hw-big hw-meaning', text: part.meaning })]);
+        };
+        choose({ label: right, value: right, lang: 'ja' }, wrong.map(function (e) { return { label: e.k, value: e.k, lang: 'ja' }; }));
+        q.answerLabel = '<span lang="ja">' + right + '</span> has <span lang="ja">' + part.p + '</span> · ' + part.meaning;
+      } else if (mode === 'guess') {
+        var meaningOfGuess = function (o) { return o.guess && o.guess.meaning; };
+        q.prompt = function () {
+          return el('div', {}, [el('p', { 'class': 'hw-ask', text: 'A kanji you haven’t learned. Which might it mean?' }), bigKana(part.guess.k)]);
+        };
+        choose({ label: part.guess.meaning, value: part.p },
+          others(meaningOfGuess).map(function (o) { return { label: o.guess.meaning, value: o.p }; }));
+        q.answerLabel = '<span lang="ja">' + part.guess.k + '</span> = ' + part.guess.meaning + ' · it has <span lang="ja">' + part.p + '</span>, ' + part.meaning;
+      } else {
+        q.prompt = function () { return el('div', {}, [el('p', { 'class': 'hw-ask', text: 'As a part of a kanji, what does this suggest?' }), bigKana(part.p)]); };
+        choose({ label: part.meaning, value: part.p },
+          others(function (o) { return o.meaning; }).map(function (o) { return { label: o.meaning, value: o.p }; }));
+        q.answerLabel = '<span lang="ja">' + part.p + '</span> = ' + part.meaning;
+      }
+      return q;
+    }
+    function partCard(part, unit) {
+      var here = unit ? part.kanji.filter(function (k) { return info(k).unit === unit; }) : part.kanji;
+      var rad = here.filter(function (k) { return part.rad.indexOf(k) >= 0; });
+      return el('div', { 'class': 'hw-part' }, [
+        el('span', { 'class': 'hw-card-kana', lang: 'ja', text: part.p }),
+        el('span', { 'class': 'hw-card-meaning', text: part.meaning }),
+        el('span', { 'class': 'hw-card-alt', text: part.where }),
+        el('span', { 'class': 'hw-part-in' }, here.map(function (k) {
+          return el('span', {}, [el('span', { 'class': 'hw-mini-kana', lang: 'ja', text: k }), ' ' + info(k).meaning]);
+        })),
+        el('span', { 'class': 'hw-card-alt', text: !rad.length ? (here.length > 1 ? 'Not the dictionary radical of these.' : 'Not its dictionary radical.')
+          : rad.length === here.length ? 'Dictionary radical.' : 'Dictionary radical of ' + rad.join(' ') + '.' }),
+        unit ? null : el('span', { 'class': 'hw-card-alt' }, ['Taught with '].concat(part.units.map(function (u, i) {
+          return el('span', {}, [i ? ', ' : '', el('a', { href: '#/kanji-' + u, text: 'unit ' + u })]);
+        })))
+      ]);
+    }
+    // A parts block with "unit: N" shows and drills that unit's parts; "all: yes" lists every part.
+    WIDGETS.parts = function (block) {
+      var unit = Number(block.cfg.unit) || 0;
+      if (!D.parts) return el('p', { 'class': 'hw-error', text: 'Parts are part of the kanji course.' });
+      var parts = D.parts.filter(function (p) { return !unit || p.units.indexOf(unit) >= 0; });
+      var grid = el('div', { 'class': 'hw-parts' }, parts.map(function (p) { return partCard(p, unit); }));
+      if (!unit) return grid;
+      var sh = shell('Practise the parts', 'What each part suggests, where to spot it, and a guess at a new kanji. Finishing adds these parts to your daily review.');
+      function begin() {
+        var qs = [];
+        ['meaning', 'find', 'guess'].forEach(function (mode) {
+          shuffle(parts).forEach(function (p) {
+            if (mode === 'guess' && !p.guess) return;
+            var q = partQuestion(p, mode, unit);
+            q.id += '#' + mode;
+            qs.push(q);
+          });
+        });
+        runSession(sh.body, { questions: qs, onDone: function (res) {
+          var added = enroll(parts.map(function (p) { return { id: 'p:' + p.p, t: 'p', k: p.p, r: '' }; }));
+          sh.body.replaceChildren(el('div', { 'class': 'hw-result' }, [
+            scoreLine(res), missedList(res),
+            added ? el('p', { 'class': 'hw-note', text: added + ' part' + (added > 1 ? 's' : '') + ' added to your daily review.' }) : null,
+            el('div', { 'class': 'hw-actions' }, [el('button', { 'class': 'btn', type: 'button', text: 'Practise again', onclick: begin })])
+          ]));
+        } });
+      }
+      startScreen(sh.body, 'Start', begin);
+      return el('div', {}, [grid, sh.root]);
     };
 
     /* ---------- endless game ---------- */
@@ -1016,13 +1122,13 @@
     WIDGETS.review = function () {
       var sh = shell('Daily review', '');
       var ROUND = 40; // questions per review round; a big backlog is done in several rounds
-      function due(s) { return Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]) && askable(s.srs[id]); }); }
+      function due(s) { return Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]) && askable(id, s.srs[id]); }); }
       function startRound(s, d) {
         run(d.sort(function (a, b) { return s.srs[a].due - s.srs[b].due; }).slice(0, ROUND), 'due');
       }
       // "Next review: tomorrow, 12 items." The day of the earliest scheduled item, and how many fall on it.
       function nextReviewText(s) {
-        var later = Object.keys(s.srs).map(function (id) { return s.srs[id]; }).filter(function (it) { return !isDue(it) && askable(it); });
+        var later = Object.keys(s.srs).filter(function (id) { return !isDue(s.srs[id]) && askable(id, s.srs[id]); }).map(function (id) { return s.srs[id]; });
         if (!later.length) return '';
         var first = Math.min.apply(null, later.map(function (it) { return daysUntil(it); }));
         var n = later.filter(function (it) { return daysUntil(it) === first; }).length;
@@ -1031,6 +1137,13 @@
         return 'Next review: ' + when + ', ' + n + (n === 1 ? ' item.' : ' items.');
       }
       function question(id, item) {
+        if (id.slice(0, 2) === 'p:') {
+          var part = partOf(id);
+          if (!part) return null;
+          var modes = item.box >= 3 && part.guess ? ['meaning', 'find', 'guess'] : ['meaning', 'find'];
+          var pq = partQuestion(part, pick(modes), 8);
+          pq.id = id; return pq;
+        }
         if (item.t === 'w') {
           var q = wordQuestion({ k: item.k, r: item.r, m: item.m }, 'read', []);
           q.id = id; return q;
@@ -1120,7 +1233,7 @@
         return {
           learned: ids.length,
           mastered: ids.filter(function (id) { return s.srs[id].box >= MASTERED_BOX; }).length,
-          due: Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]) && askable(s.srs[id]); }).length,
+          due: Object.keys(s.srs).filter(function (id) { return isDue(s.srs[id]) && askable(id, s.srs[id]); }).length,
           total: D.list.length
         };
       },
