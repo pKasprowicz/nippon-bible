@@ -32,19 +32,27 @@ title: Guess first
 > 番線 (bansen) = platform number. 3番線 = platform 3.
 ```
 
-## 3. Meet the station kanji
+## 3. Parts to look for
+
+Spot these building blocks in the new kanji. All the parts are listed in [Parts of kanji](11-parts.md).
+
+```parts
+unit: 3
+```
+
+## 4. Meet the station kanji
 
 ```cards
 kana: 駅電車線番
 ```
 
-## 4. Meet direction and boarding
+## 5. Meet direction and boarding
 
 ```cards
 kana: 方面行乗場
 ```
 
-## 5. Meet tickets and gates
+## 6. Meet tickets and gates
 
 ```cards
 kana: 切符改札
@@ -63,7 +71,7 @@ modes: see,listen,type
 count: 18
 ```
 
-## 6. Tell them apart
+## 7. Tell them apart
 
 ```contrast
 東 車 | 東 is the sun (日) behind a tree; 車 is a cart: 日 with an axle bar running through it.
@@ -71,7 +79,7 @@ count: 18
 上 下 | 上り (nobori) trains go towards the big city, 下り (kudari) trains go away from it.
 ```
 
-## 7. Read the signs
+## 8. Read the signs
 
 ```words
 title: Read the signs
@@ -108,7 +116,7 @@ mode: meaning
 北口方面 | kitaguchi hōmen | towards the north exit
 ```
 
-## 8. Checkpoint
+## 9. Checkpoint
 
 ```practice
 kana: 駅電車線番方面行乗場切符改札
@@ -118,14 +126,14 @@ count: 20
 checkpoint: yes
 ```
 
-## 9. Endless game
+## 10. Endless game
 
 ```game
 unit: 3
 modes: meaning,find,type,listen
 ```
 
-## 10. Before you go
+## 11. Before you go
 
 - **〜行き** (*-iki* or *-yuki*) follows a destination on the front of every train: 新宿行き = bound for Shinjuku. You can now read the 行き part of every destination board.
 - See the [Subways lesson](../lessons/06-subways.md) for how platforms, directions and exits fit together.

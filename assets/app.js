@@ -65,6 +65,7 @@
     { id: 'kanji-7', file: 'kanji/07-toilets-onsen.md', group: 'kanji', title: 'Toilets, onsen and hotels' },
     { id: 'kanji-8', file: 'kanji/08-safety.md', group: 'kanji', title: 'Safety and rules' },
     { id: 'kanji-9', file: 'kanji/09-real-world.md', group: 'kanji', title: 'Real-world signs & final test' },
+    { id: 'kanji-parts', file: 'kanji/11-parts.md', group: 'kanji', title: 'Parts of kanji', label: '部', kind: 'Reference' },
     { id: 'kanji-review', file: 'kanji/10-review.md', group: 'kanji', title: 'Daily review', label: '↻' },
     { id: '03-core-words', file: 'lessons/03-core-words.md', group: 'phrases', title: 'Core words' },
     { id: '04-phrases', file: 'lessons/04-phrases.md', group: 'phrases', title: 'Phrases & patterns' },

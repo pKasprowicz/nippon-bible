@@ -41,7 +41,7 @@ if (!writing.includes('## 4. Survival kanji') || !/\| Sign \| Reading \| Meaning
 
 // 4. Kana course exercises are well-formed, and each unit only uses characters taught so far.
 const COURSES = { hiragana: ['assets/hiragana-data.js', 'NB_KANA'], katakana: ['assets/katakana-data.js', 'NB_KATA'], kanji: ['assets/kanji-data.js', 'NB_KANJI'] };
-const WIDGETS = ['cards', 'practice', 'words', 'quiz', 'contrast', 'station', 'map', 'review', 'reset', 'game'];
+const WIDGETS = ['cards', 'practice', 'words', 'quiz', 'contrast', 'station', 'map', 'review', 'reset', 'game', 'parts'];
 // Blocks checked for "taught so far": these are what the learner must read.
 const STRICT = new Set(['cards', 'practice', 'words', 'station']);
 const SMALL = 'ゃゅょャュョァィゥェォ';
@@ -75,6 +75,7 @@ for (const [course, [dataFile, global]] of Object.entries(COURSES)) {
       if (type === 'words' && cfg.mode && !['read', 'listen', 'meaning'].includes(cfg.mode)) fail(`${where}: unknown mode "${cfg.mode}"`);
       if (type === 'words' && cfg.mode === 'meaning' && rows.length < 4) fail(`${where}: meaning mode needs at least 4 words`);
       if (type === 'station' && rows.some((r) => r.length < 3)) fail(`${where}: rows need "kana | romaji | kanji [| prev | next]"`);
+      if (type === 'parts' && !(cfg.all === 'yes' || Number(cfg.unit) === unit)) fail(`${where}: needs the page's own "unit:" or "all: yes"`);
       if (type === 'contrast' && rows.some((r) => units(r[0]) !== 2)) fail(`${where}: rows need two characters, e.g. "き さ | cue"`);
       if (type === 'contrast') for (const r of rows) for (const k of r[0].split(/\s+/)) if (!DATA.byChar[k]) fail(`${where}: '${k}' is not in the ${course} course data`);
       if (type === 'quiz') {
@@ -97,6 +98,12 @@ for (const [course, [dataFile, global]] of Object.entries(COURSES)) {
         else if (unit >= 1 && unit <= lastUnit && STRICT.has(type) && unitOf[c] > unit) fail(`${where}: '${c}' is taught in unit ${unitOf[c]}, after unit ${unit}`);
       }
     }
+  }
+  // Parts list only course kanji that exist, and their radicals are among them.
+  for (const part of DATA.parts || []) {
+    for (const k of part.kanji) if (!DATA.byChar[k]) fail(`${dataFile}: part ${part.p} lists '${k}', which is not in the course`);
+    for (const k of part.rad) if (!part.kanji.includes(k)) fail(`${dataFile}: part ${part.p} names '${k}' as radical without listing it`);
+    if (part.guess && DATA.byChar[part.guess.k]) fail(`${dataFile}: part ${part.p} asks to guess '${part.guess.k}', which the course teaches`);
   }
   // A character that no practice targets would never reach the daily review.
   const missed = DATA.list.filter((e) => !drilled.has(e.k)).map((e) => e.k);

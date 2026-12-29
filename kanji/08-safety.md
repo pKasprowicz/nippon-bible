@@ -31,19 +31,27 @@ title: Guess first
 > 開 (kai / hiraku) = open, 閉 (hei / shimaru) = close. Lift buttons usually show ◀▶ 開 and ▶◀ 閉.
 ```
 
-## 3. Meet forbidden and danger
+## 3. Parts to look for
+
+Spot these building blocks in the new kanji. All the parts are listed in [Parts of kanji](11-parts.md).
+
+```parts
+unit: 8
+```
+
+## 4. Meet forbidden and danger
 
 ```cards
 kana: 禁止煙危険
 ```
 
-## 4. Meet caution and emergency
+## 5. Meet caution and emergency
 
 ```cards
 kana: 注意非常
 ```
 
-## 5. Meet doors and lifts
+## 6. Meet doors and lifts
 
 ```cards
 kana: 押開閉
@@ -62,7 +70,7 @@ modes: see,listen,type
 count: 18
 ```
 
-## 6. Tell them apart
+## 7. Tell them apart
 
 ```contrast
 開 閉 | Both are a gate (門). 開 has a drawn-back bolt (开) inside: open. 閉 has a bar (才) across: closed.
@@ -70,7 +78,7 @@ count: 18
 止 上 | 止 has a short stroke on the left, like a footprint; 上 has only one arm, to the right.
 ```
 
-## 7. Read the signs
+## 8. Read the signs
 
 ```words
 title: Read the signs
@@ -108,7 +116,7 @@ mode: meaning
 閉店 | heiten | closed (shop)
 ```
 
-## 8. Checkpoint
+## 9. Checkpoint
 
 ```practice
 kana: 禁止煙注意危険非常押開閉
@@ -118,14 +126,14 @@ count: 20
 checkpoint: yes
 ```
 
-## 9. Endless game
+## 10. Endless game
 
 ```game
 unit: 8
 modes: meaning,find,type,listen
 ```
 
-## 10. Before you go
+## 11. Before you go
 
 - **All 95 kanji learned.** The last unit puts them together on real signs, then the final test.
 - In an emergency, look for the green running-figure sign with **非常口**, and see the [Tourist pitfalls lesson](../lessons/08-pitfalls.md) for emergency numbers.

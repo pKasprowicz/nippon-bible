@@ -31,13 +31,21 @@ title: Guess first
 > 湯 (yu) = hot water. 男湯 = men's bath, 女湯 = women's bath.
 ```
 
-## 3. Meet men and women, hands and washing
+## 3. Parts to look for
+
+Spot these building blocks in the new kanji. All the parts are listed in [Parts of kanji](11-parts.md).
+
+```parts
+unit: 7
+```
+
+## 4. Meet men and women, hands and washing
 
 ```cards
 kana: 男女手洗
 ```
 
-## 4. Meet in use, vacant, and the bath
+## 5. Meet in use, vacant, and the bath
 
 ```cards
 kana: 使用空湯温泉
@@ -56,7 +64,7 @@ modes: see,listen,type
 count: 16
 ```
 
-## 5. Tell them apart
+## 6. Tell them apart
 
 ```contrast
 湯 場 | Both end in 昜. 湯 has water (氵) on the left: hot water. 場 has earth (土): a place.
@@ -64,7 +72,7 @@ count: 16
 男 女 | 男 is a field (田) over strength (力); 女 is a kneeling figure.
 ```
 
-## 6. Read the signs
+## 7. Read the signs
 
 ```words
 title: Read the signs
@@ -96,7 +104,7 @@ mode: meaning
 空車 | kūsha | available taxi
 ```
 
-## 7. Checkpoint
+## 8. Checkpoint
 
 ```practice
 kana: 男女手洗使用空湯温泉
@@ -106,14 +114,14 @@ count: 16
 checkpoint: yes
 ```
 
-## 8. Endless game
+## 9. Endless game
 
 ```game
 unit: 7
 modes: meaning,find,type,listen
 ```
 
-## 9. Before you go
+## 10. Before you go
 
 - **Onsen sides swap:** many onsen exchange the men's and women's baths daily so everyone gets both. Read **男湯 / 女湯** every time, even on your second visit.
 - **空** also means "sky", and it's the first kanji of 空港 (*kūkō*, airport).
