@@ -8,7 +8,9 @@ updates, the reset page and audio playback.
 - `manifest.webmanifest` and `assets/icons/` make it installable (Android Chrome turns it into an app
   with a launcher icon; iOS uses *Add to Home Screen*).
 - `sw.js` is a service worker. On install it saves every file listed in `precache.json`, then serves
-  the site from that cache. Google Fonts are cached as they are used.
+  the site from that cache. Google Fonts are cached as they are used: the
+  stylesheet is refreshed in the background, the font files are downloaded once. `index.html` loads
+  the stylesheet without blocking the page, which shows in the system font until the fonts arrive.
 - The site's own address (`./`, with or without a `#` route) is answered with the saved `index.html`,
   whether it is a page load or a plain `fetch()`, such as one from a browser extension.
 - The deploy runs `node scripts/build-offline.mjs _site`, which writes `precache.json` (every published
